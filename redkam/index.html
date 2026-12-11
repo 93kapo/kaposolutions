@@ -1,0 +1,390 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<meta name="format-detection" content="telephone=no">
+<script>document.documentElement.className+=" js"</script>
+<title>REDKAM · Producción audiovisual, FPV y drone en Guatemala · Kapo Solutions</title>
+<meta name="description" content="REDKAM es la unidad de producción audiovisual de Kapo Solutions: videos de marca y corporativos, cobertura de eventos y conciertos, aftermovies, documental, fotografía, FPV, drone y postproducción en Guatemala y LATAM.">
+<meta name="theme-color" content="#0d0e11">
+<meta property="og:title" content="REDKAM · Producción audiovisual, FPV y drone">
+<meta property="og:description" content="Videos de marca, eventos, aftermovies, documental, FPV, drone y postproducción. Guatemala y LATAM.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://kaposolutions.com/redkam/">
+<meta property="og:image" content="https://kaposolutions.com/redkam/media/myke-bw.jpg">
+<meta property="og:locale" content="es_ES">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="canonical" href="https://kaposolutions.com/redkam/">
+<link rel="preload" as="image" href="media/signal-burst.jpg">
+<style>
+:root{
+  --bg:#0d0e11;--bg2:#121419;--panel:#171a20;--panel2:#1d2027;--line:#272b33;--line2:#353a45;--txt:#F3F3F0;--mut:#9CA0AB;
+  --red:#ff3d2e;--red2:#ff7a6b;--lime:#B7F36B;--ink:#0b0d08;
+  --ease:cubic-bezier(.16,1,.3,1);--spring:cubic-bezier(.34,1.4,.64,1);
+  --max:1200px;--hd:64px;
+  --sans:-apple-system,BlinkMacSystemFont,"SF Pro Display","Inter","Segoe UI",system-ui,sans-serif;
+  --serif:ui-serif,"New York","Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;
+  --mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;overflow-x:hidden;scroll-behavior:smooth}
+@supports (overflow:clip){html,body{overflow-x:clip}}
+body{background:var(--bg);color:var(--txt);font:16px/1.6 var(--sans);min-height:100vh;-webkit-font-smoothing:antialiased}
+body.lock{overflow:hidden}
+::selection{background:var(--red);color:#fff}
+a{color:inherit;text-decoration:none}
+button{-webkit-appearance:none;appearance:none;font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+img,video{max-width:100%;display:block}
+:focus-visible{outline:2px solid var(--red);outline-offset:3px;border-radius:8px}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 max(24px,env(safe-area-inset-right)) 0 max(24px,env(safe-area-inset-left))}
+section{position:relative;padding:96px 0;scroll-margin-top:var(--hd)}
+h1,h2,h3{font-weight:800;letter-spacing:-.03em;line-height:1.02}
+h2{font-size:clamp(32px,5.2vw,60px);text-wrap:balance}
+h2 em{font-family:var(--serif);font-style:italic;font-weight:500;color:var(--red)}
+.lead{color:#c5c8cf;font-size:clamp(16px,1.6vw,19px);max-width:620px;line-height:1.55}
+.tc{display:inline-flex;align-items:center;gap:10px;font:600 12px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--mut);margin-bottom:18px}
+.tc b{color:var(--red);font-weight:600}
+.tc i{width:22px;height:1px;background:var(--line2)}
+.sec-h{max-width:760px;margin-bottom:40px}
+.sec-h .lead{margin-top:16px}
+.skip{position:absolute;left:-999px;top:0}
+.skip:focus{left:12px;top:12px;z-index:90;background:var(--red);color:#fff;padding:10px 16px;border-radius:999px}
+
+header{position:fixed;top:0;left:0;right:0;z-index:50;padding-top:env(safe-area-inset-top);background:rgba(13,14,17,.86);-webkit-backdrop-filter:saturate(1.4) blur(14px);backdrop-filter:saturate(1.4) blur(14px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:var(--hd);gap:16px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;white-space:nowrap}
+.brand img{width:28px;height:28px}
+.brand small{font:600 12px var(--mono);color:var(--mut);letter-spacing:.06em}
+nav{display:flex;align-items:center;gap:4px}
+nav a{padding:8px 12px;border-radius:999px;color:#c5c8cf;font-size:15px;white-space:nowrap}
+nav a:hover{color:var(--txt)}
+nav .pill{background:var(--red);color:#fff;font-weight:700}
+@media (max-width:860px){nav a:not(.pill){display:none}}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:12px 26px;border-radius:999px;font:700 16px/1.2 var(--sans);border:1px solid #646a78;color:var(--txt);transition:transform .35s var(--spring),border-color .15s}
+.btn.p{background:var(--red);border-color:var(--red);color:#fff;box-shadow:0 10px 30px -12px rgba(255,61,46,.6)}
+.btn:hover{transform:translateY(-2px)}
+.btn:not(.p):hover{border-color:var(--red)}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+
+/* Hero */
+.hero{min-height:min(92vh,860px);display:flex;align-items:flex-end;padding:calc(var(--hd) + 60px) 0 72px;overflow:hidden}
+.hero video,.hero .poster{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.55}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(13,14,17,.35) 0%,rgba(13,14,17,.2) 40%,var(--bg) 100%)}
+.hero .wrap{position:relative;z-index:2;width:100%}
+.hud{display:flex;flex-wrap:wrap;gap:10px 18px;font:600 12px/1 var(--mono);letter-spacing:.08em;color:#d6d8dd;margin-bottom:22px}
+.hud .rec{color:var(--red)}
+.hud .rec::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--red);margin-right:8px;vertical-align:1px;animation:blink 1.2s infinite}
+@keyframes blink{50%{opacity:.2}}
+.hero h1{font-size:clamp(64px,14vw,180px);letter-spacing:-.06em;line-height:.85}
+.hero h1 span{color:var(--red)}
+.hero .tag{font:600 clamp(14px,1.6vw,18px)/1.4 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:#d6d8dd;margin-top:18px}
+.hero .lead{margin-top:20px}
+
+/* Stats / brands */
+.strip{border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:28px 0;background:var(--bg2)}
+.strip .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:20px}
+.strip b{display:block;font-size:28px;letter-spacing:-.02em}
+.strip span{color:var(--mut);font-size:14px}
+.brands{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
+.brands span{padding:8px 14px;border:1px solid var(--line2);border-radius:999px;font:600 13px var(--mono);letter-spacing:.06em;color:#d6d8dd}
+
+/* Grid of work */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px}
+.grid.wide{grid-template-columns:repeat(auto-fill,minmax(300px,1fr))}
+.card{position:relative;display:block;border-radius:18px;overflow:hidden;background:var(--panel);border:1px solid var(--line);text-align:left;width:100%;transition:transform .4s var(--ease),border-color .2s}
+.card:hover{transform:translateY(-4px);border-color:var(--red)}
+.card .m{position:relative;aspect-ratio:4/5;background:linear-gradient(135deg,#1d2027,#121419);overflow:hidden}
+.grid.wide .card .m{aspect-ratio:16/10}
+.card .m video,.card .m img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .8s var(--ease)}
+.card:hover .m video,.card:hover .m img{transform:scale(1.04)}
+.card .m::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 45%,rgba(0,0,0,.75))}
+.card .n{position:absolute;top:12px;left:12px;z-index:2;font:600 11px var(--mono);letter-spacing:.08em;color:#fff;background:rgba(0,0,0,.45);padding:6px 9px;border-radius:999px}
+.card .play{position:absolute;right:12px;bottom:12px;z-index:2;width:44px;height:44px;border-radius:50%;background:var(--red);display:grid;place-items:center}
+.card .play svg{width:16px;height:16px;fill:#fff;margin-left:2px}
+.card .soon{position:absolute;right:12px;bottom:16px;z-index:2;font:600 11px var(--mono);letter-spacing:.08em;color:#fff;background:rgba(0,0,0,.55);padding:6px 10px;border-radius:999px}
+.card .t{padding:14px 16px 16px}
+.card .t h3{font-size:19px;letter-spacing:-.01em}
+.card .t p{font:600 11.5px/1.4 var(--mono);letter-spacing:.07em;color:var(--mut);text-transform:uppercase;margin-top:6px}
+
+/* Services */
+.svc{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px}
+.svc article{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:24px}
+.svc article b{font:600 12px var(--mono);color:var(--red);letter-spacing:.08em}
+.svc h3{font-size:22px;margin:10px 0 8px;letter-spacing:-.01em}
+.svc p{color:#c5c8cf;font-size:15px}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;counter-reset:s}
+.steps li{list-style:none;border-top:2px solid var(--red);padding-top:16px}
+.steps li b{display:block;font-size:20px;margin-bottom:6px}
+.steps li span{color:#c5c8cf;font-size:15px}
+
+/* Team + contact */
+.team{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.team a{display:block;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:24px;transition:border-color .2s}
+.team a:hover{border-color:var(--red)}
+.team b{font-size:22px;display:block}
+.team span{font:600 12px var(--mono);color:var(--mut);letter-spacing:.07em}
+.team em{display:block;font-style:normal;color:var(--red);margin-top:10px;font-size:15px}
+.contact{background:var(--panel);border:1px solid var(--line);border-radius:24px;padding:clamp(28px,5vw,56px);overflow:hidden;position:relative}
+.contact::before{content:"";position:absolute;right:-200px;top:-200px;width:600px;height:600px;background:radial-gradient(closest-side,rgba(255,61,46,.18),transparent 70%);pointer-events:none}
+.contact ul{list-style:none;margin-top:18px;color:#c5c8cf;display:grid;gap:6px}
+.contact li::before{content:"— ";color:var(--red)}
+
+footer{border-top:1px solid var(--line);padding:40px 0 calc(40px + env(safe-area-inset-bottom));color:var(--mut);font-size:14.5px}
+footer a{color:var(--txt)}
+footer .row{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px}
+
+/* Modal */
+.modal{position:fixed;inset:0;z-index:100;background:rgba(5,6,8,.92);display:none;align-items:center;justify-content:center;padding:max(16px,env(safe-area-inset-top)) 16px max(16px,env(safe-area-inset-bottom))}
+.modal.on{display:flex}
+.modal .box{position:relative;width:min(1100px,100%);aspect-ratio:16/9;max-height:86vh;background:#000;border-radius:16px;overflow:hidden}
+.modal .box.v{width:auto;height:min(86vh,900px);aspect-ratio:9/16;max-width:100%}
+.modal iframe,.modal video{position:absolute;inset:0;width:100%;height:100%;border:0;object-fit:contain;background:#000}
+.modal .x{position:absolute;top:max(14px,env(safe-area-inset-top));right:14px;width:48px;height:48px;border-radius:50%;background:rgba(255,255,255,.12);display:grid;place-items:center;font-size:26px;line-height:1}
+.modal .cap{position:absolute;left:16px;right:80px;top:max(22px,env(safe-area-inset-top));font:600 12px var(--mono);letter-spacing:.08em;color:#d6d8dd}
+.modal .yt{position:absolute;left:50%;transform:translateX(-50%);bottom:max(12px,env(safe-area-inset-bottom));font-size:14px;color:#c5c8cf;text-decoration:underline}
+
+.rv{opacity:1}
+.js .rv{opacity:0;transform:translateY(18px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
+.js .rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.js .rv{opacity:1;transform:none;transition:none}.hud .rec::before{animation:none}}
+</style>
+</head>
+<body>
+<a class="skip" href="#top">Saltar al contenido</a>
+<header><div class="wrap nav">
+  <a class="brand" href="../"><img src="../favicon.svg" alt="" width="28" height="28"><span>Kapo Solutions</span><small>/ REDKAM</small></a>
+  <nav aria-label="Menú de REDKAM">
+    <a href="#trabajo">Trabajo</a><a href="#corporativo">Corporativo</a><a href="#servicios">Servicios</a><a href="#proceso">Cómo trabajamos</a><a href="../">RK SUITE</a>
+    <a class="pill" href="#contacto">Cotizar</a>
+  </nav>
+</div></header>
+
+<main id="top" tabindex="-1">
+<section class="hero">
+  <img class="poster" src="media/signal-burst.jpg" alt="">
+  <video id="herov" muted playsinline loop preload="none" poster="media/signal-burst.jpg" aria-hidden="true"><source src="media/signal-burst.mp4" type="video/mp4"></video>
+  <div class="wrap">
+    <div class="hud"><span class="rec">REC</span><span>CAM 01 / FPV 4K</span><span>14.6349 N · 90.5069 O</span><span>GUATEMALA / LATAM</span></div>
+    <h1>RED<span>KAM</span></h1>
+    <p class="tag">Aftermovie · Documental · Foto · FPV · Drone</p>
+    <p class="lead">La unidad de producción audiovisual de Kapo Solutions. Nos integramos a tu brief, a tu producción y a los lineamientos de tu marca para entregar piezas que se ven tan precisas como tu ejecución.</p>
+    <div class="cta">
+      <a class="btn p" href="#trabajo">Ver trabajos <span aria-hidden="true">→</span></a>
+      <a class="btn" href="#contacto">Cotizar un proyecto</a>
+    </div>
+  </div>
+</section>
+
+<div class="strip"><div class="wrap">
+  <div><b>FPV + drone</b><span>Tomas aéreas y de precisión dentro del evento</span></div>
+  <div><b>Cámara en tierra</b><span>Cobertura de artistas, marcas y espacios</span></div>
+  <div><b>Postproducción</b><span>Edición, color y entrega en formatos finales</span></div>
+  <div><b>Guatemala y LATAM</b><span>Equipo base con subcontratos según el proyecto</span></div>
+</div></div>
+
+<section id="trabajo">
+  <div class="wrap">
+    <div class="sec-h rv">
+      <div class="tc"><b>01</b><i></i>Trabajo seleccionado</div>
+      <h2>Nuestro <em>trabajo.</em></h2>
+      <p class="lead">FPV, cobertura en vivo, cámara y postproducción. Toca una pieza para verla completa.</p>
+    </div>
+    <div class="grid" id="g-work"></div>
+  </div>
+</section>
+
+<section id="vivo" style="padding-top:24px">
+  <div class="wrap">
+    <div class="sec-h rv">
+      <div class="tc"><b>02</b><i></i>Archivo en vivo</div>
+      <h2>Una noche. <em>Una oportunidad.</em></h2>
+      <p class="lead">Conciertos, activaciones de marca y contenido para redes, grabados desde adentro del show.</p>
+    </div>
+    <div class="grid" id="g-live"></div>
+  </div>
+</section>
+
+<section id="corporativo" style="padding-top:24px">
+  <div class="wrap">
+    <div class="sec-h rv">
+      <div class="tc"><b>03</b><i></i>Corporativo</div>
+      <h2>Tu marca, <em>en movimiento.</em></h2>
+      <p class="lead">Campañas, eventos corporativos, producto, retail y espacios. Piezas pensadas para comunicar con claridad y verse bien en cada formato, de la pantalla grande al teléfono.</p>
+    </div>
+    <div class="grid wide" id="g-corp"></div>
+    <div class="brands rv" aria-label="Marcas y eventos en el portafolio">
+      <span>COCA-COLA</span><span>RED BULL</span><span>SCHWEPPES</span><span>DIOR</span><span>FETICHE</span><span>FERIA DE LA SEMILLA</span><span>MYKE TOWERS</span><span>YANDEL</span><span>ED SHEERAN</span><span>SUBTRONICS</span><span>DJ SNAKE</span><span>MENDIVIL</span>
+    </div>
+  </div>
+</section>
+
+<section id="servicios">
+  <div class="wrap">
+    <div class="sec-h rv">
+      <div class="tc"><b>04</b><i></i>Servicios</div>
+      <h2>Una unidad. <em>Todo el movimiento.</em></h2>
+      <p class="lead">Podemos encargarnos de todo el proyecto o integrarnos a tu productora o agencia en la parte que necesites.</p>
+    </div>
+    <div class="svc">
+      <article class="rv"><b>01</b><h3>Video corporativo y de marca</h3><p>Campañas, comerciales, videos institucionales, producto y contenido para redes.</p></article>
+      <article class="rv"><b>02</b><h3>Eventos y aftermovies</h3><p>Conciertos, festivales, lanzamientos, ferias y eventos corporativos, con entrega rápida para redes.</p></article>
+      <article class="rv"><b>03</b><h3>FPV y drone</h3><p>Vuelos de precisión dentro del evento, tomas aéreas de escala, inmobiliario y espacios.</p></article>
+      <article class="rv"><b>04</b><h3>Documental y fotografía</h3><p>Historias de marca, proyectos sociales y de comunidad, y fotografía de cobertura.</p></article>
+      <article class="rv"><b>05</b><h3>Postproducción</h3><p>Edición, corrección de color, subtítulos, versiones verticales y horizontales, y entrega final.</p></article>
+      <article class="rv"><b>06</b><h3>Cámara para tu producción</h3><p>Operadores de cámara, FPV y drone para productoras y agencias que necesitan reforzar su equipo.</p></article>
+    </div>
+  </div>
+</section>
+
+<section id="proceso" style="padding-top:24px">
+  <div class="wrap">
+    <div class="sec-h rv">
+      <div class="tc"><b>05</b><i></i>Cómo trabajamos</div>
+      <h2>Alcance claro. <em>Ejecución precisa.</em></h2>
+      <p class="lead">Entramos al equipo de producción con una ruta técnica concreta: menos fricción, más toma.</p>
+    </div>
+    <ol class="steps">
+      <li class="rv"><b>Brief</b><span>Objetivo, locación, agenda del evento, entregables y referencias.</span></li>
+      <li class="rv"><b>Coordinación</b><span>Ruta técnica, accesos, seguridad y comunicación con tu equipo.</span></li>
+      <li class="rv"><b>Captura</b><span>FPV, drone estabilizado y cámara en tierra.</span></li>
+      <li class="rv"><b>Entrega</b><span>Selección, edición, color y formatos finales para cada canal.</span></li>
+    </ol>
+  </div>
+</section>
+
+<section id="equipo" style="padding-top:24px">
+  <div class="wrap">
+    <div class="sec-h rv">
+      <div class="tc"><b>06</b><i></i>El equipo</div>
+      <h2>Dos operadores. <em>Una ejecución.</em></h2>
+    </div>
+    <div class="team">
+      <a class="rv" href="https://instagram.com/93kapo" rel="noopener" target="_blank"><span>FPV · DRONE · CÁMARA</span><b>Kapo</b><em>@93kapo</em></a>
+      <a class="rv" href="https://instagram.com/_redbackpack" rel="noopener" target="_blank"><span>CÁMARA · EDICIÓN · COLOR</span><b>Edwin Braham</b><em>@_redbackpack</em></a>
+    </div>
+  </div>
+</section>
+
+<section id="contacto">
+  <div class="wrap">
+    <div class="contact rv">
+      <div class="tc"><b>07</b><i></i>Cotiza tu proyecto</div>
+      <h2>Ejecutemos <em>la toma.</em></h2>
+      <p class="lead" style="margin-top:16px">Cuéntanos fecha, locación, tipo de cobertura, entregables y un presupuesto de referencia. Te respondemos con una propuesta.</p>
+      <ul><li>Guatemala y LATAM</li><li>Proyectos para empresas, marcas, agencias, ONG e instituciones</li><li>Factura y registro como proveedor a solicitud</li></ul>
+      <div class="cta">
+        <a class="btn p" href="https://wa.me/50234056149?text=Hola%20REDKAM%2C%20quiero%20cotizar%20un%20proyecto%20audiovisual." rel="noopener" target="_blank">Escribir por WhatsApp</a>
+        <a class="btn" href="mailto:redkam.support@gmail.com?subject=Cotizaci%C3%B3n%20REDKAM">redkam.support@gmail.com</a>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer><div class="wrap row">
+  <span><b style="color:var(--txt)">REDKAM</b> · Producción audiovisual de Kapo Solutions · Guatemala<br><span style="font-size:13px">Nombre comercial: K.A.P.O.</span></span>
+  <span><a href="../">Kapo Solutions</a> · <a href="../rk-suite/">RK SUITE</a> · © <span id="yr">2026</span></span>
+</div></footer>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-label="Reproductor de video">
+  <div class="cap" id="mcap"></div>
+  <button class="x" id="mx" type="button" aria-label="Cerrar">×</button>
+  <div class="box" id="mbox"></div>
+  <a class="yt" id="myt" href="#" rel="noopener" target="_blank">Ver en YouTube</a>
+</div>
+
+<script>
+(function(){
+"use strict";
+// v: video de YouTube (id). s: Short (vertical). p: preview local (mp4/jpg sin extensión). o: orientación del preview (h|v).
+var WORK=[
+ {t:"Aftermovie",k:"Live · Artista · Cámara",v:"g7FS1KuEo-s",p:"yandel-kapo",o:"v"},
+ {t:"Myke Towers",k:"Live · Artista · Cámara",v:"Kb0t-ABM8lM",p:"myke-bw",pv:"myke-bw-preview",o:"h"},
+ {t:"DJ Snake",k:"Live · Festival · FPV",p:"snake-fpv",o:"v"},
+ {t:"Fashion",k:"Moda · Lifestyle · Cámara",v:"WkOcuiHIMuE",p:"campaign-01",o:"h"},
+ {t:"Modeling",k:"Ropa · Modelaje · Cámara",v:"epeH2u75TkA",s:1,p:"campaign-04",o:"v"},
+ {t:"Fireworks EMF",k:"EMF · Pirotecnia · FPV",p:"fireworks-emf",o:"v"},
+ {t:"Mendivil",k:"Live · FPV · Una sola toma",v:"i6OqvG1eCYg",s:1,p:"mendivil-fpv",o:"v"}
+];
+var LIVE=[
+ {t:"Montecarlo",k:"Live · Performance · Cámara",v:"5pouWl-vLwk",s:1,p:"montecarlo",o:"h"},
+ {t:"Red Bull SK8",k:"Marca · Acción · Cámara",v:"bub7gv2SmIk"},
+ {t:"Coca-Cola",k:"Marca · Live · Cámara",v:"XpS5sg7IqUE"},
+ {t:"Subtronics",k:"Live · Escenario · Redes",v:"S4hGxxwc4sY",p:"subtronics",o:"v"},
+ {t:"Schweppes",k:"Redes · Short · Cámara",v:"Ti1zFw0Polo"},
+ {t:"Yandel",k:"Live · Artista · Cámara",v:"PZanFo7Sm5s",s:1,p:"yandel",o:"v"},
+ {t:"Ed Sheeran",k:"Live · Venue · Cobertura",v:"cZ08D0EYNXw",s:1,p:"ed-sheeran",o:"v"}
+];
+var CORP=[
+ {t:"Feria de la Semilla",k:"Evento corporativo · Comunidad · Cobertura",v:"M0zkbUgC690"},
+ {t:"Dior",k:"Lujo · Belleza · Experiencia",v:"JOHadFvzfYg"},
+ {t:"Fetiche 01",k:"Belleza · Retail · Producto",v:"UZX2aWsXxMI"},
+ {t:"Fetiche 02",k:"Redes · Vertical · Belleza",v:"jLDoPkPJFrQ",s:1},
+ {t:"Fetiche 03",k:"Campaña · Belleza · Producción",v:"4DAwSbhYELk"},
+ {t:"Fetiche 04",k:"Producto · Retail · Entrega",v:"X-BX_eh1_l0"},
+ {t:"Real estate",k:"Arquitectura · Propiedad · Cámara",v:"gq4vHtQV_iQ"},
+ {t:"Fashion Games",k:"Moda · Vertical · Redes",v:"W0s0eNQZJuM",s:1}
+];
+var PLAY='<span class="play" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M3 1.5v13l11-6.5z"/></svg></span>';
+function esc(x){return String(x).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function card(it,i){
+  var b=document.createElement("button");b.type="button";b.className="card rv";
+  var media;
+  if(it.p){
+    var src=(it.pv||it.p);
+    media='<video muted playsinline loop preload="none" poster="media/'+it.p+'.jpg" data-src="media/'+src+'.mp4" aria-hidden="true"></video>';
+  }else{
+    media='<img loading="lazy" alt="" src="https://i.ytimg.com/vi/'+it.v+'/hqdefault.jpg">';
+  }
+  var playable=it.v||it.p;
+  b.innerHTML='<div class="m">'+media+'<span class="n">'+String(i+1).padStart(2,"0")+'</span>'+(it.v?PLAY:'<span class="soon">Corte completo pronto</span>')+'</div><div class="t"><h3>'+esc(it.t)+'</h3><p>'+esc(it.k)+'</p></div>';
+  b.setAttribute("aria-label","Reproducir "+it.t);
+  if(playable)b.addEventListener("click",function(){openModal(it)});
+  return b;
+}
+function fill(id,list){var g=document.getElementById(id);list.forEach(function(it,i){g.appendChild(card(it,i))})}
+fill("g-work",WORK);fill("g-live",LIVE);fill("g-corp",CORP);
+
+// Previews: solo se cargan y reproducen cuando están en pantalla.
+var reduce=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
+var vids=[].slice.call(document.querySelectorAll("video[data-src]"));
+var hero=document.getElementById("herov");
+function arm(v){if(!v.src&&v.dataset.src){v.src=v.dataset.src}}
+if("IntersectionObserver" in window&&!reduce){
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){var v=e.target;if(e.isIntersecting){arm(v);var p=v.play();if(p&&p.catch)p.catch(function(){})}else{v.pause()}})},{rootMargin:"120px"});
+  vids.forEach(function(v){io.observe(v)});
+  if(hero){io.observe(hero)}
+}
+var rio="IntersectionObserver" in window?new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");rio.unobserve(e.target)}})},{threshold:.12}):null;
+[].slice.call(document.querySelectorAll(".rv")).forEach(function(el){rio?rio.observe(el):el.classList.add("in")});
+
+// Modal
+var M=document.getElementById("modal"),box=document.getElementById("mbox"),cap=document.getElementById("mcap"),yt=document.getElementById("myt"),last=null;
+function openModal(it){
+  last=document.activeElement;
+  var vertical=it.s||(!it.v&&it.o==="v");
+  box.className="box"+(vertical?" v":"");
+  if(it.v){
+    box.innerHTML='<iframe src="https://www.youtube-nocookie.com/embed/'+it.v+'?autoplay=1&playsinline=1&rel=0&modestbranding=1" title="'+esc(it.t)+'" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>';
+    yt.href=it.s?"https://youtube.com/shorts/"+it.v:"https://youtu.be/"+it.v;yt.hidden=false;
+  }else{
+    box.innerHTML='<video controls autoplay playsinline src="media/'+(it.pv||it.p)+'.mp4"></video>';
+    yt.hidden=true;
+  }
+  cap.textContent=(it.t+" · "+it.k).toUpperCase();
+  M.classList.add("on");document.body.classList.add("lock");
+  document.getElementById("mx").focus();
+}
+function closeModal(){M.classList.remove("on");document.body.classList.remove("lock");box.innerHTML="";if(last&&last.focus)last.focus()}
+document.getElementById("mx").addEventListener("click",closeModal);
+M.addEventListener("click",function(e){if(e.target===M)closeModal()});
+document.addEventListener("keydown",function(e){if(e.key==="Escape"&&M.classList.contains("on"))closeModal()});
+document.getElementById("yr").textContent=new Date().getFullYear();
+})();
+</script>
+</body>
+</html>
