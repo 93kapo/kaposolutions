@@ -1,27 +1,174 @@
 {
   "_como_editar": "Cada bloque es un trabajo. Cambia el titulo, las etiquetas o el enlace de YouTube y guarda. categoria: corporativo, vivo, fpv o moda. preview: nombre del video corto en la carpeta media (sin .mp4), o deja vacio. vertical: true si el video es 9:16. Si youtube esta vacio, la tarjeta dice 'Corte completo pronto'.",
   "trabajos": [
-    {"titulo": "Feria de la Semilla", "etiquetas": "Evento corporativo · Comunidad · Cobertura", "categoria": "corporativo", "youtube": "https://youtu.be/M0zkbUgC690", "preview": "", "vertical": false},
-    {"titulo": "Dior", "etiquetas": "Lujo · Belleza · Experiencia", "categoria": "corporativo", "youtube": "https://youtu.be/JOHadFvzfYg", "preview": "", "vertical": false},
-    {"titulo": "Coca-Cola", "etiquetas": "Marca · Live · Cámara", "categoria": "corporativo", "youtube": "https://youtu.be/XpS5sg7IqUE", "preview": "", "vertical": false},
-    {"titulo": "Red Bull SK8", "etiquetas": "Marca · Acción · Cámara", "categoria": "corporativo", "youtube": "https://youtu.be/bub7gv2SmIk", "preview": "", "vertical": false},
-    {"titulo": "Schweppes", "etiquetas": "Redes · Short · Cámara", "categoria": "corporativo", "youtube": "https://youtu.be/Ti1zFw0Polo", "preview": "", "vertical": false},
-    {"titulo": "Fetiche 01", "etiquetas": "Belleza · Retail · Producto", "categoria": "corporativo", "youtube": "https://youtu.be/UZX2aWsXxMI", "preview": "", "vertical": false},
-    {"titulo": "Fetiche 02", "etiquetas": "Redes · Vertical · Belleza", "categoria": "corporativo", "youtube": "https://youtube.com/shorts/jLDoPkPJFrQ", "preview": "", "vertical": true},
-    {"titulo": "Fetiche 03", "etiquetas": "Campaña · Belleza · Producción", "categoria": "corporativo", "youtube": "https://youtu.be/4DAwSbhYELk", "preview": "", "vertical": false},
-    {"titulo": "Fetiche 04", "etiquetas": "Producto · Retail · Entrega", "categoria": "corporativo", "youtube": "https://youtu.be/X-BX_eh1_l0", "preview": "", "vertical": false},
-    {"titulo": "Real estate", "etiquetas": "Arquitectura · Propiedad · Cámara", "categoria": "corporativo", "youtube": "https://youtu.be/gq4vHtQV_iQ", "preview": "", "vertical": false},
-    {"titulo": "Aftermovie", "etiquetas": "Live · Artista · Cámara", "categoria": "vivo", "youtube": "https://youtu.be/g7FS1KuEo-s", "preview": "yandel-kapo", "vertical": true},
-    {"titulo": "Myke Towers", "etiquetas": "Live · Artista · Cámara", "categoria": "vivo", "youtube": "https://youtu.be/Kb0t-ABM8lM", "preview": "myke-bw-preview", "poster": "myke-bw", "vertical": false},
-    {"titulo": "Mendivil", "etiquetas": "Live · FPV · Una sola toma", "categoria": "fpv", "youtube": "https://youtube.com/shorts/i6OqvG1eCYg", "preview": "mendivil-fpv", "vertical": true},
-    {"titulo": "DJ Snake", "etiquetas": "Live · Festival · FPV", "categoria": "fpv", "youtube": "", "preview": "snake-fpv", "vertical": true},
-    {"titulo": "Fireworks EMF", "etiquetas": "EMF · Pirotecnia · FPV", "categoria": "fpv", "youtube": "", "preview": "fireworks-emf", "vertical": true},
-    {"titulo": "Montecarlo", "etiquetas": "Live · Performance · Cámara", "categoria": "vivo", "youtube": "https://youtube.com/shorts/5pouWl-vLwk", "preview": "montecarlo", "vertical": true},
-    {"titulo": "Subtronics", "etiquetas": "Live · Escenario · Redes", "categoria": "vivo", "youtube": "https://youtu.be/S4hGxxwc4sY", "preview": "subtronics", "vertical": false},
-    {"titulo": "Yandel", "etiquetas": "Live · Artista · Cámara", "categoria": "vivo", "youtube": "https://youtube.com/shorts/PZanFo7Sm5s", "preview": "yandel", "vertical": true},
-    {"titulo": "Ed Sheeran", "etiquetas": "Live · Venue · Cobertura", "categoria": "vivo", "youtube": "https://youtube.com/shorts/cZ08D0EYNXw", "preview": "ed-sheeran", "vertical": true},
-    {"titulo": "Fashion", "etiquetas": "Moda · Lifestyle · Cámara", "categoria": "moda", "youtube": "https://youtu.be/WkOcuiHIMuE", "preview": "campaign-01", "vertical": false},
-    {"titulo": "Modeling", "etiquetas": "Ropa · Modelaje · Cámara", "categoria": "moda", "youtube": "https://youtube.com/shorts/epeH2u75TkA", "preview": "campaign-04", "vertical": true},
-    {"titulo": "Fashion Games", "etiquetas": "Moda · Vertical · Redes", "categoria": "moda", "youtube": "https://youtube.com/shorts/W0s0eNQZJuM", "preview": "", "vertical": true}
+    {
+      "titulo": "Feria de la Semilla",
+      "etiquetas": "Evento corporativo · Comunidad · Cobertura",
+      "categoria": "corporativo",
+      "youtube": "https://youtu.be/M0zkbUgC690",
+      "preview": "",
+      "vertical": false
+    },
+    {
+      "titulo": "Dior",
+      "etiquetas": "Lujo · Belleza · Experiencia",
+      "categoria": "corporativo",
+      "youtube": "https://youtu.be/JOHadFvzfYg",
+      "preview": "",
+      "vertical": false
+    },
+    {
+      "titulo": "Coca-Cola",
+      "etiquetas": "Marca · Live · Cámara",
+      "categoria": "corporativo",
+      "youtube": "https://youtu.be/XpS5sg7IqUE",
+      "preview": "",
+      "vertical": false
+    },
+    {
+      "titulo": "Red Bull SK8",
+      "etiquetas": "Marca · Acción · Cámara",
+      "categoria": "corporativo",
+      "youtube": "https://youtu.be/bub7gv2SmIk",
+      "preview": "",
+      "vertical": false
+    },
+    {
+      "titulo": "Schweppes",
+      "etiquetas": "Redes · Short · Cámara",
+      "categoria": "corporativo",
+      "youtube": "https://youtu.be/Ti1zFw0Polo",
+      "preview": "",
+      "vertical": false
+    },
+    {
+      "titulo": "Fetiche 01",
+      "etiquetas": "Belleza · Retail · Producto",
+      "categoria": "corporativo",
+      "youtube": "https://youtu.be/UZX2aWsXxMI",
+      "preview": "",
+      "vertical": false
+    },
+    {
+      "titulo": "Fetiche 02",
+      "etiquetas": "Redes · Vertical · Belleza",
+      "categoria": "corporativo",
+      "youtube": "https://youtube.com/shorts/jLDoPkPJFrQ",
+      "preview": "",
+      "vertical": true
+    },
+    {
+      "titulo": "Fetiche 03",
+      "etiquetas": "Campaña · Belleza · Producción",
+      "categoria": "corporativo",
+      "youtube": "https://youtu.be/4DAwSbhYELk",
+      "preview": "",
+      "vertical": false
+    },
+    {
+      "titulo": "Fetiche 04",
+      "etiquetas": "Producto · Retail · Entrega",
+      "categoria": "corporativo",
+      "youtube": "https://youtu.be/X-BX_eh1_l0",
+      "preview": "",
+      "vertical": false
+    },
+    {
+      "titulo": "Real estate",
+      "etiquetas": "Arquitectura · Propiedad · Cámara",
+      "categoria": "corporativo",
+      "youtube": "https://youtu.be/gq4vHtQV_iQ",
+      "preview": "",
+      "vertical": false
+    },
+    {
+      "titulo": "Aftermovie",
+      "etiquetas": "Live · Artista · Cámara",
+      "categoria": "vivo",
+      "youtube": "https://youtu.be/g7FS1KuEo-s",
+      "preview": "yandel-kapo",
+      "vertical": true
+    },
+    {
+      "titulo": "Myke Towers",
+      "etiquetas": "Live · Artista · Cámara",
+      "categoria": "vivo",
+      "youtube": "https://youtu.be/Kb0t-ABM8lM",
+      "preview": "myke-bw-preview",
+      "poster": "myke-bw",
+      "vertical": false
+    },
+    {
+      "titulo": "Mendivil",
+      "etiquetas": "Live · FPV · Una sola toma",
+      "categoria": "fpv",
+      "youtube": "https://youtube.com/shorts/i6OqvG1eCYg",
+      "preview": "mendivil-fpv",
+      "vertical": true
+    },
+    {
+      "titulo": "DJ Snake",
+      "etiquetas": "Live · Festival · FPV",
+      "categoria": "fpv",
+      "youtube": "",
+      "preview": "snake-fpv",
+      "vertical": true
+    },
+    {
+      "titulo": "Fireworks EMF",
+      "etiquetas": "EMF · Pirotecnia · FPV",
+      "categoria": "fpv",
+      "youtube": "",
+      "preview": "fireworks-emf",
+      "vertical": true
+    },
+    {
+      "titulo": "Subtronics",
+      "etiquetas": "Live · Escenario · Redes",
+      "categoria": "vivo",
+      "youtube": "https://youtu.be/S4hGxxwc4sY",
+      "preview": "subtronics",
+      "vertical": false
+    },
+    {
+      "titulo": "Yandel",
+      "etiquetas": "Live · Artista · Cámara",
+      "categoria": "vivo",
+      "youtube": "https://youtube.com/shorts/PZanFo7Sm5s",
+      "preview": "yandel",
+      "vertical": true
+    },
+    {
+      "titulo": "Ed Sheeran",
+      "etiquetas": "Live · Venue · Cobertura",
+      "categoria": "vivo",
+      "youtube": "https://youtube.com/shorts/cZ08D0EYNXw",
+      "preview": "ed-sheeran",
+      "vertical": true
+    },
+    {
+      "titulo": "Fashion",
+      "etiquetas": "Moda · Lifestyle · Cámara",
+      "categoria": "moda",
+      "youtube": "https://youtu.be/WkOcuiHIMuE",
+      "preview": "campaign-01",
+      "vertical": false
+    },
+    {
+      "titulo": "Modeling",
+      "etiquetas": "Ropa · Modelaje · Cámara",
+      "categoria": "moda",
+      "youtube": "https://youtube.com/shorts/epeH2u75TkA",
+      "preview": "campaign-04",
+      "vertical": true
+    },
+    {
+      "titulo": "Fashion Games",
+      "etiquetas": "Moda · Vertical · Redes",
+      "categoria": "moda",
+      "youtube": "https://youtube.com/shorts/W0s0eNQZJuM",
+      "preview": "",
+      "vertical": true
+    }
   ]
 }

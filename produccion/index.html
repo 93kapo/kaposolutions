@@ -204,6 +204,17 @@ footer .row{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px}
 .modal .yt{position:absolute;left:50%;transform:translateX(-50%);bottom:max(14px,env(safe-area-inset-bottom));font-size:14px;color:var(--soft);text-decoration:underline}
 .js .rv{opacity:0;transform:translateY(26px);transition:opacity .9s var(--ease),transform .9s var(--ease);transition-delay:var(--d,0s)}
 .js .rv.in{opacity:1;transform:none}
+/* movimiento fluido (GSAP + Lenis) */
+html.lenis,html.lenis body{height:auto}
+.lenis.lenis-smooth{scroll-behavior:auto!important}
+.lenis.lenis-stopped{overflow:hidden}
+.gs .rv{transition:none;transform:none}
+.gs .card{transition:border-color .25s,box-shadow .4s}
+.gs .btn{transition:border-color .2s,box-shadow .3s}
+.gs .steps::after{transition:none}
+.gs .mani p span{transition:color .35s}
+.gs .hero h1 span{animation:none;transform:none}
+.gs .hero .lead,.gs .hero .cta{animation:none;opacity:1}
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important}
   .js .rv{opacity:1;transform:none}
@@ -358,11 +369,33 @@ footer .row{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px}
   <a class="yt" id="myt" href="#" rel="noopener" target="_blank">Ver en YouTube</a>
 </div>
 
+<script src="vendor/gsap.min.js"></script>
+<script src="vendor/ScrollTrigger.min.js"></script>
+<script src="vendor/Flip.min.js"></script>
+<script src="vendor/lenis.min.js"></script>
 <script>
 {
 "use strict";
 const $=(s,c=document)=>c.querySelector(s), $$=(s,c=document)=>[...c.querySelectorAll(s)];
 const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+/* movimiento fluido: GSAP (animación) + Lenis (desplazamiento suave). Sin ellos, la página usa las animaciones CSS de respaldo */
+const G=!reduce&&window.gsap&&window.ScrollTrigger?window.gsap:null;
+const FLIP=G&&window.Flip?window.Flip:null;
+let lenis=null;
+if(G){
+  G.registerPlugin(ScrollTrigger);if(FLIP)G.registerPlugin(FLIP);
+  document.documentElement.classList.add("gs");
+  if(window.Lenis){
+    lenis=new Lenis({lerp:.085,wheelMultiplier:1,smoothWheel:true});
+    lenis.on("scroll",ScrollTrigger.update);
+    G.ticker.add(t=>lenis.raf(t*1000));G.ticker.lagSmoothing(0);
+  }
+  document.addEventListener("click",e=>{
+    const a=e.target.closest('a[href^="#"]');if(!a)return;
+    const id=a.getAttribute("href");const t=id.length>1&&document.querySelector(id);
+    if(t&&lenis){e.preventDefault();lenis.scrollTo(t,{offset:-72,duration:1.4,easing:x=>1-Math.pow(1-x,4)});history.replaceState(null,"",id)}
+  });
+}
 const fine=matchMedia("(hover:hover) and (pointer:fine)").matches;
 const esc=x=>String(x??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const ytId=u=>{u=String(u||"").trim();if(/^[\w-]{11}$/.test(u))return u;const m=u.match(/(?:youtu\.be\/|v=|shorts\/|embed\/|live\/)([\w-]{11})/);return m?m[1]:""};
@@ -417,7 +450,13 @@ const st=$("#steps");
 function steps(){const r=st.getBoundingClientRect();st.style.setProperty("--p",Math.min(1,Math.max(0,(innerHeight*.8-r.top)/(innerHeight*.5))).toFixed(3))}
 
 const rio=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");rio.unobserve(e.target)}}),{threshold:.12});
-const watchRv=root=>$$(".rv",root).forEach(el=>rio.observe(el));
+const watchRv=root=>{
+  const els=$$(".rv",root).filter(el=>!el.dataset.rv);
+  els.forEach(el=>el.dataset.rv="1");
+  if(!G){els.forEach(el=>rio.observe(el));return}
+  G.set(els,{autoAlpha:0,y:46});
+  ScrollTrigger.batch(els,{start:"top 90%",once:true,onEnter:b=>G.to(b,{autoAlpha:1,y:0,duration:1.15,ease:"expo.out",stagger:.09,overwrite:true,clearProps:"transform"})});
+};
 
 const vio=new IntersectionObserver(es=>es.forEach(e=>{const vd=e.target;if(e.isIntersecting){if(!vd.getAttribute("src")&&vd.dataset.src)vd.src=vd.dataset.src;const p=vd.play();if(p&&p.catch)p.catch(()=>{})}else vd.pause()}),{rootMargin:"150px"});
 
@@ -442,15 +481,23 @@ function render(list){
     const it=list[+c.dataset.i];
     c.addEventListener("click",()=>openModal(it));
     if(fine&&!reduce){
-      c.addEventListener("pointermove",e=>{const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;c.style.transform="perspective(900px) rotateY("+(x*7)+"deg) rotateX("+(-y*7)+"deg) translateY(-4px)"});
-      c.addEventListener("pointerleave",()=>{c.style.transform="";stopPeek(c)});
+      c.addEventListener("pointermove",e=>{const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
+        if(G)G.to(c,{rotationY:x*8,rotationX:-y*8,y:-6,transformPerspective:900,duration:.7,ease:"power3.out",overwrite:"auto"});
+        else c.style.transform="perspective(900px) rotateY("+(x*7)+"deg) rotateX("+(-y*7)+"deg) translateY(-4px)"});
+      c.addEventListener("pointerleave",()=>{if(G)G.to(c,{rotationY:0,rotationX:0,y:0,duration:1,ease:"elastic.out(1,.6)",overwrite:"auto"});else c.style.transform="";stopPeek(c)});
       const id=ytId(it.youtube);
       if(id&&!it.preview)c.addEventListener("pointerenter",()=>peek(c,id));
     }
   });
   const counts={todo:list.length};list.forEach(it=>counts[it.categoria]=(counts[it.categoria]||0)+1);
   $("#chips").innerHTML=Object.keys(CATS).filter(k=>counts[k]).map(k=>'<button type="button" class="chip" data-c="'+k+'" aria-pressed="'+(k==="todo")+'">'+CATS[k]+'<small>'+counts[k]+'</small></button>').join("");
-  $$(".chip").forEach(b=>b.addEventListener("click",()=>{$$(".chip").forEach(x=>x.setAttribute("aria-pressed",String(x===b)));const cat=b.dataset.c;$$(".card",g).forEach(card=>card.classList.toggle("hide",cat!=="todo"&&card.dataset.cat!==cat))}));
+  $$(".chip").forEach(b=>b.addEventListener("click",()=>{$$(".chip").forEach(x=>x.setAttribute("aria-pressed",String(x===b)));const cat=b.dataset.c,cards=$$(".card",g);const state=FLIP&&FLIP.getState(cards);
+    cards.forEach(card=>card.classList.toggle("hide",cat!=="todo"&&card.dataset.cat!==cat));
+    if(state)FLIP.from(state,{duration:.75,ease:"power3.inOut",absolute:true,scale:true,stagger:.02,
+      onEnter:els=>G.fromTo(els,{autoAlpha:0,scale:.85},{autoAlpha:1,scale:1,duration:.6,ease:"power3.out"}),
+      onLeave:els=>G.to(els,{autoAlpha:0,scale:.85,duration:.4,ease:"power2.in"}),
+      onComplete:()=>ScrollTrigger.refresh()});
+    else if(G)ScrollTrigger.refresh()}));
   const pv=list.filter(it=>it.preview);
   $("#strip").innerHTML=[...pv,...pv].map((it,i)=>'<figure style="--r:'+((i%2?1:-1)*(1+i%3))+'deg"><img loading="lazy" alt="" src="media/'+esc(it.poster||it.preview)+'.jpg"><figcaption>'+esc(it.titulo)+'</figcaption></figure>').join("");
 }
@@ -468,14 +515,33 @@ function openModal(it){
   if(id){box.innerHTML='<iframe src="https://www.youtube-nocookie.com/embed/'+id+'?autoplay=1&playsinline=1&rel=0&modestbranding=1" title="'+esc(it.titulo)+'" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>';yt.href=/shorts\//.test(it.youtube)?"https://youtube.com/shorts/"+id:"https://youtu.be/"+id;yt.hidden=false}
   else{box.innerHTML='<video controls autoplay playsinline src="media/'+esc(it.preview)+'.mp4"></video>';yt.hidden=true}
   cap.textContent=(it.titulo+(it.etiquetas?" · "+it.etiquetas:"")).toUpperCase();
-  M.classList.add("on");document.body.classList.add("lock");$("#mx").focus();
+  M.classList.add("on");document.body.classList.add("lock");if(lenis)lenis.stop();$("#mx").focus();
 }
-function closeModal(){M.classList.remove("on");document.body.classList.remove("lock");box.innerHTML="";if(last&&last.focus)last.focus()}
+function closeModal(){M.classList.remove("on");document.body.classList.remove("lock");if(lenis)lenis.start();box.innerHTML="";if(last&&last.focus)last.focus()}
 $("#mx").addEventListener("click",closeModal);
 M.addEventListener("click",e=>{if(e.target===M)closeModal()});
 addEventListener("keydown",e=>{if(e.key==="Escape"&&M.classList.contains("on"))closeModal()});
 
 watchRv(document);
+if(G){
+  /* entrada del hero */
+  const tl=G.timeline({defaults:{ease:"expo.out"}});
+  tl.from(".hero h1 span",{yPercent:110,duration:1.4,stagger:.07})
+    .from(".rot",{autoAlpha:0,y:24,duration:1},"-=.95")
+    .from(".hero .lead",{autoAlpha:0,y:24,duration:1},"-=.8")
+    .from(".hero .cta .btn",{autoAlpha:0,y:24,duration:.9,stagger:.08},"-=.75")
+    .from(".hud,.vf i",{autoAlpha:0,duration:1.2,stagger:.04},"-=1.2");
+  /* al salir del hero, el texto se eleva y se desvanece */
+  G.to(".hero .wrap",{yPercent:-18,autoAlpha:.15,ease:"none",scrollTrigger:{trigger:".hero",start:"top top",end:"bottom top",scrub:true}});
+  /* la cinta se inclina con la velocidad del scroll */
+  const skew=G.quickTo("#strip","skewX",{duration:.6,ease:"power3"});
+  ScrollTrigger.create({onUpdate:self=>skew(Math.max(-6,Math.min(6,self.getVelocity()/-350)))});
+  /* botones magnéticos */
+  if(fine)$$(".btn").forEach(b=>{const qx=G.quickTo(b,"x",{duration:.5,ease:"power3"}),qy=G.quickTo(b,"y",{duration:.5,ease:"power3"});
+    b.addEventListener("pointermove",e=>{const r=b.getBoundingClientRect();qx((e.clientX-r.left-r.width/2)*.25);qy((e.clientY-r.top-r.height/2)*.35)});
+    b.addEventListener("pointerleave",()=>{qx(0);qy(0)})});
+  addEventListener("load",()=>ScrollTrigger.refresh());
+}
 $("#yr").textContent=new Date().getFullYear();
 onScroll();
 }
