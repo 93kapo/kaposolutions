@@ -1,7 +1,20 @@
 {
   "_como_editar": "Tienda de equipo usado. Cada bloque dentro de 'articulos' es un equipo a la venta. Copia el ejemplo de abajo, quítale el guion bajo al nombre ('_ejemplo' → pon el bloque dentro de 'articulos') y llena los datos. stock: cuántos tienes (0 = Agotado). precio: escríbelo como quieras que se vea, por ejemplo 'Q4,500'; si lo dejas vacío dice 'Precio por WhatsApp'. foto: nombre del archivo dentro de la carpeta shop/fotos. enlace_pago: el enlace de pago de ese equipo (por ejemplo, el de NeoNet cuando lo tengas); si está vacío, el botón de pagar no aparece y se compra por WhatsApp. enlace_pago_general: un solo enlace de pago para toda la tienda; se usa en los equipos que no tengan su propio enlace.",
   "enlace_pago_general": "",
-  "articulos": [],
+  "articulos": [
+    {
+      "nombre": "Lente Tamron 70-180 mm f/2.8",
+      "nombre_en": "Tamron 70-180mm f/2.8 lens",
+      "estado": "Usado, como nuevo",
+      "estado_en": "Used, like new",
+      "detalle": "Apertura fija f/2.8. Incluye filtro UV y su tapa. Precio negociable.",
+      "detalle_en": "Constant f/2.8 aperture. Includes a UV filter and its lens cap. Price negotiable.",
+      "precio": "",
+      "stock": 1,
+      "foto": "",
+      "enlace_pago": ""
+    }
+  ],
   "_ejemplo": {
     "nombre": "Nombre del equipo",
     "nombre_en": "Gear name in English",
