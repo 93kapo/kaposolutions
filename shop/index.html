@@ -120,11 +120,11 @@ const $=(s,c=document)=>c.querySelector(s),$$=(s,c=document)=>[...c.querySelecto
 const esc=x=>String(x??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 let LANG="en";try{if(localStorage.getItem("rk.lang")==="es")LANG="es"}catch(e){}
 const T={
- en:{title:"Shop · Used gear · Kapo Solutions",wa_hi:"Hi Kapo, I have a question about the used gear in your shop.",wa_item:"Hi Kapo, I'm interested in: ",
-  ask:"Ask on WhatsApp",pay:"Pay online",ask_price:"Price on WhatsApp",sold:"Sold out",only1:"Only 1 in stock",n_stock:n=>n+" in stock",
+ en:{title:"Shop · Used gear · Kapo Solutions",wa_hi:"Hi Kapo, I have a question about the used gear in your shop.",wa_item:"Hi, I'm interested in this item I saw on kaposolutions.com: ",
+  ask:"Request a quote on WhatsApp",pay:"Pay online",ask_price:"Price on WhatsApp",sold:"Sold out",only1:"Only 1 in stock",n_stock:n=>n+" in stock",
   e_h:"No used gear listed right now.",e_p:"New items show up here as soon as they’re listed. Looking for something specific? Ask us on WhatsApp.",e_b:"Ask on WhatsApp",fail:"The shop couldn’t load. Please reload the page."},
- es:{title:"Tienda · Equipo usado · Kapo Solutions",wa_hi:"Hola Kapo, tengo una pregunta sobre el equipo usado de tu tienda.",wa_item:"Hola Kapo, me interesa: ",
-  ask:"Preguntar por WhatsApp",pay:"Pagar en línea",ask_price:"Precio por WhatsApp",sold:"Agotado",only1:"Solo queda 1",n_stock:n=>"Quedan "+n,
+ es:{title:"Tienda · Equipo usado · Kapo Solutions",wa_hi:"Hola Kapo, tengo una pregunta sobre el equipo usado de tu tienda.",wa_item:"Hola, estoy interesado en este artículo que vi en kaposolutions.com: ",
+  ask:"Solicitar cotización por WhatsApp",pay:"Pagar en línea",ask_price:"Precio por WhatsApp",sold:"Agotado",only1:"Solo queda 1",n_stock:n=>"Quedan "+n,
   e_h:"Por ahora no hay equipo usado a la venta.",e_p:"Los equipos aparecen aquí en cuanto se publican. ¿Buscas algo en especial? Pregúntanos por WhatsApp.",e_b:"Preguntar por WhatsApp",fail:"No se pudo cargar la tienda. Recarga la página."}
 };
 const ES_TXT={skip:"Saltar al contenido",a_menu:"Menú",n1:"Producción audiovisual",n2:"Tienda",a_lang:"English",k1:"Equipo usado",
