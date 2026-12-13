@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="es">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -236,6 +236,8 @@ header.s,header.mo{background:rgba(13,14,17,.86);-webkit-backdrop-filter:saturat
 .md summary::-webkit-details-marker{display:none}
 .md summary::after{content:"+";font:500 20px/1 var(--mono);transition:transform .3s var(--spring)}
 .md details[open] summary::after{transform:rotate(45deg)}
+.md .fxh{margin:18px 0 8px;font-size:var(--t-md);font-weight:700;letter-spacing:-.01em}
+.md .fxh small{margin-left:8px;font:600 10.5px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--mut)}
 .pts{list-style:none;display:grid;gap:9px;margin-top:4px}
 .pts li{position:relative;padding-left:20px;font-size:15px;color:#d0d3d9;line-height:1.5}
 .pts li::before{content:"";position:absolute;left:2px;top:.62em;width:8px;height:2px;background:var(--lime)}
@@ -414,6 +416,8 @@ main{transition:opacity .17s ease}main.fx{opacity:0}
 
 @media (hover:hover) and (pointer:fine){
   .nav nav a:hover{color:var(--txt);background:rgba(255,255,255,.06)}
+.nav nav a.nbuy{background:var(--lime);color:#0b0c0f;font-weight:700;margin:0 6px;white-space:nowrap}
+.nav nav a.nbuy:hover{background:var(--lime);filter:brightness(1.08)}
   .lang:hover{border-color:var(--lime)}
   .btn:hover{transform:translateY(-2px)}
   .btn.p:hover{box-shadow:0 16px 40px -10px rgba(183,243,107,.7)}
@@ -438,6 +442,7 @@ main{transition:opacity .17s ease}main.fx{opacity:0}
   section{padding:64px 0}
   .hero{padding-top:calc(var(--hd) + env(safe-area-inset-top) + 22px);padding-bottom:48px}
   .nav nav a{display:none}
+  .nav nav a.nbuy{display:inline-flex;padding:0 12px;font-size:14px}
   .burger{display:inline-block}
   .hgrid{margin-top:22px}
   .bay{padding:8px;border-radius:18px;margin:0 -6px}
@@ -488,6 +493,7 @@ main{transition:opacity .17s ease}main.fx{opacity:0}
   <a class="brand" href="#top" aria-label="RK SUITE"><img src="logo.svg" alt="" width="32" height="32"><span>RK SUITE</span></a>
   <nav>
     <a href="#catalogo" data-i="n1">Qué hace</a><a href="#pasos" data-i="n2">Cómo se usa</a><a href="#precio" data-i="n3">Precio</a><a href="#faq" data-i="n4">Preguntas</a>
+    <a class="nbuy" href="#precio" data-i="nbuy">Comprar · 49.99 USD</a>
     <button class="lang" id="lang" type="button" aria-label="Idioma / Language">EN</button>
     <button class="burger" id="burger" type="button" aria-expanded="false" aria-controls="mnav" aria-label="Abrir menú"><i></i><i></i><i></i></button>
   </nav>
@@ -607,11 +613,11 @@ main{transition:opacity .17s ease}main.fx{opacity:0}
 
 <section id="catalogo" style="padding-top:40px">
   <div class="wrap">
-    <div class="sec-h rv"><div class="tc"><b>02</b><i></i><span data-i="m_e2">El catálogo completo</span></div><h2 data-i="m_h2">Diez módulos. <em>Un solo timeline.</em></h2><p class="lead" data-i="m_p2">Cada pestaña del panel, contada tal como es. Las marcas de color te dicen en qué programa está.</p></div>
+    <div class="sec-h rv"><div class="tc"><b>02</b><i></i><span data-i="m_e2">El catálogo completo</span></div><h2 data-i="m_h2">Ocho módulos. <em>Un solo timeline.</em></h2><p class="lead" data-i="m_p2">Cada pestaña del panel, contada tal como es. Las marcas de color te dicen en qué programa está.</p></div>
     <div class="cat">
       <aside class="rail" aria-hidden="true">
         <div class="tc"><span data-i="rail_e">Reproduciendo</span></div>
-        <div class="big"><span id="rn">01</span><small>/10</small></div>
+        <div class="big"><span id="rn">01</span><small>/08</small></div>
         <div class="tcode" id="rtc">00:00:00:00</div>
         <div class="rname" id="rname">Speed Ramp</div>
         <div class="legend"><span><i></i>DaVinci Resolve Studio</span><span><i class="pp"></i><span data-i="lg_pp">Premiere Pro (beta)</span></span></div>
@@ -642,39 +648,22 @@ main{transition:opacity .17s ease}main.fx{opacity:0}
           </div>
         </article>
 
-        <article class="md" id="mod-trans" data-host="rp*" data-name="Transiciones RK">
+        <span id="mod-fx" aria-hidden="true"></span>
+        <article class="md" id="mod-trans" data-host="rp*" data-name="Transiciones y efectos">
           <div class="md-in">
             <div>
               <div class="md-n">02 · <span data-i="tab_trans">Pestaña Transiciones y efectos</span></div>
-              <h3 data-i="m5h">Transiciones RK <em>con golpe</em></h3>
-              <p class="say" data-i="m5g">Ocho plantillas de transición listas para tu corte.</p>
+              <h3 data-i="m5h">Transiciones y efectos <em>con golpe</em></h3>
+              <p class="say" data-i="m5g">Ocho plantillas de transición listas para tu corte, y una biblioteca de efectos de luz, película y negativo.</p>
               <div class="tags"><span>RK Whip</span><span>RK Whip Horizontal</span><span>RK Whip Vertical</span><span>RK Zoom Tunnel</span><span>RK Push Zoom</span><span>RK Dream Dissolve</span><span>RK Flash Cut</span><span>RK RGB Hit</span></div>
-              <div class="av"><span data-i="av_r8">Resolve · las 8</span><span class="pp" data-i="av_p1">Premiere beta · solo RK Whip</span></div>
-              <p class="only" data-i="only_trans">En Premiere (beta) solo está RK Whip, que se coloca en el corte.</p>
+              <div class="av"><span data-i="av_r8">Resolve · todo</span><span class="pp" data-i="av_p1">Premiere beta · solo RK Whip</span></div>
+              <p class="only" data-i="only_trans">En Premiere (beta) solo está RK Whip, que se coloca en el corte. Los efectos son solo de Resolve.</p>
               <details><summary data-i="more">Qué incluye</summary><ul class="pts">
                 <li data-i="m5p1">RK Whip es editable: acelera y frena dentro de la transición.</li>
                 <li data-i="m5p2">Whip horizontal y vertical, túnel de zoom, push zoom, disolvencia suave, flash cut y golpe RGB.</li>
                 <li data-i="m5p3">RK Flash Cut y RK RGB Hit producen cambios bruscos de luz: lee el aviso de fotosensibilidad.</li>
-              </ul></details>
-            </div>
-            <div class="vis vt" id="vt" data-pause>
-              <div class="a"></div><div class="b"></div>
-              <div class="mtl" aria-hidden="true"><i></i><i></i><b></b></div>
-              <button class="replay" type="button" id="vtr" data-i="replay">Repetir</button>
-              <span class="cap" style="bottom:38px" data-i="vt_cap">Ilustración de un whip</span>
-            </div>
-          </div>
-        </article>
-
-        <article class="md" id="mod-fx" data-host="r" data-name="Efectos">
-          <div class="md-in">
-            <div>
-              <div class="md-n">03 · <span data-i="tab_trans">Pestaña Transiciones y efectos</span></div>
-              <h3 data-i="m6h">Efectos de luz, <em>película y negativo</em></h3>
-              <p class="say" data-i="m6g">Una biblioteca de efectos por familias. Eliges dónde va y lo aplicas, o lo arrastras al timeline.</p>
-              <div class="av"><span>Resolve</span><span class="no" data-i="av_nop">No en Premiere</span></div>
-              <p class="only" data-i="only_r">Solo en DaVinci Resolve Studio.</p>
-              <details><summary data-i="more">Qué incluye</summary>
+              </ul>
+                <h4 class="fxh" data-i="fx_h">Efectos de luz, película y negativo <small data-i="fx_only">Solo en Resolve</small></h4>
                 <div class="tags">
                   <span class="fam" data-i="fam_luz">Luz</span><span>Flash</span><span>Light leak</span><span data-i="fx_gold">Dorado</span><span data-i="fx_cool">Frío</span>
                   <span class="fam" data-i="fam_opt">Óptica</span><span>Lens flare</span><span data-i="fx_lfw">Lens flare cálido</span>
@@ -692,15 +681,11 @@ main{transition:opacity .17s ease}main.fx{opacity:0}
                 </ul>
               </details>
             </div>
-            <div class="vis" aria-hidden="true" style="background:#0b0c0f;display:grid;grid-template-columns:repeat(4,1fr);gap:6px;padding:12px;aspect-ratio:auto">
-              <div class="ph" style="position:relative;aspect-ratio:1;border-radius:8px;background-image:url(img/search-3.jpg);filter:brightness(1.6) saturate(.6)"></div>
-              <div class="ph" style="position:relative;aspect-ratio:1;border-radius:8px;background-image:url(img/search-3.jpg);filter:sepia(.8) saturate(1.6) hue-rotate(-12deg)"></div>
-              <div class="ph" style="position:relative;aspect-ratio:1;border-radius:8px;background-image:url(img/search-3.jpg);filter:invert(1)"></div>
-              <div class="ph" style="position:relative;aspect-ratio:1;border-radius:8px;background-image:url(img/search-3.jpg);filter:grayscale(1) invert(1) contrast(1.5)"></div>
-              <div class="ph" style="position:relative;aspect-ratio:1;border-radius:8px;background-image:url(img/search-5.jpg);filter:blur(2px) contrast(1.2)"></div>
-              <div class="ph" style="position:relative;aspect-ratio:1;border-radius:8px;background-image:url(img/search-5.jpg);filter:invert(1) hue-rotate(180deg)"></div>
-              <div class="ph" style="position:relative;aspect-ratio:1;border-radius:8px;background-image:url(img/search-5.jpg);filter:saturate(2) hue-rotate(160deg)"></div>
-              <div class="ph" style="position:relative;aspect-ratio:1;border-radius:8px;background-image:url(img/search-5.jpg);filter:contrast(1.4) brightness(.8)"></div>
+            <div class="vis vt" id="vt" data-pause>
+              <div class="a"></div><div class="b"></div>
+              <div class="mtl" aria-hidden="true"><i></i><i></i><b></b></div>
+              <button class="replay" type="button" id="vtr" data-i="replay">Repetir</button>
+              <span class="cap" style="bottom:38px" data-i="vt_cap">Ilustración de un whip</span>
             </div>
           </div>
           <div style="padding:0 26px 26px" class="ba-wrap">
@@ -721,11 +706,11 @@ main{transition:opacity .17s ease}main.fx{opacity:0}
           </div>
         </article>
 
-        <article class="md" id="mod-prisma" data-host="r" data-name="Prisma">
+        <article class="md" id="mod-prisma" data-host="r" data-name="Optics FX">
           <div class="md-in">
             <div>
-              <div class="md-n">04 · <span data-i="tab_prisma">Pestaña Prisma</span></div>
-              <h3 data-i="m7h">Prisma <em>óptico</em></h3>
+              <div class="md-n">03 · <span data-i="tab_prisma">Pestaña Optics FX</span></div>
+              <h3 data-i="m7h">Optics <em>FX</em></h3>
               <p class="say" data-i="m7g">Arrastre suave, estrías de vidrio y bloom cálido sobre tu imagen.</p>
               <div class="av"><span>Resolve</span><span class="no" data-i="av_nop">No en Premiere</span></div>
               <p class="only" data-i="only_r">Solo en DaVinci Resolve Studio.</p>
@@ -755,7 +740,7 @@ main{transition:opacity .17s ease}main.fx{opacity:0}
         <article class="md" id="mod-subs" data-host="rp" data-name="Subtítulos">
           <div class="md-in">
             <div>
-              <div class="md-n">05 · <span data-i="tab_caps">Pestaña Subtítulos</span></div>
+              <div class="md-n">04 · <span data-i="tab_caps">Pestaña Subtítulos</span></div>
               <h3 data-i="m2h2">Subtítulos <em>palabra por palabra</em></h3>
               <p class="say" data-i="m2g">De la voz al texto en el timeline, en un clic y sin salir de tu Mac.</p>
               <div class="av"><span>Resolve</span><span class="pp">Premiere beta</span></div>
@@ -779,7 +764,7 @@ main{transition:opacity .17s ease}main.fx{opacity:0}
         <article class="md" id="mod-music" data-host="rp*" data-name="Música">
           <div class="md-in">
             <div>
-              <div class="md-n">06 · <span data-i="tab_music">Pestaña Música</span></div>
+              <div class="md-n">05 · <span data-i="tab_music">Pestaña Música</span></div>
               <h3 data-i="m3h2">Música <em>marcada al beat</em></h3>
               <p class="say" data-i="m3g">Corta a ritmo: tu canción ya viene marcada en el timeline.</p>
               <div class="av"><span>Resolve</span><span class="pp" data-i="av_pmus">Premiere beta · sin Automix</span></div>
@@ -804,7 +789,7 @@ main{transition:opacity .17s ease}main.fx{opacity:0}
         <article class="md" id="mod-sfx" data-host="rp" data-name="SFX">
           <div class="md-in">
             <div>
-              <div class="md-n">07 · <span data-i="tab_sfx">Pestaña SFX</span></div>
+              <div class="md-n">06 · <span data-i="tab_sfx">Pestaña SFX</span></div>
               <h3 data-i="m4h2">Diseño sonoro <em>automático</em></h3>
               <p class="say" data-i="m4g">Efectos de sonido en tus cortes y transiciones, sacados de tu propia biblioteca.</p>
               <div class="tags"><span data-i="sc1">Aceleración</span><span data-i="sc2">Frenazo</span><span data-i="sc3">Cámara lenta</span><span data-i="sc4">Regreso</span><span data-i="sc5">Transiciones</span><span data-i="sc6">Cortes</span><span data-i="sc7">Movimiento</span></div>
@@ -830,7 +815,7 @@ main{transition:opacity .17s ease}main.fx{opacity:0}
         <article class="md" id="mod-stems" data-host="rp" data-name="Separar voz">
           <div class="md-in">
             <div>
-              <div class="md-n">08 · <span data-i="tab_stems">Separar voz y música</span></div>
+              <div class="md-n">07 · <span data-i="tab_stems">Separar voz y música</span></div>
               <h3 data-i="m8h">Separa la voz <em>de la música</em></h3>
               <p class="say" data-i="m8g">Quita la voz, quédate solo con ella, o abre la canción en 4 pistas.</p>
               <div class="tags"><span data-i="st1">Quitar voz</span><span data-i="st2">Solo voz</span><span data-i="st3">Ambos</span><span data-i="st4">4 pistas: voz, batería, bajo y otros</span></div>
@@ -851,32 +836,10 @@ main{transition:opacity .17s ease}main.fx{opacity:0}
           </div>
         </article>
 
-        <article class="md" id="mod-reframe" data-host="r" data-name="Reencuadre vertical">
-          <div class="md-in">
-            <div>
-              <div class="md-n">09 · <span data-i="tab_home">Pestaña Inicio</span></div>
-              <h3 data-i="m9h">Reencuadre <em>vertical</em></h3>
-              <p class="say" data-i="m9g">Recorta el clip al formato de tu timeline y mueve el encuadre siguiendo a la persona o lo más llamativo.</p>
-              <div class="tags"><span data-i="rf1">Automático</span><span data-i="rf2">Caras</span><span data-i="rf3">Personas</span><span data-i="rf4">Lo llamativo</span></div>
-              <div class="av"><span>Resolve</span><span class="no" data-i="av_nop">No en Premiere</span></div>
-              <p class="only" data-i="only_r">Solo en DaVinci Resolve Studio.</p>
-              <details><summary data-i="more">Qué incluye</summary><ul class="pts">
-                <li data-i="m9p1">Ajustas la suavidad del movimiento y el acercamiento.</li>
-                <li data-i="m9p2">«Quitar» devuelve el clip como estaba; tu rampa no se toca.</li>
-                <li data-i="m9p3">En Inicio también ves un resumen de lo que RK encontró en tu timeline.</li>
-              </ul></details>
-            </div>
-            <div class="vis vr" id="vr" data-pause aria-hidden="true">
-              <div class="ph"></div><div class="win" id="rwin"></div>
-              <span class="cap">16:9 → 9:16</span>
-            </div>
-          </div>
-        </article>
-
         <article class="md" id="mod-ai" data-host="rp" data-name="Búsqueda">
           <div class="md-in" style="grid-template-columns:minmax(0,1fr)">
             <div>
-              <div class="md-n">10 · <span data-i="ai_e">Nuevo · Búsqueda con IA (experimental)</span> <span class="soon" data-i="ai_c3">Experimental</span></div>
+              <div class="md-n">08 · <span data-i="ai_e">Nuevo · Búsqueda con IA (experimental)</span> <span class="soon" data-i="ai_c3">Experimental</span></div>
               <h3 data-i="ai_h">Búsqueda con EmbeddingGemma 2</h3>
               <div class="ai-row">
                 <div>
@@ -1043,7 +1006,7 @@ Object.assign(T.es,{
  pt:"Punto",pt_sp:"velocidad",cv_aria:"Editor de curva de velocidad: arrastra los puntos o usa las flechas",ba_aria:"Antes y después: desliza para comparar",
  title:"RK SUITE · Speed ramps, efectos, subtítulos, música y sonido para DaVinci Resolve y Premiere Pro",
  subs:["cada","palabra","llega","a","tiempo"],subk:4,
- names:["Speed Ramp","Transiciones RK","Efectos","Prisma","Subtítulos","Música","Diseño sonoro","Separar voz","Reencuadre vertical","Búsqueda (experimental)"]
+ names:["Speed Ramp","Transiciones y efectos","Optics FX","Subtítulos","Música","Diseño sonoro","Separar voz","Búsqueda (experimental)"]
 });
 var EN={
  h1:"Draw the curve. The clip obeys.",
@@ -1056,19 +1019,19 @@ var EN={
  pt:"Point",pt_sp:"speed",cv_aria:"Speed curve editor: drag the points or use the arrow keys",ba_aria:"Before and after: slide to compare",
  title:"RK SUITE · Speed ramps, effects, subtitles, music and sound for DaVinci Resolve and Premiere Pro",
  subs:["every","word","lands","on","time"],subk:4,
- names:["Speed Ramp","RK transitions","Effects","Prism","Subtitles","Music","Sound design","Voice split","Vertical reframe","Search (experimental)"],
+ names:["Speed Ramp","Transitions and effects","Optics FX","Subtitles","Music","Sound design","Voice split","Search (experimental)"],
  rec:"RK SUITE 1.x · beta",n5:"Where do you edit?",hud_spd:"Speed",hud_slo:"Slow motion",ed_lbl:"Speed curve",ed_hint:"Drag a point",
  pr_classic:"Classic",pr_impact:"Slow hit",pr_accel:"Speed up",pr_decel:"Slow down",pr_double:"Double hit",
  sig_e:"Signature",sig_q1:"Made by an editor in Guatemala.",sig_q2:"I answer personally.",sig_p:"If something breaks or is unclear, write to me and we will sort it out together.",
  pl_h2:"Where do you <em>edit?</em>",pl_p:"Pick your system and your program: the catalog below shows what you get in each one.",os_leg2:"1 · Your system",os_mac_s:"Apple Silicon · macOS 15+",h_leg:"2 · Your program",
  h_note2:"Tick the programs you use to see their requirements and which modules you get. Purchase is done with the Buy button.",
- m_e2:"The full catalog",m_h2:"Ten modules. <em>One timeline.</em>",m_p2:"Every tab of the panel, described as it is. The color marks tell you which program has it.",
+ m_e2:"The full catalog",nbuy:"Buy · 49.99 USD",m_h2:"Eight modules. <em>One timeline.</em>",m_p2:"Every tab of the panel, described as it is. The color marks tell you which program has it.",
  rail_e:"Now playing",lg_pp:"Premiere Pro (beta)",more:"What it includes",
  tab_clip:"Speed Ramp tab",m1h2:"Speed Ramp <em>without keyframes</em>",
  m1p7:"“Suggest to the beat” (in Resolve): proposes a curve with hits on your song’s drops and bars. It only loads into the editor; nothing changes until you press “Apply to clip”.",
  try_up:"Try it above, with your finger or your mouse ↑",
- tab_trans:"Transitions and effects tab",m5h:"RK transitions <em>that hit</em>",m5g:"Eight transition templates ready for your cut.",
- av_r8:"Resolve · all 8",av_p1:"Premiere beta · RK Whip only",only_trans:"In Premiere (beta) only RK Whip is available, placed at the cut.",
+ tab_trans:"Transitions and effects tab",m5h:"Transitions and effects <em>that hit</em>",m5g:"Eight transition templates ready for your cut, plus a library of light, film and negative effects.",
+ av_r8:"Resolve · everything",av_p1:"Premiere beta · RK Whip only",only_trans:"In Premiere (beta) only RK Whip is available, placed at the cut. The effects are Resolve only.",fx_h:"Light, film and negative effects",fx_only:"Resolve only",
  m5p1:"RK Whip is editable: it speeds up and slows down inside the transition.",
  m5p2:"Horizontal and vertical whip, zoom tunnel, push zoom, soft dissolve, flash cut and RGB hit.",
  m5p3:"RK Flash Cut and RK RGB Hit produce sudden light changes: read the photosensitivity notice.",
@@ -1083,7 +1046,7 @@ var EN={
  m6p3:"The negative family plays once: it does not repeat even if you stretch the clip, to avoid repeated flicker.",
  m6p4:"Favorites and recents keep the ones you use most at hand.",
  ba_l:"Before",fx_neg:"Negative",fx_fl:"Flash",ba_note:"Illustrative: a browser filter on a still photo, moved by you. On your timeline each effect is animated and plays once.",
- tab_prisma:"Prism tab",m7h:"Optical <em>prism</em>",m7g:"Soft smear, glass flutes and warm bloom over your image.",
+ tab_prisma:"Optics FX tab",m7h:"Optics <em>FX</em>",m7g:"Soft smear, glass flutes and warm bloom over your image.",
  pr_shapes:"Shapes",ps1:"Halves",ps2:"Trio",ps3:"Facets",ps4:"Fluted",ps5:"Drag",ps6:"Double",ps7:"Streak",ps8:"Swirl",ps9:"Magnifier",ps10:"Fan",ps11:"Wavy",ps12:"Blocks",ps13:"Rings",ps14:"Sheet",ps15:"Gem",
  pr_moves:"Movement",pm1:"Flat",pm2:"Breath",pm3:"Heartbeat",pm4:"Hit",pm5:"Steps",pm6:"Sway",pm7:"Spin",pm8:"Sweep",pm9:"Drift",
  m7p1:"An editable “Intensity over time” curve, besides the ready-made movements.",m7p2:"Glass controls, such as refraction and frosting.",
@@ -1167,7 +1130,7 @@ document.addEventListener("keydown",function(e){if((e.key==="Escape"||e.key==="E
 window.addEventListener("resize",function(){if(window.innerWidth>820&&root.classList.contains("menu-open"))menu(false)});
 
 // ───────── navegación interna (enlaces antiguos #modulos y #busqueda siguen funcionando) ─────────
-var ALIAS={modulos:"catalogo","mod-speed":"mod-speed","mod-subs":"mod-subs","mod-music":"mod-music","mod-sfx":"mod-sfx",busqueda:"mod-ai"};
+var ALIAS={modulos:"catalogo","mod-fx":"mod-trans","mod-reframe":"catalogo","mod-speed":"mod-speed","mod-subs":"mod-subs","mod-music":"mod-music","mod-sfx":"mod-sfx",busqueda:"mod-ai"};
 function scrollToEl(t){try{t.scrollIntoView({behavior:reduced?"auto":"smooth",block:"start"})}catch(e){t.scrollIntoView(true)}}
 function route(h){
   var id=h.replace(/^#/,"").split("?")[0];id=ALIAS[id]||id;
@@ -1341,7 +1304,7 @@ if(fine&&!reduced)$$(".btn.p").forEach(function(b){
   if(!reduced&&hasIO){new IntersectionObserver(function(e){vm.classList.toggle("play",e[0].isIntersecting)},{threshold:.3}).observe(vm)}
 })();
 // reencuadre: la ventana 9:16 muestra la parte de la foto que tiene debajo
-(function(){var v=el("vr");function sz(){v.style.setProperty("--bw",v.clientWidth+"px");v.style.setProperty("--bh",v.clientHeight+"px")}
+(function(){var v=el("vr");if(!v)return;function sz(){v.style.setProperty("--bw",v.clientWidth+"px");v.style.setProperty("--bh",v.clientHeight+"px")}
   sz();window.addEventListener("resize",sz);
   if(!reduced&&hasIO){new IntersectionObserver(function(e){v.classList.toggle("play",e[0].isIntersecting)},{threshold:.3}).observe(v)}
 })();

@@ -1,20 +1,21 @@
 <!doctype html>
-<html lang="es">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="color-scheme" content="dark">
 <meta name="format-detection" content="telephone=no">
 <script>document.documentElement.className+=" js"</script>
-<title>Producción audiovisual, FPV y drone en Guatemala · Kapo Solutions</title>
-<meta name="description" content="Kapo Solutions (K.A.P.O.) hace producción audiovisual para empresas y marcas: videos corporativos y de marca, cobertura de eventos, aftermovies, documental, fotografía, FPV, drone y postproducción en Guatemala y LATAM.">
+<title>Video production, FPV and drone in Guatemala · Kapo Solutions</title>
+<meta name="description" content="Kapo Solutions (K.A.P.O.) makes video for companies and brands: corporate and brand films, event coverage, aftermovies, documentary, photography, FPV, drone and post-production in Guatemala and Latin America.">
 <meta name="theme-color" content="#0b0c0f">
-<meta property="og:title" content="Kapo Solutions · Producción audiovisual, FPV y drone">
-<meta property="og:description" content="Videos de marca, eventos, aftermovies, documental, FPV, drone y postproducción. Guatemala y LATAM.">
+<meta property="og:title" content="Kapo Solutions · Video production, FPV and drone">
+<meta property="og:description" content="Brand films, events, aftermovies, documentary, FPV, drone and post-production. Guatemala and Latin America.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://kaposolutions.com/produccion/">
 <meta property="og:image" content="https://kaposolutions.com/produccion/media/myke-bw.jpg">
-<meta property="og:locale" content="es_ES">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="es_ES">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <link rel="canonical" href="https://kaposolutions.com/produccion/">
@@ -221,21 +222,28 @@ html.lenis,html.lenis body{height:auto}
   .hero h1 span{transform:none}.hero .lead,.hero .cta{opacity:1}
   .js .mani p span{color:var(--txt)}
 }
+.lang{min-height:40px;min-width:44px;padding:0 10px;margin-right:6px;border-radius:999px;border:1px solid rgba(255,255,255,.18);background:transparent;color:var(--txt);font:700 13px var(--mono,ui-monospace,monospace);letter-spacing:.06em;cursor:pointer}
+.lang:hover{border-color:var(--lime,#B7F36B);color:var(--lime,#B7F36B)}
+.wafab{position:fixed;right:max(18px,env(safe-area-inset-right));bottom:max(18px,env(safe-area-inset-bottom));z-index:90;display:inline-flex;align-items:center;gap:8px;min-height:54px;padding:0 18px 0 14px;border-radius:999px;background:#25D366;color:#06210f;font-weight:800;font-size:15px;box-shadow:0 12px 34px rgba(0,0,0,.45),0 0 0 1px rgba(255,255,255,.08) inset;transition:transform .25s,box-shadow .25s}
+.wafab svg{width:26px;height:26px;fill:currentColor}
+.wafab:hover{transform:translateY(-3px);box-shadow:0 18px 40px rgba(0,0,0,.5)}
+.modal.on~.wafab,body.lock .wafab{display:none}
+@media (max-width:520px){.wafab span{display:none}.wafab{padding:0;width:56px;justify-content:center}}
 </style>
 </head>
 <body>
-<a class="skip" href="#top">Saltar al contenido</a>
+<a class="skip" href="#top" data-t="skip">Skip to content</a>
 <div id="prog" aria-hidden="true"></div>
 <header id="hd"><div class="wrap nav">
   <a class="brand" href="../index.html"><img src="../favicon.svg" alt="" width="28" height="28"><span>Kapo Solutions</span></a>
-  <nav aria-label="Menú">
-    <a href="#trabajo">Trabajo</a><a href="#servicios">Servicios</a><a href="#proceso">Cómo trabajamos</a><a href="#equipo">Equipo</a><a href="../rk-suite/index.html">RK SUITE</a>
-    <a class="pill" href="#contacto">Cotizar</a>
+  <nav aria-label="Menu" data-ta="a_menu">
+    <a href="#trabajo" data-t="n1">Work</a><a href="#servicios" data-t="n2">Services</a><a href="#proceso" data-t="n3">How we work</a><a href="#equipo" data-t="n4">Team</a><a href="../shop/index.html" data-t="n6">Shop</a><a href="../rk-suite/index.html">RK SUITE</a>
+    <button class="lang" id="lang" type="button" aria-label="Español" data-ta="a_lang">ES</button><a class="pill wa-q" href="https://wa.me/50234056149?text=Hi%20Kapo%2C%20I%27d%20like%20a%20quote%20for%20a%20video%20project." rel="noopener" target="_blank" data-t="n5">Get a quote</a>
   </nav>
 </div></header>
 
 <main id="top" tabindex="-1">
-<section class="hero" aria-label="Inicio">
+<section class="hero" aria-label="Home" data-ta="a_home">
   <div class="bg" id="bg"><img src="media/signal-burst.jpg" alt=""><video id="herov" muted playsinline loop autoplay preload="metadata" aria-hidden="true"><source src="media/signal-burst.mp4" type="video/mp4"></video></div>
   <div class="scan"></div>
   <div class="vf" aria-hidden="true"><i></i><i></i><i></i><i></i><span class="x"></span></div>
@@ -244,22 +252,22 @@ html.lenis,html.lenis body{height:auto}
   <div class="hud br" aria-hidden="true">ALT <span id="alt">032</span> M<br>VEL <span id="vel">00</span> KM/H</div>
   <div class="wrap">
     <h1 aria-label="KAPO"><span>K</span><span>A</span><span>P</span><span>O</span></h1>
-    <p class="rot">Producción <span class="w" id="rot"><b class="on">corporativa</b><b>de eventos</b><b>FPV y drone</b><b>documental</b><b>de marca</b><b>aftermovie</b></span></p>
-    <p class="lead">Videos para empresas y marcas en Guatemala y LATAM. Nos integramos a tu brief, a tu producción y a tus lineamientos para entregar piezas que se ven tan bien como tu ejecución.</p>
+    <p class="rot" data-t="rot">Video for <span class="w" id="rot"><b class="on">companies</b><b>events</b><b>FPV and drone</b><b>documentary</b><b>brands</b><b>aftermovies</b></span></p>
+    <p class="lead" data-t="lead">Video for companies and brands in Guatemala and Latin America. We work to your brief, your production and your guidelines, and deliver pieces that look as good as your work.</p>
     <div class="cta">
-      <a class="btn p" href="#contacto">Pedir una cotización <span aria-hidden="true">→</span></a>
-      <a class="btn" href="#trabajo">Ver trabajos</a>
+      <a class="btn p wa-q" href="https://wa.me/50234056149?text=Hi%20Kapo%2C%20I%27d%20like%20a%20quote%20for%20a%20video%20project." rel="noopener" target="_blank"><span data-t="c1">Get a quote on WhatsApp</span> <span aria-hidden="true">→</span></a>
+      <a class="btn" href="#trabajo" data-t="c2">See our work</a>
     </div>
   </div>
   <span class="cue" aria-hidden="true"></span>
 </section>
 
-<div class="mq" aria-label="Marcas y artistas en el portafolio"><div class="t" id="mq"></div></div>
+<div class="mq" aria-label="Brands and artists in the portfolio" data-ta="a_mq"><div class="t" id="mq"></div></div>
 
-<section class="mani" aria-label="Qué hacemos">
+<section class="mani" aria-label="What we do" data-ta="a_mani">
   <div class="wrap">
-    <div class="k rv"><b>01</b><i></i>Qué hacemos</div>
-    <p id="mani">Una sola unidad para todo el movimiento: <span class="a">FPV</span>, <span class="a">drone</span>, cámara en tierra y postproducción. Llegamos con una ruta técnica clara, grabamos lo que otros no alcanzan y entregamos listo para cada canal.</p>
+    <div class="k rv"><b>01</b><i></i><span data-t="k1">What we do</span></div>
+    <p id="mani" data-t="mani">One crew for every kind of movement: <span class="a">FPV</span>, <span class="a">drone</span>, ground camera and post-production. We arrive with a clear technical plan, get the shots others can’t reach, and deliver ready for every channel.</p>
   </div>
 </section>
 
@@ -268,29 +276,29 @@ html.lenis,html.lenis body{height:auto}
 <section id="trabajo" style="padding-top:0">
   <div class="wrap">
     <div class="sec-h rv">
-      <div class="k"><b>02</b><i></i>Portafolio</div>
-      <h2>Nuestro <em>trabajo.</em></h2>
-      <p class="lead">Campañas, eventos corporativos, conciertos, moda y vuelos FPV. Pasa el cursor para ver un adelanto y toca para verlo completo aquí mismo.</p>
+      <div class="k"><b>02</b><i></i><span data-t="k2">Portfolio</span></div>
+      <h2 data-t="h2a">Our <em>work.</em></h2>
+      <p class="lead" data-t="l2">Campaigns, corporate events, concerts, fashion and FPV flights. Hover for a preview, and tap to watch the full piece right here.</p>
     </div>
-    <div class="chips rv" id="chips" role="group" aria-label="Filtrar trabajos"></div>
-    <div class="grid" id="grid"><noscript><p class="lead">Activa JavaScript para ver el portafolio.</p></noscript></div>
+    <div class="chips rv" id="chips" role="group" aria-label="Filter work" data-ta="a_chips"></div>
+    <div class="grid" id="grid"><noscript><p class="lead" data-t="nojs">Turn on JavaScript to see the portfolio.</p></noscript></div>
   </div>
 </section>
 
 <section id="servicios">
   <div class="wrap">
     <div class="sec-h rv">
-      <div class="k"><b>03</b><i></i>Servicios</div>
-      <h2>Todo el proceso, <em>o la parte que necesites.</em></h2>
-      <p class="lead">Podemos llevar el proyecto completo o sumarnos a tu agencia o productora con cámara, FPV, drone o postproducción.</p>
+      <div class="k"><b>03</b><i></i><span data-t="k3">Services</span></div>
+      <h2 data-t="h2b">The whole process, <em>or just the part you need.</em></h2>
+      <p class="lead" data-t="l3">We can run the whole project, or join your agency or production company with camera, FPV, drone or post-production.</p>
     </div>
     <div class="svc">
-      <article class="rv"><svg viewBox="0 0 36 36"><rect x="4" y="9" width="21" height="18" rx="3"/><path d="M25 15l7-4v14l-7-4"/></svg><h3>Video corporativo y de marca</h3><p>Campañas, comerciales, videos institucionales, producto y contenido para redes.</p></article>
-      <article class="rv" style="--d:.06s"><svg viewBox="0 0 36 36"><path d="M6 30V14l12-8 12 8v16"/><path d="M14 30v-9h8v9"/></svg><h3>Eventos y aftermovies</h3><p>Lanzamientos, ferias, convenciones, conciertos y festivales, con entregas rápidas para redes.</p></article>
-      <article class="rv" style="--d:.12s"><svg viewBox="0 0 36 36"><circle cx="9" cy="9" r="4"/><circle cx="27" cy="9" r="4"/><circle cx="9" cy="27" r="4"/><circle cx="27" cy="27" r="4"/><path d="M12 12l12 12M24 12L12 24"/><rect x="14" y="14" width="8" height="8" rx="2"/></svg><h3>FPV y drone</h3><p>Vuelos de precisión dentro del evento, tomas aéreas de escala, inmobiliario y espacios.</p></article>
-      <article class="rv" style="--d:.18s"><svg viewBox="0 0 36 36"><rect x="4" y="8" width="28" height="21" rx="3"/><circle cx="18" cy="18.5" r="6"/><path d="M12 8l2-3h8l2 3"/></svg><h3>Documental y fotografía</h3><p>Historias de marca, proyectos sociales y comunitarios, y fotografía de cobertura.</p></article>
-      <article class="rv" style="--d:.24s"><svg viewBox="0 0 36 36"><path d="M4 26h28M4 18h28M4 10h28"/><circle cx="12" cy="10" r="3"/><circle cx="24" cy="18" r="3"/><circle cx="15" cy="26" r="3"/></svg><h3>Postproducción</h3><p>Edición, color, sonido, subtítulos y versiones verticales y horizontales listas para publicar.</p></article>
-      <article class="rv" style="--d:.3s"><svg viewBox="0 0 36 36"><circle cx="13" cy="12" r="5"/><circle cx="25" cy="14" r="4"/><path d="M4 30c1-6 5-9 9-9s8 3 9 9M22 22c4 0 8 2 9 7"/></svg><h3>Equipo para tu producción</h3><p>Operadores de cámara, FPV y drone para agencias y productoras que necesitan reforzar su equipo.</p></article>
+      <article class="rv"><svg viewBox="0 0 36 36"><rect x="4" y="9" width="21" height="18" rx="3"/><path d="M25 15l7-4v14l-7-4"/></svg><h3 data-t="sv0h">Corporate and brand video</h3><p data-t="sv0p">Campaigns, commercials, company films, product and social content.</p></article>
+      <article class="rv" style="--d:.06s"><svg viewBox="0 0 36 36"><path d="M6 30V14l12-8 12 8v16"/><path d="M14 30v-9h8v9"/></svg><h3 data-t="sv1h">Events and aftermovies</h3><p data-t="sv1p">Launches, fairs, conventions, concerts and festivals, with fast turnaround for social.</p></article>
+      <article class="rv" style="--d:.12s"><svg viewBox="0 0 36 36"><circle cx="9" cy="9" r="4"/><circle cx="27" cy="9" r="4"/><circle cx="9" cy="27" r="4"/><circle cx="27" cy="27" r="4"/><path d="M12 12l12 12M24 12L12 24"/><rect x="14" y="14" width="8" height="8" rx="2"/></svg><h3 data-t="sv2h">FPV and drone</h3><p data-t="sv2p">Precision flights through the event, large-scale aerials, real estate and spaces.</p></article>
+      <article class="rv" style="--d:.18s"><svg viewBox="0 0 36 36"><rect x="4" y="8" width="28" height="21" rx="3"/><circle cx="18" cy="18.5" r="6"/><path d="M12 8l2-3h8l2 3"/></svg><h3 data-t="sv3h">Documentary and photography</h3><p data-t="sv3p">Brand stories, social and community projects, and event photography.</p></article>
+      <article class="rv" style="--d:.24s"><svg viewBox="0 0 36 36"><path d="M4 26h28M4 18h28M4 10h28"/><circle cx="12" cy="10" r="3"/><circle cx="24" cy="18" r="3"/><circle cx="15" cy="26" r="3"/></svg><h3 data-t="sv4h">Post-production</h3><p data-t="sv4p">Editing, color, sound, subtitles, and vertical and horizontal versions ready to post.</p></article>
+      <article class="rv" style="--d:.3s"><svg viewBox="0 0 36 36"><circle cx="13" cy="12" r="5"/><circle cx="25" cy="14" r="4"/><path d="M4 30c1-6 5-9 9-9s8 3 9 9M22 22c4 0 8 2 9 7"/></svg><h3 data-t="sv5h">Crew for your production</h3><p data-t="sv5p">Camera, FPV and drone operators for agencies and production companies that need extra hands.</p></article>
     </div>
   </div>
 </section>
@@ -298,30 +306,30 @@ html.lenis,html.lenis body{height:auto}
 <section id="proceso" style="padding-top:20px">
   <div class="wrap">
     <div class="sec-h rv">
-      <div class="k"><b>04</b><i></i>Cómo trabajamos</div>
-      <h2>Alcance claro. <em>Ejecución precisa.</em></h2>
-      <p class="lead">Entramos a tu equipo con un plan concreto: menos fricción, más toma.</p>
+      <div class="k"><b>04</b><i></i><span data-t="k4">How we work</span></div>
+      <h2 data-t="h2c">Clear scope. <em>Precise execution.</em></h2>
+      <p class="lead" data-t="l4">We join your team with a concrete plan: less friction, more shots.</p>
     </div>
     <ol class="steps" id="steps">
-      <li class="rv"><b><i>01</i>Brief</b><span>Objetivo, locación, agenda, entregables y referencias. Te enviamos una propuesta con alcance y tiempos.</span></li>
-      <li class="rv" style="--d:.08s"><b><i>02</i>Coordinación</b><span>Ruta técnica, accesos, seguridad y comunicación directa con tu equipo.</span></li>
-      <li class="rv" style="--d:.16s"><b><i>03</i>Captura</b><span>FPV, drone estabilizado y cámara en tierra, con respaldo del material el mismo día.</span></li>
-      <li class="rv" style="--d:.24s"><b><i>04</i>Entrega</b><span>Selección, edición, color y formatos finales para cada canal, con rondas de revisión.</span></li>
+      <li class="rv"><b><i>01</i><span data-t="st0h">Brief</span></b><span data-t="st0p">Goal, location, schedule, deliverables and references. We send you a proposal with scope and timing.</span></li>
+      <li class="rv" style="--d:.08s"><b><i>02</i><span data-t="st1h">Coordination</span></b><span data-t="st1p">Technical plan, access, safety and direct contact with your team.</span></li>
+      <li class="rv" style="--d:.16s"><b><i>03</i><span data-t="st2h">Capture</span></b><span data-t="st2p">FPV, stabilized drone and ground camera, with footage backed up the same day.</span></li>
+      <li class="rv" style="--d:.24s"><b><i>04</i><span data-t="st3h">Delivery</span></b><span data-t="st3p">Selects, editing, color and final formats for each channel, with review rounds.</span></li>
     </ol>
   </div>
 </section>
 
-<section aria-label="Por qué trabajar con nosotros" style="padding-top:20px">
+<section aria-label="Why work with us" data-ta="a_why" style="padding-top:20px">
   <div class="wrap">
     <div class="sec-h rv">
-      <div class="k"><b>05</b><i></i>Por qué trabajar con nosotros</div>
-      <h2>Lo que puedes <em>esperar.</em></h2>
+      <div class="k"><b>05</b><i></i><span data-t="k5">Why work with us</span></div>
+      <h2 data-t="h2d">What you can <em>expect.</em></h2>
     </div>
     <div class="why">
-      <div class="rv"><b>Un solo contacto</b><span>Hablas con quien dirige y graba tu proyecto, de la propuesta a la entrega.</span></div>
-      <div class="rv" style="--d:.06s"><b>Experiencia en vivo</b><span>Conciertos, festivales y activaciones de marca: sabemos grabar cuando solo hay una oportunidad.</span></div>
-      <div class="rv" style="--d:.12s"><b>Todo en casa</b><span>FPV, drone, cámara y postproducción con el mismo equipo, sin intermediarios.</span></div>
-      <div class="rv" style="--d:.18s"><b>Listo para empresas</b><span>Propuesta por escrito, factura y registro como proveedor cuando tu empresa lo pida.</span></div>
+      <div class="rv"><b data-t="w0h">One point of contact</b><span data-t="w0p">You talk to the person who directs and shoots your project, from proposal to delivery.</span></div>
+      <div class="rv" style="--d:.06s"><b data-t="w1h">Live experience</b><span data-t="w1p">Concerts, festivals and brand activations: we know how to shoot when there’s only one chance.</span></div>
+      <div class="rv" style="--d:.12s"><b data-t="w2h">All in house</b><span data-t="w2p">FPV, drone, camera and post-production by the same team, with no middlemen.</span></div>
+      <div class="rv" style="--d:.18s"><b data-t="w3h">Ready for companies</b><span data-t="w3p">Written proposal, invoice and supplier registration when your company asks for it.</span></div>
     </div>
   </div>
 </section>
@@ -329,13 +337,13 @@ html.lenis,html.lenis body{height:auto}
 <section id="equipo" style="padding-top:20px">
   <div class="wrap">
     <div class="sec-h rv">
-      <div class="k"><b>06</b><i></i>Equipo</div>
-      <h2>Quién está <em>detrás de la cámara.</em></h2>
-      <p class="lead">Un equipo base que crece con colaboradores de confianza según lo que pida cada proyecto.</p>
+      <div class="k"><b>06</b><i></i><span data-t="k6">Team</span></div>
+      <h2 data-t="h2e">Who’s <em>behind the camera.</em></h2>
+      <p class="lead" data-t="l6">A core team that grows with trusted collaborators as each project needs.</p>
     </div>
     <div class="team">
-      <a class="rv" href="https://instagram.com/93kapo" rel="noopener" target="_blank"><span>DIRECCIÓN · FPV · DRONE · CÁMARA</span><b>Kapo</b><em>@93kapo</em></a>
-      <a class="rv" style="--d:.08s" href="https://instagram.com/_redbackpack" rel="noopener" target="_blank"><span>CÁMARA · EDICIÓN · COLOR</span><b>Edwin Braham</b><em>@_redbackpack</em></a>
+      <a class="rv" href="https://instagram.com/93kapo" rel="noopener" target="_blank"><span data-t="r1">DIRECTING · FPV · DRONE · CAMERA</span><b>Kapo</b><em>@93kapo</em></a>
+      <a class="rv" style="--d:.08s" href="https://instagram.com/_redbackpack" rel="noopener" target="_blank"><span data-t="r2">CAMERA · EDITING · COLOR</span><b>Edwin Braham</b><em>@_redbackpack</em></a>
     </div>
   </div>
 </section>
@@ -343,13 +351,13 @@ html.lenis,html.lenis body{height:auto}
 <section id="contacto">
   <div class="wrap">
     <div class="contact rv">
-      <div class="k"><b>07</b><i></i>Cotiza tu proyecto</div>
-      <h2>Hagamos <em>la toma.</em></h2>
-      <p class="lead" style="margin-top:18px">Cuéntanos la fecha, la locación, qué quieres grabar y qué entregables necesitas. Te respondemos con una propuesta.</p>
-      <ul><li>Guatemala y LATAM</li><li>Empresas, marcas, agencias, ONG e instituciones</li><li>Factura y registro como proveedor a solicitud</li></ul>
+      <div class="k"><b>07</b><i></i><span data-t="k7">Get a quote</span></div>
+      <h2 data-t="h2f">Let’s get <em>the shot.</em></h2>
+      <p class="lead" style="margin-top:18px" data-t="l7">Tell us the date, the location, what you want to shoot and what you need delivered. We’ll reply with a proposal.</p>
+      <ul><li data-t="li1">Guatemala and Latin America</li><li data-t="li2">Companies, brands, agencies, NGOs and institutions</li><li data-t="li3">Invoice and supplier registration on request</li></ul>
       <div class="cta">
-        <a class="btn p" href="https://wa.me/50234056149?text=Hola%20Kapo%2C%20quiero%20cotizar%20un%20proyecto%20audiovisual." rel="noopener" target="_blank">Escribir por WhatsApp</a>
-        <a class="btn" href="mailto:redkam.support@gmail.com?subject=Cotizaci%C3%B3n%20de%20producci%C3%B3n">Escribir por correo</a>
+        <a class="btn p wa-q" href="https://wa.me/50234056149?text=Hi%20Kapo%2C%20I%27d%20like%20a%20quote%20for%20a%20video%20project." rel="noopener" target="_blank" data-t="cw">Message on WhatsApp</a>
+        <a class="btn" href="mailto:redkam.support@gmail.com?subject=Cotizaci%C3%B3n%20de%20producci%C3%B3n" data-t="ce">Send an email</a>
       </div>
       <p class="mail">WhatsApp +502 3405 6149 · redkam.support@gmail.com</p>
     </div>
@@ -358,15 +366,17 @@ html.lenis,html.lenis body{height:auto}
 </main>
 
 <footer><div class="wrap row">
-  <span><b style="color:var(--txt)">Kapo Solutions</b> · Producción audiovisual · Guatemala<br><span style="font-size:13px">Nombre comercial: K.A.P.O.</span></span>
-  <span><a href="../index.html">Inicio</a> · <a href="../rk-suite/index.html">RK SUITE</a> · © <span id="yr">2026</span></span>
+  <span><b style="color:var(--txt)">Kapo Solutions</b> · <span data-t="f1">Video production</span> · Guatemala<br><span style="font-size:13px" data-t="f2">Trade name: K.A.P.O.</span></span>
+  <span><a href="../index.html" data-t="f3">Home</a> · <a href="../rk-suite/index.html">RK SUITE</a> · © <span id="yr">2026</span></span>
 </div></footer>
 
-<div class="modal" id="modal" role="dialog" aria-modal="true" aria-label="Reproductor de video">
+<a class="wafab wa-q" href="https://wa.me/50234056149?text=Hi%20Kapo%2C%20I%27d%20like%20a%20quote%20for%20a%20video%20project." rel="noopener" target="_blank" aria-label="Get a quote on WhatsApp" data-ta="a_fab"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3.5A12.4 12.4 0 0 0 5.3 22.2L3.6 28.4l6.4-1.7A12.4 12.4 0 1 0 16 3.5zm0 22.7c-1.9 0-3.8-.5-5.4-1.5l-.4-.2-3.8 1 1-3.7-.3-.4A10.3 10.3 0 1 1 16 26.2zm5.7-7.7c-.3-.2-1.8-.9-2.1-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7.1a8.4 8.4 0 0 1-4.2-3.7c-.3-.5.3-.5.9-1.6.1-.2 0-.4 0-.5l-1-2.3c-.2-.6-.5-.5-.7-.5h-.6a1.2 1.2 0 0 0-.9.4 3.6 3.6 0 0 0-1.1 2.7 6.3 6.3 0 0 0 1.3 3.3 14.3 14.3 0 0 0 5.5 4.9c2 .9 2.8.9 3.8.8.6-.1 1.8-.7 2.1-1.5s.3-1.3.2-1.5-.3-.2-.6-.4z"/></svg><span data-t="fab">Quote</span></a>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-label="Video player" data-ta="a_player">
   <div class="cap" id="mcap"></div>
-  <button class="x" id="mx" type="button" aria-label="Cerrar">×</button>
+  <button class="x" id="mx" type="button" aria-label="Close" data-ta="a_close">×</button>
   <div class="box" id="mbox"></div>
-  <a class="yt" id="myt" href="#" rel="noopener" target="_blank">Ver en YouTube</a>
+  <a class="yt" id="myt" href="#" rel="noopener" target="_blank" data-t="yt">Watch on YouTube</a>
 </div>
 
 <script src="vendor/gsap.min.js"></script>
@@ -378,6 +388,20 @@ html.lenis,html.lenis body{height:auto}
 "use strict";
 const $=(s,c=document)=>c.querySelector(s), $$=(s,c=document)=>[...c.querySelectorAll(s)];
 const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+/* idioma: inglés por defecto; el botón ES/EN guarda la elección y recarga */
+const ES_TXT={"skip": "Saltar al contenido", "a_menu": "Menú", "n1": "Trabajo", "n2": "Servicios", "n3": "Cómo trabajamos", "n4": "Equipo", "n6": "Tienda", "n5": "Cotizar", "a_home": "Inicio", "rot": "Producción <span class=\"w\" id=\"rot\"><b class=\"on\">corporativa</b><b>de eventos</b><b>FPV y drone</b><b>documental</b><b>de marca</b><b>aftermovie</b></span>", "lead": "Videos para empresas y marcas en Guatemala y LATAM. Nos integramos a tu brief, a tu producción y a tus lineamientos para entregar piezas que se ven tan bien como tu ejecución.", "c1": "Pedir una cotización por WhatsApp", "c2": "Ver trabajos", "a_mq": "Marcas y artistas en el portafolio", "a_mani": "Qué hacemos", "k1": "Qué hacemos", "mani": "Una sola unidad para todo el movimiento: <span class=\"a\">FPV</span>, <span class=\"a\">drone</span>, cámara en tierra y postproducción. Llegamos con una ruta técnica clara, grabamos lo que otros no alcanzan y entregamos listo para cada canal.", "k2": "Portafolio", "h2a": "Nuestro <em>trabajo.</em>", "l2": "Campañas, eventos corporativos, conciertos, moda y vuelos FPV. Pasa el cursor para ver un adelanto y toca para verlo completo aquí mismo.", "a_chips": "Filtrar trabajos", "nojs": "Activa JavaScript para ver el portafolio.", "k3": "Servicios", "h2b": "Todo el proceso, <em>o la parte que necesites.</em>", "l3": "Podemos llevar el proyecto completo o sumarnos a tu agencia o productora con cámara, FPV, drone o postproducción.", "sv0h": "Video corporativo y de marca", "sv0p": "Campañas, comerciales, videos institucionales, producto y contenido para redes.", "sv1h": "Eventos y aftermovies", "sv1p": "Lanzamientos, ferias, convenciones, conciertos y festivales, con entregas rápidas para redes.", "sv2h": "FPV y drone", "sv2p": "Vuelos de precisión dentro del evento, tomas aéreas de escala, inmobiliario y espacios.", "sv3h": "Documental y fotografía", "sv3p": "Historias de marca, proyectos sociales y comunitarios, y fotografía de cobertura.", "sv4h": "Postproducción", "sv4p": "Edición, color, sonido, subtítulos y versiones verticales y horizontales listas para publicar.", "sv5h": "Equipo para tu producción", "sv5p": "Operadores de cámara, FPV y drone para agencias y productoras que necesitan reforzar su equipo.", "k4": "Cómo trabajamos", "h2c": "Alcance claro. <em>Ejecución precisa.</em>", "l4": "Entramos a tu equipo con un plan concreto: menos fricción, más toma.", "st0h": "Brief", "st0p": "Objetivo, locación, agenda, entregables y referencias. Te enviamos una propuesta con alcance y tiempos.", "st1h": "Coordinación", "st1p": "Ruta técnica, accesos, seguridad y comunicación directa con tu equipo.", "st2h": "Captura", "st2p": "FPV, drone estabilizado y cámara en tierra, con respaldo del material el mismo día.", "st3h": "Entrega", "st3p": "Selección, edición, color y formatos finales para cada canal, con rondas de revisión.", "a_why": "Por qué trabajar con nosotros", "k5": "Por qué trabajar con nosotros", "h2d": "Lo que puedes <em>esperar.</em>", "w0h": "Un solo contacto", "w0p": "Hablas con quien dirige y graba tu proyecto, de la propuesta a la entrega.", "w1h": "Experiencia en vivo", "w1p": "Conciertos, festivales y activaciones de marca: sabemos grabar cuando solo hay una oportunidad.", "w2h": "Todo en casa", "w2p": "FPV, drone, cámara y postproducción con el mismo equipo, sin intermediarios.", "w3h": "Listo para empresas", "w3p": "Propuesta por escrito, factura y registro como proveedor cuando tu empresa lo pida.", "k6": "Equipo", "h2e": "Quién está <em>detrás de la cámara.</em>", "l6": "Un equipo base que crece con colaboradores de confianza según lo que pida cada proyecto.", "r1": "DIRECCIÓN · FPV · DRONE · CÁMARA", "r2": "CÁMARA · EDICIÓN · COLOR", "k7": "Cotiza tu proyecto", "h2f": "Hagamos <em>la toma.</em>", "l7": "Cuéntanos la fecha, la locación, qué quieres grabar y qué entregables necesitas. Te respondemos con una propuesta.", "li1": "Guatemala y LATAM", "li2": "Empresas, marcas, agencias, ONG e instituciones", "li3": "Factura y registro como proveedor a solicitud", "cw": "Escribir por WhatsApp", "ce": "Escribir por correo", "f1": "Producción audiovisual", "f2": "Nombre comercial: K.A.P.O.", "f3": "Inicio", "a_player": "Reproductor de video", "a_close": "Cerrar", "yt": "Ver en YouTube", "a_fab": "Cotiza por WhatsApp", "fab": "Cotizar", "a_lang": "English"};
+let LANG="en";try{if(localStorage.getItem("rk.lang")==="es")LANG="es"}catch(e){}
+const WA_ES="https://wa.me/50234056149?text=Hola%20Kapo%2C%20quiero%20cotizar%20un%20proyecto%20audiovisual.";
+if(LANG==="es"){
+  document.documentElement.lang="es";
+  $$("[data-t]").forEach(n=>{const k=n.dataset.t;if(ES_TXT[k]!==undefined)n.innerHTML=ES_TXT[k]});
+  $$("[data-ta]").forEach(n=>{const k=n.dataset.ta;if(ES_TXT[k]!==undefined)n.setAttribute("aria-label",ES_TXT[k])});
+  $$(".wa-q").forEach(a=>a.href=WA_ES);
+  document.title="Producción audiovisual, FPV y drone en Guatemala · Kapo Solutions";
+}
+{const lb=$("#lang");if(lb){lb.textContent=LANG==="es"?"EN":"ES";lb.addEventListener("click",()=>{try{localStorage.setItem("rk.lang",LANG==="es"?"en":"es")}catch(e){}location.reload()})}}
+const L=LANG==="es"?{play:"Reproducir ",fail:"No se pudo cargar el portafolio. Recarga la página."}:{play:"Play ",fail:"The portfolio couldn’t load. Please reload the page."};
+const tagsOf=it=>LANG==="en"&&it.etiquetas_en?it.etiquetas_en:it.etiquetas;
 /* movimiento fluido: GSAP (animación) + Lenis (desplazamiento suave). Sin ellos, la página usa las animaciones CSS de respaldo */
 const G=!reduce&&window.gsap&&window.ScrollTrigger?window.gsap:null;
 const FLIP=G&&window.Flip?window.Flip:null;
@@ -399,7 +423,7 @@ if(G){
 const fine=matchMedia("(hover:hover) and (pointer:fine)").matches;
 const esc=x=>String(x??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const ytId=u=>{u=String(u||"").trim();if(/^[\w-]{11}$/.test(u))return u;const m=u.match(/(?:youtu\.be\/|v=|shorts\/|embed\/|live\/)([\w-]{11})/);return m?m[1]:""};
-const CATS={todo:"Todo",corporativo:"Corporativo",vivo:"En vivo",fpv:"FPV y drone",moda:"Moda"};
+const CATS=LANG==="es"?{todo:"Todo",corporativo:"Corporativo",vivo:"En vivo",fpv:"FPV y drone",moda:"Moda"}:{todo:"All",corporativo:"Corporate",vivo:"Live",fpv:"FPV and drone",moda:"Fashion"};
 const BRANDS=["COCA-COLA","RED BULL","SCHWEPPES","DIOR","FETICHE","FERIA DE LA SEMILLA","MYKE TOWERS","YANDEL","ED SHEERAN","SUBTRONICS","DJ SNAKE","MENDIVIL"];
 
 const hd=$("#hd"),prog=$("#prog"),bg=$("#bg");
@@ -473,7 +497,7 @@ function render(list){
   const g=$("#grid");
   g.innerHTML=list.map((it,i)=>{
     const id=ytId(it.youtube),can=id||it.preview;
-    return '<button type="button" class="card rv" data-i="'+i+'" data-cat="'+esc(it.categoria)+'" style="--d:'+((i%4)*.06)+'s"'+(can?' aria-label="Reproducir '+esc(it.titulo)+'"':' disabled')+'><div class="m">'+media(it)+'<span class="n">'+String(i+1).padStart(2,"0")+'</span><span class="c">'+esc(CATS[it.categoria]||it.categoria)+'</span>'+(can?PLAY:"")+'<div class="t"><h3>'+esc(it.titulo)+'</h3><p>'+esc(it.etiquetas)+'</p></div></div></button>';
+    return '<button type="button" class="card rv" data-i="'+i+'" data-cat="'+esc(it.categoria)+'" style="--d:'+((i%4)*.06)+'s"'+(can?' aria-label="'+L.play+esc(it.titulo)+'"':' disabled')+'><div class="m">'+media(it)+'<span class="n">'+String(i+1).padStart(2,"0")+'</span><span class="c">'+esc(CATS[it.categoria]||it.categoria)+'</span>'+(can?PLAY:"")+'<div class="t"><h3>'+esc(it.titulo)+'</h3><p>'+esc(tagsOf(it))+'</p></div></div></button>';
   }).join("");
   if(!reduce)$$("video[data-src]",g).forEach(vd=>vio.observe(vd));
   watchRv(g);
@@ -505,7 +529,7 @@ let peekT;
 function peek(c,id){clearTimeout(peekT);peekT=setTimeout(()=>{const m=$(".m",c);if($("iframe",m))return;const f=document.createElement("iframe");f.title="";f.setAttribute("tabindex","-1");f.setAttribute("aria-hidden","true");f.allow="autoplay";f.src="https://www.youtube-nocookie.com/embed/"+id+"?autoplay=1&mute=1&controls=0&loop=1&playlist="+id+"&playsinline=1&rel=0&modestbranding=1&start=3&end=12";f.onload=()=>setTimeout(()=>f.classList.add("on"),500);m.insertBefore(f,m.children[1]||null)},350)}
 function stopPeek(c){clearTimeout(peekT);const f=$(".m iframe",c);if(f)f.remove()}
 
-fetch("portafolio.json",{cache:"no-cache"}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>render((d.trabajos||[]).filter(t=>t&&t.titulo))).catch(()=>{$("#grid").innerHTML='<p class="lead">No se pudo cargar el portafolio. Recarga la página.</p>'});
+fetch("portafolio.json",{cache:"no-cache"}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>render((d.trabajos||[]).filter(t=>t&&t.titulo))).catch(()=>{$("#grid").innerHTML='<p class="lead">'+L.fail+'</p>'});
 
 const M=$("#modal"),box=$("#mbox"),cap=$("#mcap"),yt=$("#myt");let last=null;
 function openModal(it){
@@ -514,7 +538,7 @@ function openModal(it){
   box.className="box"+(it.vertical?" v":"");
   if(id){box.innerHTML='<iframe src="https://www.youtube-nocookie.com/embed/'+id+'?autoplay=1&playsinline=1&rel=0&modestbranding=1" title="'+esc(it.titulo)+'" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>';yt.href=/shorts\//.test(it.youtube)?"https://youtube.com/shorts/"+id:"https://youtu.be/"+id;yt.hidden=false}
   else{box.innerHTML='<video controls autoplay playsinline src="media/'+esc(it.preview)+'.mp4"></video>';yt.hidden=true}
-  cap.textContent=(it.titulo+(it.etiquetas?" · "+it.etiquetas:"")).toUpperCase();
+  cap.textContent=(it.titulo+(tagsOf(it)?" · "+tagsOf(it):"")).toUpperCase();
   M.classList.add("on");document.body.classList.add("lock");if(lenis)lenis.stop();$("#mx").focus();
 }
 function closeModal(){M.classList.remove("on");document.body.classList.remove("lock");if(lenis)lenis.start();box.innerHTML="";if(last&&last.focus)last.focus()}

@@ -1,9 +1,10 @@
 {
-  "_como_editar": "Cada bloque es un trabajo. Cambia el titulo, las etiquetas o el enlace de YouTube y guarda. categoria: corporativo, vivo, fpv o moda. preview: nombre del video corto en la carpeta media (sin .mp4), o deja vacio. vertical: true si el video es 9:16. Si youtube esta vacio, la tarjeta dice 'Corte completo pronto'.",
+  "_como_editar": "Cada bloque es un trabajo. Cambia el titulo, las etiquetas o el enlace de YouTube y guarda. categoria: corporativo, vivo, fpv o moda. preview: nombre del video corto en la carpeta media (sin .mp4), o deja vacio. vertical: true si el video es 9:16. Si youtube esta vacio, la tarjeta dice 'Corte completo pronto'. etiquetas_en: las mismas etiquetas en inglés (la página abre en inglés); si la dejas vacía se usan las de español.",
   "trabajos": [
     {
       "titulo": "Feria de la Semilla",
       "etiquetas": "Evento corporativo · Comunidad · Cobertura",
+      "etiquetas_en": "Corporate event · Community · Coverage",
       "categoria": "corporativo",
       "youtube": "https://youtu.be/M0zkbUgC690",
       "preview": "",
@@ -12,6 +13,7 @@
     {
       "titulo": "Dior",
       "etiquetas": "Lujo · Belleza · Experiencia",
+      "etiquetas_en": "Luxury · Beauty · Experience",
       "categoria": "corporativo",
       "youtube": "https://youtu.be/JOHadFvzfYg",
       "preview": "",
@@ -20,6 +22,7 @@
     {
       "titulo": "Coca-Cola",
       "etiquetas": "Marca · Live · Cámara",
+      "etiquetas_en": "Brand · Live · Camera",
       "categoria": "corporativo",
       "youtube": "https://youtu.be/XpS5sg7IqUE",
       "preview": "",
@@ -28,6 +31,7 @@
     {
       "titulo": "Red Bull SK8",
       "etiquetas": "Marca · Acción · Cámara",
+      "etiquetas_en": "Brand · Action · Camera",
       "categoria": "corporativo",
       "youtube": "https://youtu.be/bub7gv2SmIk",
       "preview": "",
@@ -36,6 +40,7 @@
     {
       "titulo": "Schweppes",
       "etiquetas": "Redes · Short · Cámara",
+      "etiquetas_en": "Social · Short · Camera",
       "categoria": "corporativo",
       "youtube": "https://youtu.be/Ti1zFw0Polo",
       "preview": "",
@@ -44,6 +49,7 @@
     {
       "titulo": "Fetiche 01",
       "etiquetas": "Belleza · Retail · Producto",
+      "etiquetas_en": "Beauty · Retail · Product",
       "categoria": "corporativo",
       "youtube": "https://youtu.be/UZX2aWsXxMI",
       "preview": "",
@@ -52,6 +58,7 @@
     {
       "titulo": "Fetiche 02",
       "etiquetas": "Redes · Vertical · Belleza",
+      "etiquetas_en": "Social · Vertical · Beauty",
       "categoria": "corporativo",
       "youtube": "https://youtube.com/shorts/jLDoPkPJFrQ",
       "preview": "",
@@ -60,6 +67,7 @@
     {
       "titulo": "Fetiche 03",
       "etiquetas": "Campaña · Belleza · Producción",
+      "etiquetas_en": "Campaign · Beauty · Production",
       "categoria": "corporativo",
       "youtube": "https://youtu.be/4DAwSbhYELk",
       "preview": "",
@@ -68,6 +76,7 @@
     {
       "titulo": "Fetiche 04",
       "etiquetas": "Producto · Retail · Entrega",
+      "etiquetas_en": "Product · Retail · Delivery",
       "categoria": "corporativo",
       "youtube": "https://youtu.be/X-BX_eh1_l0",
       "preview": "",
@@ -76,6 +85,7 @@
     {
       "titulo": "Real estate",
       "etiquetas": "Arquitectura · Propiedad · Cámara",
+      "etiquetas_en": "Architecture · Property · Camera",
       "categoria": "corporativo",
       "youtube": "https://youtu.be/gq4vHtQV_iQ",
       "preview": "",
@@ -84,6 +94,7 @@
     {
       "titulo": "Aftermovie",
       "etiquetas": "Live · Artista · Cámara",
+      "etiquetas_en": "Live · Artist · Camera",
       "categoria": "vivo",
       "youtube": "https://youtu.be/g7FS1KuEo-s",
       "preview": "yandel-kapo",
@@ -92,6 +103,7 @@
     {
       "titulo": "Myke Towers",
       "etiquetas": "Live · Artista · Cámara",
+      "etiquetas_en": "Live · Artist · Camera",
       "categoria": "vivo",
       "youtube": "https://youtu.be/Kb0t-ABM8lM",
       "preview": "myke-bw-preview",
@@ -101,6 +113,7 @@
     {
       "titulo": "Mendivil",
       "etiquetas": "Live · FPV · Una sola toma",
+      "etiquetas_en": "Live · FPV · One take",
       "categoria": "fpv",
       "youtube": "https://youtube.com/shorts/i6OqvG1eCYg",
       "preview": "mendivil-fpv",
@@ -109,6 +122,7 @@
     {
       "titulo": "DJ Snake",
       "etiquetas": "Live · Festival · FPV",
+      "etiquetas_en": "Live · Festival · FPV",
       "categoria": "fpv",
       "youtube": "",
       "preview": "snake-fpv",
@@ -117,6 +131,7 @@
     {
       "titulo": "Fireworks EMF",
       "etiquetas": "EMF · Pirotecnia · FPV",
+      "etiquetas_en": "EMF · Fireworks · FPV",
       "categoria": "fpv",
       "youtube": "",
       "preview": "fireworks-emf",
@@ -125,6 +140,7 @@
     {
       "titulo": "Subtronics",
       "etiquetas": "Live · Escenario · Redes",
+      "etiquetas_en": "Live · Stage · Social",
       "categoria": "vivo",
       "youtube": "https://youtu.be/S4hGxxwc4sY",
       "preview": "subtronics",
@@ -133,6 +149,7 @@
     {
       "titulo": "Yandel",
       "etiquetas": "Live · Artista · Cámara",
+      "etiquetas_en": "Live · Artist · Camera",
       "categoria": "vivo",
       "youtube": "https://youtube.com/shorts/PZanFo7Sm5s",
       "preview": "yandel",
@@ -141,6 +158,7 @@
     {
       "titulo": "Ed Sheeran",
       "etiquetas": "Live · Venue · Cobertura",
+      "etiquetas_en": "Live · Venue · Coverage",
       "categoria": "vivo",
       "youtube": "https://youtube.com/shorts/cZ08D0EYNXw",
       "preview": "ed-sheeran",
@@ -149,6 +167,7 @@
     {
       "titulo": "Fashion",
       "etiquetas": "Moda · Lifestyle · Cámara",
+      "etiquetas_en": "Fashion · Lifestyle · Camera",
       "categoria": "moda",
       "youtube": "https://youtu.be/WkOcuiHIMuE",
       "preview": "campaign-01",
@@ -157,6 +176,7 @@
     {
       "titulo": "Modeling",
       "etiquetas": "Ropa · Modelaje · Cámara",
+      "etiquetas_en": "Clothing · Modeling · Camera",
       "categoria": "moda",
       "youtube": "https://youtube.com/shorts/epeH2u75TkA",
       "preview": "campaign-04",
@@ -165,6 +185,7 @@
     {
       "titulo": "Fashion Games",
       "etiquetas": "Moda · Vertical · Redes",
+      "etiquetas_en": "Fashion · Vertical · Social",
       "categoria": "moda",
       "youtube": "https://youtube.com/shorts/W0s0eNQZJuM",
       "preview": "",
