@@ -269,16 +269,26 @@ main{transition:opacity .17s ease}main.fx{opacity:0}
 .wafab svg{width:26px;height:26px;fill:currentColor}
 .wafab:hover{transform:translateY(-3px)}
 @media (max-width:520px){.wafab span{display:none}.wafab{padding:0;width:56px;justify-content:center}}
+/* barra de secciones del sitio: Inicio · Producción · RK SUITE · Tienda */
+.sn{display:flex;justify-content:center;gap:4px;height:40px;align-items:center;padding:0 max(12px,env(safe-area-inset-right)) 0 max(12px,env(safe-area-inset-left));background:rgba(7,8,10,.92);border-bottom:1px solid rgba(255,255,255,.08);overflow-x:auto;scrollbar-width:none;-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+.sn::-webkit-scrollbar{display:none}
+.sn a{flex:none;display:inline-flex;align-items:center;gap:7px;height:30px;padding:0 13px;border-radius:999px;font:600 13px/1 -apple-system,BlinkMacSystemFont,"Inter","Segoe UI",system-ui,sans-serif;letter-spacing:.01em;color:#b9bdc6;white-space:nowrap;transition:color .2s,background-color .2s}
+.sn a:hover{color:#fff;background:rgba(255,255,255,.07)}
+.sn a[aria-current="page"]{color:#0b0d08;background:#B7F36B}
+.sn a svg{width:15px;height:15px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+@media (max-width:420px){.sn{justify-content:flex-start}.sn a{padding:0 11px}}
+body{padding-top:40px}
+html{scroll-padding-top:116px}
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://kaposolutions.com/#org","name":"Kapo Solutions","url":"https://kaposolutions.com/","logo":"https://kaposolutions.com/rk-suite/logo.png","email":"redkam.support@gmail.com","address":{"@type":"PostalAddress","addressLocality":"Guatemala","addressCountry":"GT"}},{"@type":"WebSite","@id":"https://kaposolutions.com/#web","url":"https://kaposolutions.com/","name":"Kapo Solutions","inLanguage":["es","en"],"publisher":{"@id":"https://kaposolutions.com/#org"}}]}</script>
 </head>
 <body>
 <a class="skip" href="#top" data-i="skip">Saltar al contenido</a>
 <div id="prog" aria-hidden="true"></div>
-<header id="hd"><div class="wrap nav">
+<header id="hd"><nav class="sn" id="sn" aria-label="Site sections"><a href="index.html" aria-current="page"><svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/></svg><span data-sn-en="Home" data-sn-es="Inicio">Home</span></a><a href="produccion/index.html"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="13" height="12" rx="2"/><path d="M16 10l5-3v10l-5-3"/></svg><span data-sn-en="Video production" data-sn-es="Producción audiovisual">Video production</span></a><a href="rk-suite/index.html"><svg viewBox="0 0 24 24"><path d="M3 18c4 0 5-12 9-12s5 12 9 12"/></svg><span data-sn-en="RK SUITE" data-sn-es="RK SUITE">RK SUITE</span></a><a href="shop/index.html"><svg viewBox="0 0 24 24"><path d="M5 8h14l-1 12H6z"/><path d="M9 8a3 3 0 0 1 6 0"/></svg><span data-sn-en="Shop" data-sn-es="Tienda">Shop</span></a></nav><div class="wrap nav">
   <a class="brand" href="#top"><img src="favicon.svg" alt="" width="32" height="32"><span>Kapo Solutions</span></a>
   <nav id="nav" aria-label="Menú principal" data-ia="nav_a">
-    <a class="nl" href="produccion/index.html" data-i="n5">Producción audiovisual</a><a class="nl" href="#productos">RK SUITE</a><a class="nl" href="shop/index.html" data-i="n6">Tienda</a><a class="nl" href="#video" data-i="n2">Video</a><a class="nl" href="#nosotros" data-i="n3">Quién lo hace</a><a class="nl" href="mailto:redkam.support@gmail.com" data-i="n4">Contacto</a>
+    <a class="nl" href="#video" data-i="n2">Video</a><a class="nl" href="#nosotros" data-i="n3">Quién lo hace</a><a class="nl" href="mailto:redkam.support@gmail.com" data-i="n4">Contacto</a>
     <a class="npill" href="rk-suite/index.html#precio"><span data-i="npill">Comprar RK SUITE</span> <span aria-hidden="true">→</span></a>
     <button class="lang" id="lang" type="button" aria-label="Cambiar a inglés">EN</button>
   </nav>
@@ -543,6 +553,10 @@ var hd=el("hd"),prog=el("prog"),tk=false;
 function onScroll(){tk=false;var y=window.pageYOffset||0,d=document.documentElement.scrollHeight-innerHeight;hd.classList.toggle("s",y>8);prog.style.transform="scaleX("+(d>0?Math.min(1,Math.max(0,y)/d):0).toFixed(4)+")"}
 window.addEventListener("scroll",function(){if(tk)return;tk=true;raf(onScroll)},{passive:true});onScroll();
 })();
+</script>
+<script>
+(function(){var r=document.documentElement;function u(){var es=r.lang==="es";Array.prototype.forEach.call(document.querySelectorAll("[data-sn-en]"),function(n){n.textContent=es?n.getAttribute("data-sn-es"):n.getAttribute("data-sn-en")});var s=document.getElementById("sn");if(s)s.setAttribute("aria-label",es?"Secciones del sitio":"Site sections")}
+u();try{new MutationObserver(u).observe(r,{attributes:true,attributeFilter:["lang"]})}catch(e){}})();
 </script>
 </body>
 </html>
