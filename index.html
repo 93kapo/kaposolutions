@@ -13,12 +13,9 @@
 <meta property="og:description" content="Hecho por un editor en Guatemala. Producto actual: RK SUITE para DaVinci Resolve Studio en Mac con Apple Silicon.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://kaposolutions.com/">
-<meta property="og:image" content="https://kaposolutions.com/rk-suite/rk-suite-poster.jpg">
-<meta property="og:image:width" content="1280">
-<meta property="og:image:height" content="720">
 <meta property="og:locale" content="es_ES">
 <meta property="og:locale:alternate" content="en_US">
-<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:card" content="summary">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="canonical" href="https://kaposolutions.com/">
 <link rel="preload" as="image" href="rk-suite/img/search-5.jpg">
@@ -170,7 +167,6 @@ header.s{background:rgba(13,14,17,.86);-webkit-backdrop-filter:saturate(1.4) blu
 /* video */
 .vid{position:relative;border-radius:22px;overflow:hidden;border:1px solid var(--line2);background:#000;box-shadow:0 40px 90px -40px rgba(183,243,107,.25);aspect-ratio:16/9}
 .vid video{position:absolute;inset:0;width:100%;height:100%;background:#000;object-fit:contain}
-.vlang{margin-top:12px}
 
 /* firma / nosotros */
 .sig{padding:104px 0;border-top:1px solid var(--line);background:linear-gradient(180deg,var(--bg2),var(--bg))}
@@ -278,7 +274,7 @@ html{scroll-padding-top:116px}
 <header id="hd"><nav class="sn" id="sn" aria-label="Site sections"><a href="index.html" aria-current="page"><svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/></svg><span data-sn-en="Home" data-sn-es="Inicio">Home</span></a><a href="produccion/index.html"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="13" height="12" rx="2"/><path d="M16 10l5-3v10l-5-3"/></svg><span data-sn-en="Video production" data-sn-es="Producción audiovisual">Video production</span></a><a href="rk-suite/index.html"><svg viewBox="0 0 24 24"><path d="M3 18c4 0 5-12 9-12s5 12 9 12"/></svg><span data-sn-en="RK SUITE" data-sn-es="RK SUITE">RK SUITE</span></a><a href="shop/index.html"><svg viewBox="0 0 24 24"><path d="M5 8h14l-1 12H6z"/><path d="M9 8a3 3 0 0 1 6 0"/></svg><span data-sn-en="Shop" data-sn-es="Tienda">Shop</span></a></nav><div class="wrap nav">
   <a class="brand" href="#top"><img src="favicon.svg" alt="" width="32" height="32"><span>Kapo Solutions</span></a>
   <nav id="nav" aria-label="Menú principal" data-ia="nav_a">
-    <a class="nl" href="#video" data-i="n2">Video</a><a class="nl" href="#nosotros" data-i="n3">Quién lo hace</a><a class="nl" href="mailto:redkam.support@gmail.com" data-i="n4">Contacto</a>
+    <a class="nl" href="#nosotros" data-i="n3">Quién lo hace</a><a class="nl" href="mailto:redkam.support@gmail.com" data-i="n4">Contacto</a>
     <a class="npill" href="rk-suite/index.html#precio"><span data-i="npill">Comprar RK SUITE</span> <span aria-hidden="true">→</span></a>
     <button class="lang" id="lang" type="button" aria-label="Cambiar a inglés">EN</button>
   </nav>
@@ -380,18 +376,10 @@ html{scroll-padding-top:116px}
   </div>
 </section>
 
-<section id="video" style="padding-top:24px">
-  <div class="wrap">
-    <div class="sec-h rv"><div class="tc"><b>03</b><i></i><span data-i="v_e">Míralo en acción</span></div><h2 data-i="v_h">RK SUITE en <em>30 segundos.</em></h2></div>
-    <div class="vid rv"><video controls preload="none" playsinline poster="rk-suite/rk-suite-poster.jpg" aria-label="RK SUITE: anuncio de 30 segundos" data-ia="v_a"><source src="rk-suite/rk-suite-promo.mp4" type="video/mp4"></video></div>
-    <p class="hint vlang" data-i="vlang">Video en inglés.</p>
-  </div>
-</section>
-
 <section class="sig" id="nosotros">
   <div class="wrap sig-in">
     <div class="story">
-      <div class="tc"><b>04</b><i></i><span data-i="s_e">Quién lo hace</span></div>
+      <div class="tc"><b>03</b><i></i><span data-i="s_e">Quién lo hace</span></div>
       <blockquote class="rv"><span data-i="sig_q1">Detrás de cada herramienta hay un editor.</span> <b data-i="sig_q2">Respondo personalmente.</b></blockquote>
       <div class="whos rv" style="--d:2"><span>— Kapo</span><a href="mailto:redkam.support@gmail.com">redkam.support@gmail.com</a></div>
       <div class="rv" style="--d:3;margin-top:28px">
@@ -434,12 +422,12 @@ function el(id){return document.getElementById(id)}
 function $$(s){return Array.prototype.slice.call(document.querySelectorAll(s))}
 var T={
 es:{title:"Kapo Solutions · Herramientas para editores de video, hechas por un editor",h1:"Menos tiempo editando. Más tiempo creando.",
- nav_a:"Menú principal",v_a:"RK SUITE: anuncio de 30 segundos",lang_a:"Cambiar a inglés",lang_b:"EN",
+ nav_a:"Menú principal",lang_a:"Cambiar a inglés",lang_b:"EN",
  s:["Edito video en Guatemala.","Me topé con mis propios cuellos de botella.","Construí RK SUITE para resolverlos.","Y la comparto con quien edita como yo."]},
 en:{title:"Kapo Solutions · Tools for video editors, made by an editor",h1:"Less time editing. More time creating.",
- nav_a:"Main menu",v_a:"RK SUITE: 30-second ad",lang_a:"Switch to Spanish",lang_b:"ES",
+ nav_a:"Main menu",lang_a:"Switch to Spanish",lang_b:"ES",
  s:["I edit video in Guatemala.","I kept hitting my own bottlenecks.","So I built RK SUITE to fix them.","And I share it with people who edit like me."],
- skip:"Skip to content",n2:"Video",n3:"Who makes it",n4:"Contact",n5:"Video production",rk_e:"Video production",rk_h:"Video production <em>for your brand.</em>",rk_p:"Brand and corporate video, events and concerts, aftermovies, documentary, photography, FPV, drone and post-production in Guatemala and LATAM.",rk_a:"See the production portfolio",rk_b:"See our work",rk_c:"Get a quote on WhatsApp",
+ skip:"Skip to content",n3:"Who makes it",n4:"Contact",n5:"Video production",rk_e:"Video production",rk_h:"Video production <em>for your brand.</em>",rk_p:"Brand and corporate video, events and concerts, aftermovies, documentary, photography, FPV, drone and post-production in Guatemala and LATAM.",rk_a:"See the production portfolio",rk_b:"See our work",rk_c:"Get a quote on WhatsApp",
  eyebrow:"Kapo Solutions · Tools for video editors",
  lead:"We make plugins that take care of the repetitive side of editing: speed ramps, transitions, subtitles, music and sound. Made by an editor, for editors.",
  cta1:"Meet RK SUITE",cta2:"Who makes it",who:"Video editor and maker of RK SUITE.",
@@ -454,7 +442,7 @@ en:{title:"Kapo Solutions · Tools for video editors, made by an editor",h1:"Les
  ml_h:"The eight modules",npill:"Buy RK SUITE",n6:"Shop",fab:"Quote",
  m02:"Transitions and effects",m04:"Optics FX",m05:"Word-by-word subtitles",m06:"Music marked to the beat",m07:"Sound design (SFX)",m08:"Split voice and music",m10:"AI search",exp:"Experimental",
  soon:"More tools on the way. When there is something, you will hear it here first.",
- v_e:"See it in action",v_h:"RK SUITE in <em>30 seconds.</em>",vlang:"Video in English.",
+ 
  s_e:"Who makes it",sig_q1:"Behind every tool there is an editor.",sig_q2:"I answer personally.",
  ab1:"I'm Kapo, a video editor from Guatemala. I started RK SUITE to fix my own bottlenecks, and I share it with people who edit like me.",
  ab2:"Questions, ideas, or something not working the way you expected? Write to me: I read it myself and we sort it out together.",
