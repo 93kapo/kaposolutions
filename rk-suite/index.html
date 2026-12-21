@@ -447,9 +447,20 @@ main{transition:opacity .17s ease}main.fx{opacity:0}
   .cta .btn{flex:1 1 200px}
   .sig{padding:64px 0}
 }
+.nbs{display:none}
 @media (max-width:380px){
   .wrap{padding-left:max(18px,env(safe-area-inset-left));padding-right:max(18px,env(safe-area-inset-right))}
   .btn{padding:12px 18px}
+}
+@media (max-width:360px){
+  .nav{gap:6px}
+  .brand{gap:6px;white-space:nowrap}
+  .brand img{width:28px;height:28px}
+  .brand span{font-size:14px}
+  .nbl{display:none}
+  .nbs{display:inline}
+  .nav nav a.nbuy{margin:0 2px;padding:0 10px}
+  .lang{min-width:44px;padding:0 8px;margin-left:0}
 }
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
@@ -481,7 +492,7 @@ html{scroll-padding-top:116px}
   <a class="brand" href="#top" aria-label="RK SUITE"><img src="logo.svg" alt="" width="32" height="32"><span>RK SUITE</span></a>
   <nav>
     <a href="#catalogo" data-i="n1">Qué hace</a><a href="#pasos" data-i="n2">Cómo se usa</a><a href="#precio" data-i="n3">Precio</a><a href="#faq" data-i="n4">Preguntas</a>
-    <a class="nbuy" href="#precio" data-i="nbuy">Comprar · 49.99 USD</a>
+    <a class="nbuy" href="#precio"><span class="nbl" data-i="nbuy">Comprar · 49.99 USD</span><span class="nbs" data-i="nbuys">Comprar</span></a>
     <button class="lang" id="lang" type="button" aria-label="Idioma / Language">EN</button>
     <button class="burger" id="burger" type="button" aria-expanded="false" aria-controls="mnav" aria-label="Abrir menú"><i></i><i></i><i></i></button>
   </nav>
@@ -911,7 +922,7 @@ html{scroll-padding-top:116px}
   <p class="fsig"><span data-i="sig_q1">Hecho por un editor en Guatemala.</span> <b data-i="sig_q2">Respondo personalmente.</b></p>
   <div class="fgrid">
   <div><b style="color:var(--txt)">RK SUITE</b> · <span data-i="fo">Hecho en Guatemala por REDKAM</span><br><span style="font-size:13.5px">Created by @93kapo · © <span id="yr"></span> REDKAM</span><br><span style="font-size:12.5px;opacity:.85" data-i="attr">EmbeddingGemma y Gemma son marcas de Google LLC. RK SUITE es un producto independiente y no está afiliado ni respaldado por Google. DaVinci Resolve y Blackmagic Design son marcas de Blackmagic Design Pty Ltd. RK SUITE no está afiliado ni respaldado por Blackmagic Design.</span></div>
-  <div class="fl"><a href="terminos.html" data-i="l1">Términos de uso</a><a href="privacidad.html" data-i="l2">Privacidad</a><a href="reembolso.html" data-i="l3">Reembolsos</a><a href="uso-aceptable.html" data-i="l4">Uso aceptable</a><a href="https://github.com/93kapo/rk-suite/releases" rel="noopener">Novedades</a></div>
+  <div class="fl"><a href="terminos.html" data-i="l1">Términos de uso</a><a href="privacidad.html" data-i="l2">Privacidad</a><a href="reembolso.html" data-i="l3">Reembolsos</a><a href="uso-aceptable.html" data-i="l4">Uso aceptable</a></div>
   </div>
 </div></footer>
 
@@ -980,7 +991,7 @@ var EN={
  sig_e:"Signature",sig_q1:"Made by an editor in Guatemala.",sig_q2:"I answer personally.",sig_p:"If something breaks or is unclear, write to me and we will sort it out together.",
  pl_h2:"Where do you <em>edit?</em>",pl_p:"Check that your system and your program are compatible.",os_leg2:"1 · Your system",os_mac_s:"Apple Silicon · macOS 15+",h_leg:"2 · Your program",
  h_note2:"RK SUITE 1.0 works in DaVinci Resolve Studio. Purchase is done with the Buy button.",
- m_e2:"The full catalog",nbuy:"Buy · 49.99 USD",m_h2:"Eight modules. <em>One timeline.</em>",m_p2:"Every tab of the panel, described as it is.",
+ m_e2:"The full catalog",nbuy:"Buy · 49.99 USD",nbuys:"Buy",m_h2:"Eight modules. <em>One timeline.</em>",m_p2:"Every tab of the panel, described as it is.",
  rail_e:"Now playing",more:"What it includes",
  tab_clip:"Speed Ramp tab",m1h2:"Speed Ramp <em>without keyframes</em>",
  m1p7:"“Suggest to the beat” (in Resolve): proposes a curve with hits on your song’s drops and bars. It only loads into the editor; nothing changes until you press “Apply to clip”.",
