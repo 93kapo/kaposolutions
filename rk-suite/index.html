@@ -357,10 +357,10 @@ header.s,header.mo{background:rgba(13,14,17,.86);-webkit-backdrop-filter:saturat
 .q>button>span{min-width:0}
 .q>button svg{flex:none;width:22px;height:22px;stroke:var(--lime);fill:none;stroke-width:2.4;stroke-linecap:round;transition:transform .4s var(--spring)}
 .q.open>button svg{transform:rotate(45deg)}
-.a{display:grid;grid-template-rows:0fr;visibility:hidden;transition:grid-template-rows .4s var(--ease),visibility 0s linear .4s}
+.q .a{display:grid;grid-template-rows:0fr;visibility:hidden;transition:grid-template-rows .4s var(--ease),visibility 0s linear .4s}
 .q.open .a{grid-template-rows:1fr;visibility:visible;transition-delay:0s}
-.a>div{overflow:hidden;min-height:0}
-.a>div>p{color:#b9bcc5;padding:0 18px 18px;font-size:15.5px}
+.q .a>div{overflow:hidden;min-height:0}
+.q .a>div>p{color:#b9bcc5;padding:0 18px 18px;font-size:15.5px}
 .aic{padding:0 18px 16px}
 .aic h3{font-size:var(--t-md);margin-bottom:4px}
 .aic p{color:#b9bcc5;font-size:15px}
@@ -498,6 +498,25 @@ main{transition:opacity .17s ease}main.fx{opacity:0}
 @media (max-width:420px){.sn{justify-content:flex-start}.sn a{padding:0 11px}}
 body{padding-top:40px}
 html{scroll-padding-top:116px}
+
+/* capturas reales del panel, orden movil del hero, enlace al manual */
+.vx .trk{flex:none}
+.vis.vx{aspect-ratio:auto}
+.shotf{grid-column:1/-1;margin:6px 0 0;padding:0;width:100%}
+.shotf img{display:block;width:100%;height:auto;border-radius:12px;border:1px solid rgba(255,255,255,.1);background:#16181d}
+.shotf figcaption{margin-top:8px;font-size:13px;color:#9599a5;line-height:1.4}
+.shotf .mv{display:none}
+@media (min-width:821px){.shotf{justify-self:center;max-width:640px}}
+@media (max-width:820px){.shotf .dv{display:none}.shotf .mv{display:block}.shotf{justify-self:center;max-width:480px}}
+/* sin JavaScript el texto es el español: se ven las capturas ES aunque lang="en" */
+html:not(.js) .l-en,html.js[lang=es] .l-en,html.js[lang=en] .l-es{display:none}
+.mlink{display:inline-block;margin-top:10px;font-weight:700;color:var(--lime);text-decoration:underline;text-underline-offset:3px}
+@media (max-width:980px){
+  .hgrid{grid-template-areas:"h" "lead" "cta" "note" "trust" "bay";row-gap:0}
+  .hcopy{display:contents}
+  .hcopy .lead{grid-area:lead}.hcopy .cta{grid-area:cta}.hcopy .buynote{grid-area:note}.hcopy .trust{grid-area:trust}
+  .hcopy .lead{margin-top:24px}.hgrid .bay{margin-top:24px}
+}
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Product","name":"RK SUITE","description":"Plugin para DaVinci Resolve Studio en Mac con Apple Silicon: speed ramps, transiciones, efectos, subtítulos, música, sonido y separación de voz.","brand":{"@type":"Brand","name":"Kapo Solutions"},"offers":{"@type":"Offer","price":"49.99","priceCurrency":"USD","url":"https://kaposolutions.com/rk-suite/","availability":"https://schema.org/InStock"}}</script>
 </head>
@@ -627,7 +646,7 @@ html{scroll-padding-top:116px}
 
 <section id="catalogo" style="padding-top:40px">
   <div class="wrap">
-    <div class="sec-h rv"><div class="tc"><b>02</b><i></i><span data-i="m_e2">El catálogo completo</span></div><h2 data-i="m_h2">Ocho módulos. <em>Un solo timeline.</em></h2><p class="lead" data-i="m_p2">Cada pestaña del panel, contada tal como es.</p></div>
+    <div class="sec-h rv"><div class="tc"><b>02</b><i></i><span data-i="m_e2">El catálogo completo</span></div><h2 data-i="m_h2">Ocho módulos. <em>Un solo timeline.</em></h2><p class="lead" data-i="m_p2">Cada pestaña del panel, contada tal como es.</p><a class="mlink" href="manual.html?lang=es" data-i="mlink">Leer el manual de uso (con capturas reales)&nbsp;→</a></div>
     <div class="cat">
       <aside class="rail" aria-hidden="true">
         <div class="tc"><span data-i="rail_e">Reproduciendo</span></div>
@@ -655,8 +674,9 @@ html{scroll-padding-top:116px}
             </div>
             <div class="vis vjump">
               <svg viewBox="0 0 300 120" aria-hidden="true"><path d="M0 100 C60 100 70 20 120 20 C150 20 150 90 180 90 C220 90 240 30 300 30" fill="none" stroke="#B7F36B" stroke-width="3.5" stroke-linecap="round"/><circle cx="120" cy="20" r="7" fill="#0c0d10" stroke="#B7F36B" stroke-width="3"/><circle cx="180" cy="90" r="7" fill="#0c0d10" stroke="#B7F36B" stroke-width="3"/></svg>
-              <a href="#hero" data-i="try_up">Pruébala arriba, con tu dedo o tu mouse ↑</a>
+              <a href="#bay" data-i="try_up">Pruébala arriba, con tu dedo o tu mouse ↑</a>
             </div>
+          <figure class="shotf"><img class="l-es dv" src="img/panel-01-es.webp" width="1000" height="706" loading="lazy" decoding="async" alt="Captura real del panel de RK SUITE. Ajusta la curva de velocidad punto a punto o parte de un preset."><img class="l-es mv" src="img/panel-01m-es.webp" width="600" height="602" loading="lazy" decoding="async" alt="Recortes reales del panel de RK SUITE: los presets «Drone FPV», «Golpe lento» y «Whip», y la curva de velocidad con sus puntos."><img class="l-en dv" src="img/panel-01-en.webp" width="1000" height="706" loading="lazy" decoding="async" alt="Real capture of the RK SUITE panel. Shape the speed curve point by point, or start from a preset."><img class="l-en mv" src="img/panel-01m-en.webp" width="595" height="598" loading="lazy" decoding="async" alt="Real crops of the RK SUITE panel: the “Action”, “FPV Drone” and “Slow hit” presets, and the speed curve with its points."><figcaption class="dv" data-i="shot1d">Ajusta la curva de velocidad punto a punto o parte de un preset.</figcaption><figcaption class="mv" data-i="shot1m">Parte de un preset como «Golpe lento» y ajusta la curva punto a punto.</figcaption></figure>
           </div>
         </article>
 
@@ -714,6 +734,7 @@ html{scroll-padding-top:116px}
             </div>
             <p class="hint ba-note" data-i="ba_note">Ilustrativo: un filtro del navegador sobre una foto fija, que mueves tú. En tu timeline cada efecto es animado y de una sola pasada.</p>
           </div>
+          <div class="md-in" style="padding-top:0"><figure class="shotf"><img class="l-es dv" src="img/panel-02-es.webp" width="1000" height="233" loading="lazy" decoding="async" alt="Captura real del panel de RK SUITE. Elige la transición y ponla en el corte con un clic."><img class="l-es mv" src="img/panel-02m-es.webp" width="587" height="354" loading="lazy" decoding="async" alt="Recortes reales del panel de RK SUITE: «Próxima transición» con «RK Whip · acelera y frena», «Duración» en 24 f y el botón «Insertar en el corte»."><img class="l-en dv" src="img/panel-02-en.webp" width="1000" height="233" loading="lazy" decoding="async" alt="Real capture of the RK SUITE panel. Pick the transition and drop it on the cut with one click."><img class="l-en mv" src="img/panel-02m-en.webp" width="573" height="354" loading="lazy" decoding="async" alt="Real crops of the RK SUITE panel: “Next transition” set to “RK Whip · speeds up and brakes”, “Duration” at 24 f, and the “Insert at the cut” button."><figcaption class="dv" data-i="shot2d">Elige la transición y ponla en el corte con un clic.</figcaption><figcaption class="mv" data-i="shot2m">Elige la transición y ponla en el corte con un clic.</figcaption></figure></div>
         </article>
 
         <article class="md" id="mod-prisma" data-name="Optics FX">
@@ -742,6 +763,7 @@ html{scroll-padding-top:116px}
               <div class="glow"></div>
               <span class="cap" data-i="vp_cap">Ilustración de la forma Acanalado</span>
             </div>
+          <figure class="shotf"><img class="l-es dv" src="img/panel-03-es.webp" width="1000" height="248" loading="lazy" decoding="async" alt="Captura real del panel de RK SUITE. Elige un look de lente y regula cuánto se nota con «Cantidad»."><img class="l-es mv" src="img/panel-03m-es.webp" width="620" height="240" loading="lazy" decoding="async" alt="Recortes reales del panel de RK SUITE: Halo y Facets, las variantes Quartz, Bevel y Gem, y la barra «Cantidad» en 0.50."><img class="l-en dv" src="img/panel-03-en.webp" width="1000" height="248" loading="lazy" decoding="async" alt="Real capture of the RK SUITE panel. Pick a lens look and set how strong it is with “Amount”."><img class="l-en mv" src="img/panel-03m-en.webp" width="620" height="240" loading="lazy" decoding="async" alt="Real crops of the RK SUITE panel: Halo and Facets, the Quartz, Bevel and Gem variants, and the “Amount” slider at 0.50."><figcaption class="dv" data-i="shot3d">Elige un look de lente y regula cuánto se nota con «Cantidad».</figcaption><figcaption class="mv" data-i="shot3m">Elige la variante de Facets y regula cuánto se nota con «Cantidad».</figcaption></figure>
           </div>
         </article>
 
@@ -765,6 +787,7 @@ html{scroll-padding-top:116px}
               <div class="lng"><b class="on">ES</b><b>EN</b><b>PT</b><b>FR</b><b>DE</b><b>IT</b></div>
               <div class="wd" id="wd"></div>
             </div>
+          <figure class="shotf"><img class="l-es dv" src="img/panel-04-es.webp" width="1000" height="264" loading="lazy" decoding="async" alt="Captura real del panel de RK SUITE. Genera subtítulos sobre el timeline o los clips elegidos, en el idioma que necesites."><img class="l-es mv" src="img/panel-04m-es.webp" width="594" height="289" loading="lazy" decoding="async" alt="Recortes reales del panel de RK SUITE: «Subtítulos» con «Motor local de Resolve · sin internet», «Generar subtítulos» y cuatro estilos."><img class="l-en dv" src="img/panel-04-en.webp" width="1000" height="264" loading="lazy" decoding="async" alt="Real capture of the RK SUITE panel. Generate captions over the timeline or the selected clips, in the language you need."><img class="l-en mv" src="img/panel-04m-en.webp" width="594" height="293" loading="lazy" decoding="async" alt="Real crops of the RK SUITE panel: “Captions” with “Resolve local engine · no internet”, “Generate captions” and four styles."><figcaption class="dv" data-i="shot4d">Genera subtítulos sobre el timeline o los clips elegidos, en el idioma que necesites.</figcaption><figcaption class="mv" data-i="shot4m">Genera subtítulos con el motor local de Resolve y elige su estilo.</figcaption></figure>
           </div>
         </article>
 
@@ -788,6 +811,7 @@ html{scroll-padding-top:116px}
               <div class="wave" id="wave"><span class="sw"></span></div>
               <div class="mleg"><span><i style="background:#4a8cff"></i><span data-i="mk_ph">Frase</span></span><span><i style="background:#7fd6ff"></i><span data-i="mk_bar">«1» del compás</span></span><span><i style="background:#ff5b4a"></i>Drop</span><span><i style="background:#efe3c4"></i>Beat</span></div>
             </div>
+          <figure class="shotf"><img class="l-es dv" src="img/panel-05-es.webp" width="1000" height="341" loading="lazy" decoding="async" alt="Captura real del panel de RK SUITE. Detecta el tempo y pon marcadores en frases, compases, cada beat o golpes."><img class="l-es mv" src="img/panel-05m-es.webp" width="690" height="423" loading="lazy" decoding="async" alt="Recortes reales del panel de RK SUITE: «Marcadores» con Frases, Compases, Cada beat y Golpes, «Marcar drops» y los botones «Detectar tempo» y «Poner marcadores»."><img class="l-en dv" src="img/panel-05-en.webp" width="1000" height="341" loading="lazy" decoding="async" alt="Real capture of the RK SUITE panel. Detect the tempo and place markers on phrases, bars, every beat or hits."><img class="l-en mv" src="img/panel-05m-en.webp" width="690" height="423" loading="lazy" decoding="async" alt="Real crops of the RK SUITE panel: “Markers” with Phrases, Bars, Every beat and Hits, “Mark drops”, and the “Detect tempo” and “Place markers” buttons."><figcaption class="dv" data-i="shot5d">Detecta el tempo y pon marcadores en frases, compases, cada beat o golpes.</figcaption><figcaption class="mv" data-i="shot5m">Elige entre frases, compases, cada beat o golpes, detecta el tempo y pon los marcadores.</figcaption></figure>
           </div>
         </article>
 
@@ -813,6 +837,7 @@ html{scroll-padding-top:116px}
               <div class="sug"><div style="transition-delay:.3s"><i></i>whoosh_rise_03.wav<b>1</b></div><div style="transition-delay:.45s"><i></i>impact_soft_11.wav<b>2</b></div><div style="transition-delay:.6s"><i></i>tape_slow_02.wav<b>3</b></div></div>
               <span class="hint" style="font-size:11px" data-i="vx_cap">Nombres de ejemplo: los sonidos salen de tu biblioteca.</span>
             </div>
+          <figure class="shotf"><img class="l-es dv" src="img/panel-06-es.webp" width="1000" height="298" loading="lazy" decoding="async" alt="Captura real del panel de RK SUITE. Elige qué tipos de sonido quieres y pulsa «Proponer sonidos»."><img class="l-es mv" src="img/panel-06m-es.webp" width="554" height="215" loading="lazy" decoding="async" alt="Recortes reales del panel de RK SUITE: «Recorte inteligente», los tipos «Aceleración», «Frenazo» y «Cámara lenta», y el botón «Proponer sonidos»."><img class="l-en dv" src="img/panel-06-en.webp" width="1000" height="298" loading="lazy" decoding="async" alt="Real capture of the RK SUITE panel. Choose the sound types you want and press “Suggest sounds”."><img class="l-en mv" src="img/panel-06m-en.webp" width="587" height="217" loading="lazy" decoding="async" alt="Real crops of the RK SUITE panel: “Smart trim”, the “Acceleration”, “Hard brake” and “Slow motion” types, and the “Suggest sounds” button."><figcaption class="dv" data-i="shot6d">Elige qué tipos de sonido quieres y pulsa «Proponer sonidos».</figcaption><figcaption class="mv" data-i="shot6m">Elige qué tipos de sonido quieres y pulsa «Proponer sonidos».</figcaption></figure>
           </div>
         </article>
 
@@ -937,7 +962,7 @@ html{scroll-padding-top:116px}
   <p class="fsig"><span data-i="sig_q1">Hecho por un editor en Guatemala.</span> <b data-i="sig_q2">Respondo personalmente.</b></p>
   <div class="fgrid">
   <div><b style="color:var(--txt)">RK SUITE</b> · <span data-i="fo">Hecho en Guatemala por REDKAM</span><br><span style="font-size:13.5px">Created by @93kapo · © <span id="yr"></span> REDKAM</span><br><span style="font-size:12.5px;opacity:.85" data-i="attr">EmbeddingGemma y Gemma son marcas de Google LLC. RK SUITE es un producto independiente y no está afiliado ni respaldado por Google. DaVinci Resolve y Blackmagic Design son marcas de Blackmagic Design Pty Ltd. RK SUITE no está afiliado ni respaldado por Blackmagic Design.</span></div>
-  <div class="fl"><a href="terminos.html" data-i="l1">Contrato de licencia (EULA)</a><a href="privacidad.html" data-i="l2">Privacidad</a><a href="reembolso.html" data-i="l3">Reembolsos</a><a href="uso-aceptable.html" data-i="l4">Uso aceptable</a></div>
+  <div class="fl"><a href="terminos.html" data-i="l1">Contrato de licencia (EULA)</a><a href="privacidad.html" data-i="l2">Privacidad</a><a href="reembolso.html" data-i="l3">Reembolsos</a><a href="uso-aceptable.html" data-i="l4">Uso aceptable</a><a href="manual.html?lang=es" data-i="l5">Manual de uso</a></div>
   </div>
 </div></footer>
 
@@ -992,7 +1017,7 @@ Object.assign(T.es,{
  subs:["cada","palabra","llega","a","tiempo"],subk:4,
  names:["Speed Ramp","Transiciones y efectos","Optics FX","Subtítulos","Música","Diseño sonoro","Separar voz","Búsqueda (experimental)"]
 });
-var EN={
+var EN={shot1d:"Shape the speed curve point by point, or start from a preset.",shot1m:"Start from a preset like “Slow hit” and shape the curve point by point.",shot2d:"Pick the transition and drop it on the cut with one click.",shot2m:"Pick the transition and drop it on the cut with one click.",shot3d:"Pick a lens look and set how strong it is with “Amount”.",shot3m:"Pick a Facets variant and set how strong it is with “Amount”.",shot4d:"Generate captions over the timeline or the selected clips, in the language you need.",shot4m:"Generate captions with Resolve’s local engine and pick a style.",shot5d:"Detect the tempo and place markers on phrases, bars, every beat or hits.",shot5m:"Choose phrases, bars, every beat or hits, detect the tempo and place the markers.",shot6d:"Choose the sound types you want and press “Suggest sounds”.",shot6m:"Choose the sound types you want and press “Suggest sounds”.",l5:"User guide",mlink:"Read the user guide (with real captures)\u00a0→",
  h1:"Draw the curve. The clip obeys.",
  lead:"Speed ramps, transitions, effects, subtitles, music and sound, without leaving your timeline. A panel inside DaVinci Resolve Studio.",
  cap:"Simulated in your browser with still photos. In Resolve the curve is applied to your clip (Fusion). Audio does not follow the curve.",
@@ -1071,6 +1096,7 @@ function apply(){
   root.lang=lang;
   $$("[data-i]").forEach(function(n){var k=n.getAttribute("data-i");if(T[lang][k]!==undefined)n.innerHTML=T[lang][k]});
   el("lang").textContent=lang==="es"?"EN":"ES";
+  $$('a[href^="manual.html"]').forEach(function(a){a.setAttribute("href","manual.html?lang="+lang)});
   words();menuLabel();hostReq();
   document.title=T[lang].title;
   hooks.forEach(function(f){f()});
@@ -1100,11 +1126,17 @@ window.addEventListener("resize",function(){if(window.innerWidth>820&&root.class
 // ───────── navegación interna (enlaces antiguos #modulos y #busqueda siguen funcionando) ─────────
 var ALIAS={modulos:"catalogo","mod-fx":"mod-trans","mod-reframe":"catalogo","mod-speed":"mod-speed","mod-subs":"mod-subs","mod-music":"mod-music","mod-sfx":"mod-sfx",busqueda:"mod-ai"};
 function scrollToEl(t){try{t.scrollIntoView({behavior:reduced?"auto":"smooth",block:"start"})}catch(e){t.scrollIntoView(true)}}
+// demo: monitor arriba si cabe; si no, baja lo justo para que la curva se vea entera
+function scrollToDemo(b){
+  b.style.transition="none";b.classList.add("in"); // sin el desplazamiento de entrada, que falsearía la medida
+  var y=window.pageYOffset,top=y+b.getBoundingClientRect().top-(parseFloat(getComputedStyle(root).scrollPaddingTop)||116),low=y+el("curve").getBoundingClientRect().bottom-window.innerHeight+16;
+  window.scrollTo({top:Math.max(top,low),behavior:reduced?"auto":"smooth"});
+}
 function route(h){
   var id=h.replace(/^#/,"").split("?")[0];id=ALIAS[id]||id;
   var t=id&&el(id);if(!t)return false;
   var d=t.querySelector&&t.querySelector("details");if(d&&t.classList.contains("md"))d.open=true;
-  scrollToEl(t);try{t.focus({preventScroll:true})}catch(e){}return true;
+  if(id==="bay")scrollToDemo(t);else scrollToEl(t);try{t.focus({preventScroll:true})}catch(e){}return true;
 }
 document.addEventListener("click",function(e){
   var a=e.target.closest?e.target.closest('a[href^="#"]'):null;if(!a)return;
