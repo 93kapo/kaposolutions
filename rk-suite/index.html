@@ -340,8 +340,12 @@ header.s,header.mo{background:rgba(13,14,17,.86);-webkit-backdrop-filter:saturat
 .sbox{background:#0b0c0f;border:1px solid var(--line);border-radius:16px;padding:12px}
 .sbar{display:flex;align-items:center;gap:10px;height:44px;padding:0 14px;border-radius:10px;background:#121419;border:1px solid #2e3a1f;overflow:hidden}
 .sbar svg{flex:none;width:18px;height:18px;stroke:var(--lime);fill:none;stroke-width:2.2;stroke-linecap:round}
-.sbar #qt{min-width:0;font:500 15px var(--sans);white-space:nowrap;overflow:hidden}
-.caret{flex:none;width:2px;height:20px;background:var(--lime);animation:blink 1s steps(1) infinite;margin-left:-6px}
+.sbar #qt{min-width:0;font:500 15px var(--sans);white-space:nowrap}
+.caret{position:relative}
+.caret::after{content:"";position:absolute;left:4px;top:-1px;width:2px;height:20px;background:var(--lime);animation:blink 1s steps(1) infinite}
+.ghost{visibility:hidden}
+.sbox{container-type:inline-size}
+@container (max-width:320px){.sbar{height:56px}.sbar #qt{font-size:14px;line-height:1.3;white-space:normal}}
 @keyframes blink{50%{opacity:0}}
 .res{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:10px}
 .th{position:relative;aspect-ratio:16/10;border-radius:10px;overflow:hidden;opacity:0;transform:translateY(10px) scale(.97);transition:opacity .5s var(--ease),transform .6s var(--ease);background:#121419}
@@ -875,7 +879,7 @@ html:not(.js) .l-en,html.js[lang=es] .l-en,html.js[lang=en] .l-es{display:none}
                   <p class="hint" style="margin-top:12px"><span data-i="ai_c1">100 % en tu Mac</span> · <span data-i="ai_c2">Complemento opcional</span></p>
                 </div>
                 <div class="sbox" aria-hidden="true">
-                  <div class="sbar"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><span id="qt"></span><span class="caret"></span></div>
+                  <div class="sbar"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><span id="qt"></span></div>
                   <div class="res" id="res"><div class="th" style="--g:linear-gradient(135deg,#3b2f1a,#d98b3a 60%,#f1c27a)"><i>00:12</i><s>96%</s></div><div class="th" style="--g:linear-gradient(135deg,#1c2f3b,#3a8bd9 60%,#8fd3ff)"><i>02:48</i><s>91%</s></div><div class="th" style="--g:linear-gradient(135deg,#2a1c3b,#9a3ad9 60%,#e0a3ff)"><i>05:03</i><s>88%</s></div></div>
                   <p class="sfoot" data-i="ai_f">Ejemplo ilustrativo. Tus videos se analizan en tu computadora y nada se sube a internet.</p>
                 </div>
@@ -1290,7 +1294,7 @@ if(fine&&!reduced)$$(".btn.p").forEach(function(b){
 })();
 // subtítulos palabra por palabra
 (function(){var wd=el("wd"),vis=false,i=0,tm=null;
-  function set(){var w=T[lang].subs,k=T[lang].subk;wd.textContent="";w.forEach(function(t,j){var s=document.createElement("span");s.textContent=t+(j<w.length-1?" ":"");if(j===k)s.className="kw";wd.appendChild(s)});i=0;paint()}
+  function set(){var w=T[lang].subs,k=T[lang].subk;wd.textContent="";w.forEach(function(t,j){var s=document.createElement("span");s.textContent=t+(j<w.length-1?" ":"");if(j===k)s.className="kw";wd.appendChild(s)});$$("#vs .lng b").forEach(function(b){b.classList.toggle("on",b.textContent===lang.toUpperCase())});i=0;paint()}
   function paint(){$$("span",wd).forEach(function(s,j){s.classList.toggle("on",reduced||j<i)})}
   function step(){if(!vis){tm=null;return}i=i>T[lang].subs.length+2?0:i+1;paint();tm=setTimeout(step,i===0?500:380)}
   hooks.push(set);
@@ -1320,9 +1324,11 @@ function countPct(node,txt){var to=parseInt(txt,10);if(reduced||isNaN(to)){node.
   var qi=0,vis=true,pre0=false;function pre(){if(pre0)return;pre0=true;for(var pi=1;pi<=9;pi++){(new Image()).src="img/propio-lago-0"+pi+".jpg"}}
   var vo=hasIO?new IntersectionObserver(function(e){vis=e[0].isIntersecting;if(vis)pre()}):null;if(vo)vo.observe(qt);else pre();
   function show(){ths.forEach(function(t,i){t.style.setProperty("--g","linear-gradient(135deg,"+G[qi%3][i]+")");t.style.setProperty("--img","url(img/propio-lago-0"+((qi%3)*3+i+1)+".jpg)");t.querySelector("i").textContent=TC[qi%3][i];countPct(t.querySelector("s"),SC[qi%3][i]);setTimeout(function(){t.classList.add("on")},160*i)})}
-  if(reduced){qt.textContent=Q[lang][0];ths.forEach(function(t,i){t.style.setProperty("--g","linear-gradient(135deg,"+G[0][i]+")");t.style.setProperty("--img","url(img/propio-lago-0"+(i+1)+".jpg)");t.classList.add("on")});return}
-  function type(text,done){var i=0;(function f(){if(!vis){setTimeout(f,400);return}qt.textContent=text.slice(0,++i);if(i<text.length)setTimeout(f,55+Math.random()*50);else setTimeout(done,350)})()}
-  function cycle(){ths.forEach(function(t){t.classList.remove("on")});qt.textContent="";
+  // la frase entera ocupa su sitio desde el principio: lo aún no escrito va invisible y no hay saltos de línea al teclear
+  function put(text,n){qt.textContent=text.slice(0,n);var c=document.createElement("span");c.className="caret";var g=document.createElement("span");g.className="ghost";g.textContent=text.slice(n);qt.appendChild(c);qt.appendChild(g)}
+  if(reduced){put(Q[lang][0],Q[lang][0].length);ths.forEach(function(t,i){t.style.setProperty("--g","linear-gradient(135deg,"+G[0][i]+")");t.style.setProperty("--img","url(img/propio-lago-0"+(i+1)+".jpg)");t.classList.add("on")});return}
+  function type(text,done){var i=0;(function f(){if(!vis){setTimeout(f,400);return}put(text,++i);if(i<text.length)setTimeout(f,55+Math.random()*50);else setTimeout(done,350)})()}
+  function cycle(){ths.forEach(function(t){t.classList.remove("on")});put(Q[lang][qi%3],0);
     type(Q[lang][qi%3],function(){show();setTimeout(function(){qi++;cycle()},3800)})}
   cycle();
 })();
