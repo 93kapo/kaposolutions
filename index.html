@@ -6,6 +6,7 @@
 <meta name="color-scheme" content="dark">
 <meta name="format-detection" content="telephone=no">
 <script>document.documentElement.className+=" js"</script>
+<script>(function(){var l="en",s="";try{s=localStorage.getItem("rk.lang")}catch(e){}if(s==="es"||s==="en")l=s;else{try{var n=(navigator.languages&&navigator.languages[0])||navigator.language||"";if(/^es([-_]|$)/i.test(String(n)))l="es"}catch(e){}}document.documentElement.lang=l;if(l!=="es"){document.documentElement.style.visibility="hidden";setTimeout(function(){document.documentElement.style.visibility=""},3000)}})()</script>
 <title>Kapo Solutions · Herramientas para editores de video, hechas por un editor</title>
 <meta name="description" content="Kapo Solutions hace herramientas para editores de video desde Guatemala. Producto actual: RK SUITE, plugin para DaVinci Resolve Studio en Mac con Apple Silicon.">
 <meta name="theme-color" content="#0d0e11">
@@ -466,7 +467,7 @@ en:{title:"Kapo Solutions · Tools for video editors, made by an editor",h1:"Les
 // el español de cada clave se toma del HTML
 $$("[data-i]").forEach(function(n){var k=n.getAttribute("data-i");if(T.es[k]===undefined)T.es[k]=n.innerHTML});
 
-var lang="en",reduced=false,root=document.documentElement;
+var lang=document.documentElement.lang==="es"?"es":"en",reduced=false,root=document.documentElement;
 var raf=window.requestAnimationFrame||function(f){return setTimeout(function(){f(Date.now())},16)};
 try{reduced=window.matchMedia("(prefers-reduced-motion: reduce)").matches}catch(e){}
 try{var sv=localStorage.getItem("rk.lang");if(sv==="en"||sv==="es")lang=sv;}catch(e){}
@@ -524,7 +525,7 @@ else{setT(0);
 }
 window.addEventListener("resize",function(){setT(acc)});
 
-apply();
+apply();document.documentElement.style.visibility="";
 
 // ───────── revelado, cabecera y progreso ─────────
 var io=!("IntersectionObserver" in window)?{observe:function(n){n.classList.add("in")},unobserve:function(){}}:new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){x.target.classList.add("in");io.unobserve(x.target)}})},{threshold:.12});

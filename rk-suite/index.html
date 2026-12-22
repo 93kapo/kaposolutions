@@ -6,6 +6,7 @@
 <meta name="color-scheme" content="dark">
 <meta name="format-detection" content="telephone=no">
 <script>document.documentElement.className+=" js"</script>
+<script>(function(){var l="en",s="";try{s=localStorage.getItem("rk.lang")}catch(e){}if(s==="es"||s==="en")l=s;else{try{var n=(navigator.languages&&navigator.languages[0])||navigator.language||"";if(/^es([-_]|$)/i.test(String(n)))l="es"}catch(e){}}document.documentElement.lang=l;if(l!=="es"){document.documentElement.style.visibility="hidden";setTimeout(function(){document.documentElement.style.visibility=""},3000)}})()</script>
 <title>RK SUITE · Speed ramps, efectos, subtítulos, música y sonido para DaVinci Resolve</title>
 <meta name="description" content="RK SUITE es el plugin para DaVinci Resolve Studio: speed ramps, transiciones, efectos, subtítulos, música, sonido y separación de voz, en tu Mac. Hecho por un editor en Guatemala.">
 <meta name="theme-color" content="#0d0e11">
@@ -1035,7 +1036,7 @@ var EN={
 $$("[data-i]").forEach(function(n){var k=n.getAttribute("data-i");if(T.es[k]===undefined)T.es[k]=n.innerHTML});
 Object.assign(T.en,EN);
 
-var lang="en", reduced=false;
+var lang=document.documentElement.lang==="es"?"es":"en", reduced=false;
 var raf=window.requestAnimationFrame||function(f){return setTimeout(function(){f(Date.now())},16)};
 try{reduced=window.matchMedia("(prefers-reduced-motion: reduce)").matches}catch(e){}
 if(reduced)document.documentElement.classList.add("noanim");
@@ -1278,7 +1279,7 @@ function countPct(node,txt){var to=parseInt(txt,10);if(reduced||isNaN(to)){node.
   cycle();
 })();
 
-apply();onScroll();
+apply();document.documentElement.style.visibility="";onScroll();
 if(location.hash)route(location.hash);
 })();
 </script>

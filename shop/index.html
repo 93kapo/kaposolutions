@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="color-scheme" content="dark">
+<script>(function(){var l="en",s="";try{s=localStorage.getItem("rk.lang")}catch(e){}if(s==="es"||s==="en")l=s;else{try{var n=(navigator.languages&&navigator.languages[0])||navigator.language||"";if(/^es([-_]|$)/i.test(String(n)))l="es"}catch(e){}}document.documentElement.lang=l;if(l!=="en"){document.documentElement.style.visibility="hidden";setTimeout(function(){document.documentElement.style.visibility=""},3000)}})()</script>
 <meta name="format-detection" content="telephone=no">
 <title>Shop · Used gear · Kapo Solutions</title>
 <meta name="description" content="Used camera, drone and FPV gear for sale from Kapo Solutions in Guatemala. Ask about any item on WhatsApp.">
@@ -118,7 +119,7 @@ footer a:hover{color:var(--txt)}
 const WA_NUM="50234056149";
 const $=(s,c=document)=>c.querySelector(s),$$=(s,c=document)=>[...c.querySelectorAll(s)];
 const esc=x=>String(x??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-let LANG="en";try{if(localStorage.getItem("rk.lang")==="es")LANG="es"}catch(e){}
+let LANG=document.documentElement.lang==="es"?"es":"en";
 const T={
  en:{title:"Shop · Used gear · Kapo Solutions",wa_hi:"Hi Kapo, I have a question about the used gear in your shop.",wa_item:"Hi Kapo, I'm interested in: ",
   ask:"Ask on WhatsApp",pay:"Pay online",ask_price:"Price on WhatsApp",sold:"Sold out",only1:"Only 1 in stock",n_stock:n=>n+" in stock",
@@ -135,6 +136,7 @@ const wa=msg=>"https://wa.me/"+WA_NUM+"?text="+encodeURIComponent(msg);
 if(LANG==="es"){document.documentElement.lang="es";
   $$("[data-t]").forEach(n=>{const k=n.dataset.t;if(ES_TXT[k]!==undefined)n.innerHTML=ES_TXT[k]});
   $$("[data-ta]").forEach(n=>{const k=n.dataset.ta;if(ES_TXT[k]!==undefined)n.setAttribute("aria-label",ES_TXT[k])});}
+document.documentElement.style.visibility="";
 document.title=t.title;
 $("#fab").href=wa(t.wa_hi);
 {const lb=$("#lang");lb.textContent=LANG==="es"?"EN":"ES";lb.addEventListener("click",()=>{try{localStorage.setItem("rk.lang",LANG==="es"?"en":"es")}catch(e){}location.reload()})}
