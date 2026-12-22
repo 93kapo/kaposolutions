@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <title>RK SUITE</title>
+  <rect x="34" y="400" width="956" height="590" rx="215" fill="#B7F36B"/>
+  <rect x="44" y="34" width="936" height="890" rx="215" fill="#060607"/>
+  <g transform="translate(-10 30)" fill="#FFFFFF" fill-rule="evenodd">
+    <path d="M205 635V295H395C470 295 520 340 520 405C520 455 490 490 450 505L540 635H435L360 520H293V635ZM293 372V450H385C410 450 425 435 425 411C425 387 410 372 385 372Z"/>
+    <path d="M560 295H648V420L735 295H835L725 450L840 635H735L668 515L648 540V635H560Z"/>
+  </g>
+</svg>
