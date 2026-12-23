@@ -1,12 +1,15 @@
 <!doctype html>
-<html lang="es">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex">
-<title>¡Gracias! · RK SUITE</title>
+<title>Thank you · RK SUITE</title>
 <meta name="theme-color" content="#0E0F13">
-<link rel="icon" href="logo.svg" type="image/svg+xml">
+<link rel="icon" href="../icon-v2.svg" type="image/svg+xml">
+<link rel="icon" href="../icon-v2-32.png" type="image/png" sizes="32x32">
+<link rel="icon" href="../icon-v2-48.png" type="image/png" sizes="48x48">
+<link rel="apple-touch-icon" href="../apple-touch-icon-v2.png" sizes="180x180">
 <style>
 :root{--bg:#0E0F13;--panel:#181A21;--line:#262932;--txt:#F5F5F7;--mut:#9599A5;--lime:#B7F36B;--ease:cubic-bezier(.22,1,.36,1)}
 *{box-sizing:border-box;margin:0;padding:0}
@@ -24,7 +27,7 @@ h1{font-size:clamp(30px,8vw,44px);line-height:1.1;letter-spacing:-.02em;margin-b
 .card ol{padding-left:20px}
 a{color:var(--lime)}
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 26px;margin-top:10px;border-radius:999px;background:var(--lime);color:#0b0d08;font-weight:650;text-decoration:none}
-.dls{display:grid;gap:4px;justify-items:stretch;margin-top:8px}.dls .btn{margin-top:6px;text-align:center;padding:10px 20px}.note{margin-top:10px}
+.note{margin-top:10px}
 [hidden]{display:none!important}
 @media (prefers-reduced-motion:reduce){*{animation:none!important}.ok svg{stroke-dashoffset:0}}
 </style>
@@ -32,22 +35,23 @@ a{color:var(--lime)}
 <body>
 <main>
   <div class="ok"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
-  <h1>¡Gracias por tu compra!</h1>
-  <p class="lead">Ya tienes RK SUITE. Revisa tu correo: ahí está tu llave de licencia. Descarga el instalador de tu programa más abajo.</p>
-  <div class="card"><h2>Cómo empezar</h2>
-    <ol><li>Abre el correo de Creem para ver tu llave de licencia y descarga el instalador de tu programa (botones de abajo).</li><li>Instálalo con doble clic.</li><li>En DaVinci Resolve: Workspace › Workflow Integrations › RK SUITE.</li><li>Pega tu llave de licencia. Funciona en 2 Macs.</li></ol></div>
-  <div class="card" id="descargas"><h2>Descargas</h2>
-    <p>Para Mac con Apple Silicon y macOS 15 o superior. Elige tu programa: cada descarga es un instalador distinto.</p>
-    <div class="dls"><a class="btn" href="https://license.kaposolutions.com/get/h_EjE6HJSTYg0m6f_wNcA1FAo875O4SozbJRrIUFa_4/RK_SUITE_Resolve_1.0.0-rc.6.dmg">Descargar para DaVinci Resolve Studio</a></div>
-    <p class="note">Windows: todavía no hay versión. <a href="mailto:redkam.support@gmail.com?subject=RK%20SUITE%20Windows">Avísame cuando esté</a>.</p>
-    <p class="note">macOS puede avisar que no puede verificar el instalador: es normal. Ajustes del Sistema › Privacidad y seguridad › Abrir de todos modos.</p></div>
-  <div class="card" id="movil" hidden><h2>¿Estás en el celular?</h2>
-    <p>El plugin es de escritorio: abre el correo de compra en tu Mac para descargarlo e instalarlo allí.</p></div>
-  <div class="card"><h2>¿Algo no funciona?</h2>
-    <p>Responde a nuestro correo o escríbenos. Respondemos personalmente.</p></div>
-  <div class="card"><h2>Aviso de fotosensibilidad</h2>
-    <p>Los efectos de destello, negativo y flash de RK SUITE pueden producir imágenes parpadeantes. No los uses en contenido dirigido a público sensible; límite recomendado: máximo 3 destellos por segundo.</p></div>
-  <a class="btn" href="./">Volver a RK SUITE</a>
+  <h1>Thank you for your purchase</h1>
+  <p class="lead">You now have RK SUITE. Your license key is in the email from Creem, along with a &ldquo;View order&rdquo; link to download the installer.</p>
+  <div class="card" id="descargas"><h2>Download the installer</h2>
+    <p>Open the email from Creem and click &ldquo;View order&rdquo;: the macOS installer (.dmg) is available to download there.</p>
+    <p class="note">macOS may warn that it cannot verify the installer. This is expected: go to System Settings › Privacy &amp; Security › Open Anyway.</p></div>
+  <div class="card"><h2>Getting started</h2>
+    <ol><li>Open the .dmg and double-click the installer package inside.</li><li>In DaVinci Resolve Studio: Workspace › Workflow Integrations › RK SUITE.</li><li>Paste your license key. It works on 2 Macs.</li></ol></div>
+  <div class="card"><h2>Requirements</h2>
+    <p>Mac with Apple Silicon, macOS 15 or later, and DaVinci Resolve Studio 21.1 or later (the free version is not supported).</p>
+    <p class="note">Windows: not available yet. <a href="mailto:redkam.support@gmail.com?subject=RK%20SUITE%20Windows">Email us</a> if you would like to be notified.</p></div>
+  <div class="card" id="movil" hidden><h2>On your phone?</h2>
+    <p>RK SUITE is a desktop plugin: open the purchase email on your Mac to download and install it there.</p></div>
+  <div class="card"><h2>Need help?</h2>
+    <p>Write to <a href="mailto:redkam.support@gmail.com">redkam.support@gmail.com</a>. We reply personally.</p></div>
+  <div class="card"><h2>Photosensitivity notice</h2>
+    <p>RK SUITE's flash, negative and strobe effects can produce flickering images. Do not use them in content aimed at sensitive audiences; recommended limit: no more than 3 flashes per second.</p></div>
+  <a class="btn" href="./">Back to RK SUITE</a>
 </main>
 <script>(function(){var p=(navigator.userAgentData&&navigator.userAgentData.platform)||navigator.platform||"",u=navigator.userAgent||"";if(/Android|iPhone|iPad|iPod|Mobi/i.test(u)||(/Mac/i.test(p)&&(navigator.maxTouchPoints||0)>1))document.getElementById("movil").hidden=false})();</script>
 </body>

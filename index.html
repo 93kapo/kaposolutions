@@ -6,22 +6,30 @@
 <meta name="color-scheme" content="dark">
 <meta name="format-detection" content="telephone=no">
 <script>document.documentElement.className+=" js"</script>
+<script>(function(){var l="en",s="";try{s=localStorage.getItem("rk.lang")}catch(e){}if(s==="es"||s==="en")l=s;else{try{var n=(navigator.languages&&navigator.languages[0])||navigator.language||"";if(/^es([-_]|$)/i.test(String(n)))l="es"}catch(e){}}document.documentElement.lang=l;if(l!=="es"){document.documentElement.style.visibility="hidden";setTimeout(function(){document.documentElement.style.visibility=""},3000)}})()</script>
 <title>Kapo Solutions · Herramientas para editores de video, hechas por un editor</title>
-<meta name="description" content="Kapo Solutions hace herramientas para editores de video desde Guatemala. Producto actual: RK SUITE, plugin para DaVinci Resolve Studio y Premiere Pro (beta) en Mac con Apple Silicon.">
+<meta name="description" content="Kapo Solutions hace herramientas para editores de video desde Guatemala. Producto actual: RK SUITE, plugin para DaVinci Resolve Studio en Mac con Apple Silicon.">
 <meta name="theme-color" content="#0d0e11">
 <meta property="og:title" content="Kapo Solutions · Herramientas para editores de video">
-<meta property="og:description" content="Hecho por un editor en Guatemala. Producto actual: RK SUITE para DaVinci Resolve Studio y Premiere Pro (beta) en Mac con Apple Silicon.">
+<meta property="og:description" content="Hecho por un editor en Guatemala. Producto actual: RK SUITE para DaVinci Resolve Studio en Mac con Apple Silicon.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://kaposolutions.com/">
-<meta property="og:image" content="https://kaposolutions.com/rk-suite/rk-suite-poster.jpg">
-<meta property="og:image:width" content="1280">
-<meta property="og:image:height" content="720">
+<meta property="og:site_name" content="Kapo Solutions">
+<meta property="og:image" content="https://kaposolutions.com/og-kapo-v2.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:alt" content="Kapo Solutions: logo sobre un lago / logo over a lake">
+<meta name="twitter:image" content="https://kaposolutions.com/og-kapo-v2.jpg">
 <meta property="og:locale" content="es_ES">
 <meta property="og:locale:alternate" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="icon-v2.svg" type="image/svg+xml">
+<link rel="icon" href="icon-v2-32.png" type="image/png" sizes="32x32">
+<link rel="icon" href="icon-v2-48.png" type="image/png" sizes="48x48">
+<link rel="apple-touch-icon" href="apple-touch-icon-v2.png" sizes="180x180">
 <link rel="canonical" href="https://kaposolutions.com/">
-<link rel="preload" as="image" href="rk-suite/img/search-5.jpg">
+<link rel="preload" as="image" href="rk-suite/img/propio-lago-02.jpg">
 <style>
 :root{
   --bg:#0d0e11;--bg2:#121419;--panel:#171a20;--panel2:#1d2027;--line:#272b33;--line2:#353a45;--txt:#F3F3F0;--mut:#9CA0AB;--lime:#B7F36B;--lime2:#d6ff9e;--ink:#0b0d08;--edge:#3b4b28;--warm:#ffb067;
@@ -103,7 +111,7 @@ header.s{background:rgba(13,14,17,.86);-webkit-backdrop-filter:saturate(1.4) blu
 .mon .fr{position:absolute;inset:0;background-size:cover;background-position:center;opacity:0;transform:scale(1.02);transition:opacity .45s var(--ease)}
 .mon .fr.on{opacity:1;animation:push 4.2s linear both}
 @keyframes push{from{transform:scale(1.02)}to{transform:scale(1.08)}}
-.mon::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(120% 90% at 50% 45%,transparent 50%,rgba(0,0,0,.6)),linear-gradient(180deg,transparent 45%,rgba(5,6,8,.78))}
+.mon::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(120% 90% at 50% 45%,transparent 50%,rgba(0,0,0,.6)),linear-gradient(180deg,rgba(5,6,8,.7),transparent 24%),linear-gradient(180deg,transparent 45%,rgba(5,6,8,.78))}
 .hud{position:absolute;z-index:2;font:600 11px/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:rgba(255,255,255,.88);text-shadow:0 1px 6px rgba(0,0,0,.8)}
 .hud.tl{left:14px;top:14px;display:flex;gap:8px;align-items:center}
 .hud.tl i{width:7px;height:7px;border-radius:50%;background:#ff5b4a;box-shadow:0 0 8px #ff5b4a}
@@ -146,12 +154,9 @@ header.s{background:rgba(13,14,17,.86);-webkit-backdrop-filter:saturate(1.4) blu
 .hostl{list-style:none;display:grid;gap:10px;margin:24px 0 0;position:relative}
 .hostl li{display:flex;gap:12px;align-items:flex-start;font-size:15.5px}
 .hostl svg{flex:none;width:20px;height:20px;stroke:var(--lime);fill:none;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;margin-top:2px}
-.amount{display:flex;align-items:baseline;gap:10px;margin:26px 0 2px;position:relative}
+.amount{display:flex;align-items:baseline;gap:10px;margin:26px 0 12px;position:relative}
 .amount .n{font:850 clamp(56px,7vw,88px)/.9 var(--sans);letter-spacing:-.06em;font-variant-numeric:tabular-nums}
 .amount .u{color:var(--mut);font:600 16px var(--mono)}
-.launch{color:var(--lime);font-size:15px;font-weight:700;margin:12px 0 2px}
-.store{display:flex;gap:10px;align-items:flex-start;margin-top:16px;padding:12px 14px;border-radius:14px;border:1px dashed var(--edge);background:rgba(183,243,107,.05);font-size:14.5px;color:#d5d7dd}
-.store i{flex:none;width:8px;height:8px;margin-top:7px;border-radius:50%;background:var(--warm);box-shadow:0 0 8px var(--warm)}
 .pin .cta{position:relative}
 .pin .cta .btn{flex:1 1 100%}
 .small{margin-top:16px;display:grid;gap:4px}
@@ -159,20 +164,12 @@ header.s{background:rgba(13,14,17,.86);-webkit-backdrop-filter:saturate(1.4) blu
 /* lista de módulos como pistas de timeline */
 .mods-h{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:12px}
 .mods-h h3{font-size:22px}
-.lg{display:flex;gap:14px;flex-wrap:wrap;font:600 11px var(--mono);letter-spacing:.05em;text-transform:uppercase;color:var(--mut)}
-.lg span{display:inline-flex;align-items:center;gap:6px}
-.dot{width:9px;height:9px;border-radius:50%;display:inline-block;flex:none}
-.dot.r{background:var(--lime)}.dot.p{background:var(--warm)}
-.dot.h{background:linear-gradient(90deg,var(--warm) 50%,transparent 50%);box-shadow:inset 0 0 0 1.5px var(--warm)}
-.dot.x{background:transparent;box-shadow:inset 0 0 0 1.5px #4a505c}
 .mods{list-style:none;border-top:1px solid var(--line)}
-.mods a{display:grid;grid-template-columns:34px minmax(0,1fr) auto 18px;align-items:center;gap:12px;min-height:52px;padding:6px 6px 6px 4px;border-bottom:1px solid var(--line);transition:background-color .2s,padding-left .35s var(--ease)}
+.mods a{display:grid;grid-template-columns:34px minmax(0,1fr) 18px;align-items:center;gap:12px;min-height:52px;padding:6px 6px 6px 4px;border-bottom:1px solid var(--line);transition:background-color .2s,padding-left .35s var(--ease)}
 .mods .no{font:600 12px var(--mono);color:#7d828d;font-variant-numeric:tabular-nums}
 .mods .nm{font-weight:700;font-size:16px;line-height:1.3}
 .mods .nm small{margin-left:8px;font:600 10.5px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:#c5c8cf;border:1px solid #646a78;padding:1px 6px;border-radius:5px;vertical-align:2px;white-space:nowrap}
-.mods .hs{display:flex;gap:6px}
 .mods .ar{color:var(--lime);font-weight:500}
-.mnote{margin-top:12px}
 .next{margin-top:18px;display:flex;align-items:center;gap:14px;padding:16px 18px;border-radius:16px;border:1px dashed var(--line2);color:var(--mut)}
 .next b{font:600 18px var(--mono);color:var(--lime)}
 .next p{color:#c5c8cf;font-size:15px}
@@ -180,7 +177,6 @@ header.s{background:rgba(13,14,17,.86);-webkit-backdrop-filter:saturate(1.4) blu
 /* video */
 .vid{position:relative;border-radius:22px;overflow:hidden;border:1px solid var(--line2);background:#000;box-shadow:0 40px 90px -40px rgba(183,243,107,.25);aspect-ratio:16/9}
 .vid video{position:absolute;inset:0;width:100%;height:100%;background:#000;object-fit:contain}
-.vlang{margin-top:12px}
 
 /* firma / nosotros */
 .sig{padding:104px 0;border-top:1px solid var(--line);background:linear-gradient(180deg,var(--bg2),var(--bg))}
@@ -252,12 +248,23 @@ main{transition:opacity .17s ease}main.fx{opacity:0}
   .eyebrow [data-i="eyebrow"]{display:none}
   .trk{height:30px}
   .mods .nm{font-size:15px}
-  .mods a{grid-template-columns:28px minmax(0,1fr) auto 14px;gap:10px}
+  .mods a{grid-template-columns:28px minmax(0,1fr) 14px;gap:10px}
 }
+.nps{display:none}
 @media (max-width:380px){
   .wrap{padding-left:max(18px,env(safe-area-inset-left));padding-right:max(18px,env(safe-area-inset-right))}
   .btn{padding:12px 18px}
   .brand span{font-size:15px}
+}
+@media (max-width:440px){
+  .nav{gap:6px}
+  .brand{gap:6px}
+  .brand img{width:28px;height:28px}
+  .brand span{font-size:14px}
+  .npl,.npa{display:none}
+  .nps{display:inline}
+  .npill{padding:0 12px}
+  .lang{min-width:44px;padding:0 8px;margin-left:0}
 }
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
@@ -280,16 +287,16 @@ main{transition:opacity .17s ease}main.fx{opacity:0}
 body{padding-top:40px}
 html{scroll-padding-top:116px}
 </style>
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://kaposolutions.com/#org","name":"Kapo Solutions","url":"https://kaposolutions.com/","logo":"https://kaposolutions.com/rk-suite/logo.png","email":"redkam.support@gmail.com","address":{"@type":"PostalAddress","addressLocality":"Guatemala","addressCountry":"GT"}},{"@type":"WebSite","@id":"https://kaposolutions.com/#web","url":"https://kaposolutions.com/","name":"Kapo Solutions","inLanguage":["es","en"],"publisher":{"@id":"https://kaposolutions.com/#org"}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://kaposolutions.com/#org","name":"Kapo Solutions","url":"https://kaposolutions.com/","logo":"https://kaposolutions.com/rk-suite/logo-v2.png","email":"redkam.support@gmail.com","address":{"@type":"PostalAddress","addressLocality":"Guatemala","addressCountry":"GT"}},{"@type":"WebSite","@id":"https://kaposolutions.com/#web","url":"https://kaposolutions.com/","name":"Kapo Solutions","inLanguage":["es","en"],"publisher":{"@id":"https://kaposolutions.com/#org"}}]}</script>
 </head>
 <body>
 <a class="skip" href="#top" data-i="skip">Saltar al contenido</a>
 <div id="prog" aria-hidden="true"></div>
 <header id="hd"><nav class="sn" id="sn" aria-label="Site sections"><a href="index.html" aria-current="page"><svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/></svg><span data-sn-en="Home" data-sn-es="Inicio">Home</span></a><a href="produccion/index.html"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="13" height="12" rx="2"/><path d="M16 10l5-3v10l-5-3"/></svg><span data-sn-en="Video production" data-sn-es="Producción audiovisual">Video production</span></a><a href="rk-suite/index.html"><svg viewBox="0 0 24 24"><path d="M3 18c4 0 5-12 9-12s5 12 9 12"/></svg><span data-sn-en="RK SUITE" data-sn-es="RK SUITE">RK SUITE</span></a><a href="shop/index.html"><svg viewBox="0 0 24 24"><path d="M5 8h14l-1 12H6z"/><path d="M9 8a3 3 0 0 1 6 0"/></svg><span data-sn-en="Shop" data-sn-es="Tienda">Shop</span></a></nav><div class="wrap nav">
-  <a class="brand" href="#top"><img src="favicon.svg" alt="" width="32" height="32"><span>Kapo Solutions</span></a>
+  <a class="brand" href="#top"><img src="icon-v2.svg" alt="" width="32" height="32"><span>Kapo Solutions</span></a>
   <nav id="nav" aria-label="Menú principal" data-ia="nav_a">
-    <a class="nl" href="#video" data-i="n2">Video</a><a class="nl" href="#nosotros" data-i="n3">Quién lo hace</a><a class="nl" href="mailto:redkam.support@gmail.com" data-i="n4">Contacto</a>
-    <a class="npill" href="rk-suite/index.html#precio"><span data-i="npill">Comprar RK SUITE</span> <span aria-hidden="true">→</span></a>
+    <a class="nl" href="#nosotros" data-i="n3">Quién lo hace</a><a class="nl" href="mailto:redkam.support@gmail.com" data-i="n4">Contacto</a>
+    <a class="npill" href="rk-suite/index.html#precio"><span class="npl" data-i="npill">Comprar RK SUITE</span><span class="nps" data-i="npills">Comprar</span> <span class="npa" aria-hidden="true">→</span></a>
     <button class="lang" id="lang" type="button" aria-label="Cambiar a inglés">EN</button>
   </nav>
 </div></header>
@@ -306,16 +313,16 @@ html{scroll-padding-top:116px}
           <a class="btn p" href="rk-suite/"><span data-i="cta1">Conocer RK SUITE</span> <span aria-hidden="true">→</span></a>
           <a class="btn" href="#nosotros" data-i="cta2">Quién lo hace</a>
         </div>
-        <div class="who-line rv" style="--d:5"><span class="av"><img src="favicon.svg" alt="" width="30" height="30"></span><span><b>Kapo</b><br><span data-i="who">Editor de video y autor de RK SUITE.</span></span></div>
-        <p class="fact rv" style="--d:6" data-i="fact">RK SUITE 1.x beta · DaVinci Resolve Studio y Premiere Pro (beta) · Mac con Apple Silicon</p>
+        <div class="who-line rv" style="--d:5"><span class="av"><img src="icon-v2.svg" alt="" width="30" height="30"></span><span><b>Kapo</b><br><span data-i="who">Editor de video y autor de RK SUITE.</span></span></div>
+        <p class="fact rv" style="--d:6" data-i="fact">RK SUITE 1.0 · DaVinci Resolve Studio · Mac con Apple Silicon</p>
       </div>
 
       <div class="bay rv" style="--d:2" id="bay" aria-hidden="true">
         <div class="mon" id="mon">
-          <div class="fr" style="background-image:url(rk-suite/img/search-5.jpg)"></div>
-          <div class="fr" style="background-image:url(rk-suite/img/search-6.jpg)"></div>
-          <div class="fr" style="background-image:url(rk-suite/img/search-7.jpg)"></div>
-          <div class="fr" style="background-image:url(rk-suite/img/search-4.jpg)"></div>
+          <div class="fr" style="background-image:url(rk-suite/img/propio-lago-02.jpg)"></div>
+          <div class="fr" style="background-image:url(rk-suite/img/propio-lago-10.jpg)"></div>
+          <div class="fr" style="background-image:url(rk-suite/img/propio-lago-01.jpg)"></div>
+          <div class="fr" style="background-image:url(rk-suite/img/propio-lago-04.jpg)"></div>
           <div class="brk"></div>
           <div class="hud tl"><i></i><span>REC · KAPO</span></div>
           <div class="hud tr">TC <span id="tco">00:00:00:00</span></div>
@@ -332,7 +339,7 @@ html{scroll-padding-top:116px}
           <div class="trk"><span class="tn">A1</span><div class="lane" style="grid-template-columns:1fr"><div class="wave"><svg id="wv" viewBox="0 0 400 30" preserveAspectRatio="none"></svg></div></div></div>
           <div class="ph" id="ph"></div>
         </div>
-        <p class="demo-cap" data-i="cap">Fotos ilustrativas. La historia es real.</p>
+        <p class="demo-cap" data-i="cap">Imágenes grabadas por Kapo. La historia es real.</p>
       </div>
     </div>
   </div>
@@ -348,70 +355,57 @@ html{scroll-padding-top:116px}
 
 <section id="productos">
   <div class="wrap">
-    <div class="sec-h rv"><div class="tc"><b>02</b><i></i><span data-i="p_e">Producto</span></div><h2 data-i="p_h2">Nuestra primera herramienta: <em>RK SUITE.</em></h2><p class="lead" data-i="p_lead">Un panel dentro de DaVinci Resolve Studio, y de Premiere Pro en beta. Ocho módulos que trabajan dentro de tu timeline, en tu Mac.</p></div>
+    <div class="sec-h rv"><div class="tc"><b>02</b><i></i><span data-i="p_e">Producto</span></div><h2 data-i="p_h2">Nuestra primera herramienta: <em>RK SUITE.</em></h2><p class="lead" data-i="p_lead">Un panel dentro de DaVinci Resolve Studio. Ocho módulos que trabajan dentro de tu timeline, en tu Mac.</p></div>
     <div class="prod">
       <div class="pcard rv"><div class="pin">
-        <div class="ph-top"><img src="rk-suite/logo.png" alt="" width="56" height="56"><div><b>RK SUITE</b><small data-i="rec">1.x · beta</small></div></div>
+        <div class="ph-top"><img src="rk-suite/logo-v2.png" alt="" width="56" height="56"><div><b>RK SUITE</b><small data-i="rec">1.0</small></div></div>
         <ul class="hostl">
           <li><svg viewBox="0 0 24 24"><path d="M5 12l5 5L20 7"/></svg><span data-i="h1l">DaVinci Resolve Studio 21.1 o superior (no la versión gratuita)</span></li>
-          <li><svg viewBox="0 0 24 24"><path d="M5 12l5 5L20 7"/></svg><span data-i="h2l">Premiere Pro, en beta</span></li>
           <li><svg viewBox="0 0 24 24"><path d="M5 12l5 5L20 7"/></svg><span data-i="h3l">Mac con Apple Silicon y macOS 15 o superior</span></li>
           <li><svg viewBox="0 0 24 24"><path d="M5 12l5 5L20 7"/></svg><span data-i="h4l">Todo se procesa en tu Mac</span></li>
         </ul>
         <div class="amount"><span class="n">49.99</span><span class="u">USD</span></div>
-        <p class="launch" data-i="bn_launch">Precio de lanzamiento $49.99 hasta el 29 de enero de 2027, después 69.99 USD</p>
         <p class="hint" data-i="p_s">Un solo pago. Sin suscripción.</p>
-        <p class="store"><i aria-hidden="true"></i><span data-i="finew">La tienda abre muy pronto. Déjanos tu correo y te avisamos.</span></p>
         <div class="cta">
-          <a class="btn p" href="rk-suite/" data-i="buyw">Ver RK SUITE · 49.99 USD</a>
-          <a class="btn" id="notify" href="mailto:redkam.support@gmail.com?subject=RK%20SUITE%20%C2%B7%20Av%C3%ADsame%20cuando%20abra" data-i="buy2w">Avísame cuando abra</a>
+          <a class="btn p" href="https://www.creem.io/payment/prod_6S5mEEOpbHcmGFEH642Ya1" data-i="buy2w">Comprar ahora</a>
+          <a class="btn" href="rk-suite/" data-i="buyw">Ver RK SUITE · 49.99 USD</a>
         </div>
         <div class="small">
           <p class="hint" data-i="bn_refund">Venta final · tus derechos legales se respetan</p>
-          <p class="hint" data-i="bn_req">Requiere Mac con Apple Silicon, macOS 15 o superior y DaVinci Resolve Studio 21.1 o superior, o Premiere Pro (beta).</p>
+          <p class="hint" data-i="bn_req">Requiere Mac con Apple Silicon, macOS 15 o superior y DaVinci Resolve Studio 21.1 o superior.</p>
           <p class="hint" data-i="bn_photo">Aviso de fotosensibilidad: algunos efectos (destello, negativo, flash) pueden producir imágenes parpadeantes.</p>
         </div>
       </div></div>
 
       <div class="rv" style="--d:2">
         <div class="mods-h"><h3 data-i="ml_h">Los ocho módulos</h3>
-          <div class="lg"><span><i class="dot r"></i>Resolve Studio</span><span><i class="dot p"></i><span data-i="lg_p">Premiere (beta)</span></span><span><i class="dot h"></i><span data-i="lg_h">Parcial</span></span><span><i class="dot x"></i><span data-i="lg_x">Solo Resolve</span></span></div>
         </div>
         <ol class="mods">
-          <li><a href="rk-suite/#mod-speed"><span class="no">01</span><span class="nm">Speed Ramp</span><span class="hs" role="img" aria-label="Resolve Studio y Premiere (beta)" data-ia="hs_rp"><i class="dot r"></i><i class="dot p"></i></span><span class="ar" aria-hidden="true">→</span></a></li>
-          <li><a href="rk-suite/#mod-trans"><span class="no">02</span><span class="nm" data-i="m02">Transiciones y efectos</span><span class="hs" role="img" aria-label="Resolve Studio; parcial en Premiere (beta)" data-ia="hs_rh"><i class="dot r"></i><i class="dot h"></i></span><span class="ar" aria-hidden="true">→</span></a></li>
-          <li><a href="rk-suite/#mod-prisma"><span class="no">03</span><span class="nm" data-i="m04">Optics FX</span><span class="hs" role="img" aria-label="Solo Resolve Studio" data-ia="hs_r"><i class="dot r"></i><i class="dot x"></i></span><span class="ar" aria-hidden="true">→</span></a></li>
-          <li><a href="rk-suite/#mod-subs"><span class="no">04</span><span class="nm" data-i="m05">Subtítulos palabra por palabra</span><span class="hs" role="img" aria-label="Resolve Studio y Premiere (beta)" data-ia="hs_rp"><i class="dot r"></i><i class="dot p"></i></span><span class="ar" aria-hidden="true">→</span></a></li>
-          <li><a href="rk-suite/#mod-music"><span class="no">05</span><span class="nm" data-i="m06">Música marcada al beat</span><span class="hs" role="img" aria-label="Resolve Studio; parcial en Premiere (beta)" data-ia="hs_rh"><i class="dot r"></i><i class="dot h"></i></span><span class="ar" aria-hidden="true">→</span></a></li>
-          <li><a href="rk-suite/#mod-sfx"><span class="no">06</span><span class="nm" data-i="m07">Diseño sonoro (SFX)</span><span class="hs" role="img" aria-label="Resolve Studio y Premiere (beta)" data-ia="hs_rp"><i class="dot r"></i><i class="dot p"></i></span><span class="ar" aria-hidden="true">→</span></a></li>
-          <li><a href="rk-suite/#mod-stems"><span class="no">07</span><span class="nm" data-i="m08">Separar voz y música</span><span class="hs" role="img" aria-label="Resolve Studio y Premiere (beta)" data-ia="hs_rp"><i class="dot r"></i><i class="dot p"></i></span><span class="ar" aria-hidden="true">→</span></a></li>
-          <li><a href="rk-suite/#mod-ai"><span class="no">08</span><span class="nm"><span data-i="m10">Búsqueda con IA</span><small data-i="exp">Experimental</small></span><span class="hs" role="img" aria-label="Resolve Studio y Premiere (beta)" data-ia="hs_rp"><i class="dot r"></i><i class="dot p"></i></span><span class="ar" aria-hidden="true">→</span></a></li>
+          <li><a href="rk-suite/#mod-speed"><span class="no">01</span><span class="nm">Speed Ramp</span><span class="ar" aria-hidden="true">→</span></a></li>
+          <li><a href="rk-suite/#mod-trans"><span class="no">02</span><span class="nm" data-i="m02">Transiciones y efectos</span><span class="ar" aria-hidden="true">→</span></a></li>
+          <li><a href="rk-suite/#mod-prisma"><span class="no">03</span><span class="nm" data-i="m04">Optics FX</span><span class="ar" aria-hidden="true">→</span></a></li>
+          <li><a href="rk-suite/#mod-subs"><span class="no">04</span><span class="nm" data-i="m05">Subtítulos palabra por palabra</span><span class="ar" aria-hidden="true">→</span></a></li>
+          <li><a href="rk-suite/#mod-music"><span class="no">05</span><span class="nm" data-i="m06">Música marcada al beat</span><span class="ar" aria-hidden="true">→</span></a></li>
+          <li><a href="rk-suite/#mod-sfx"><span class="no">06</span><span class="nm" data-i="m07">Diseño sonoro (SFX)</span><span class="ar" aria-hidden="true">→</span></a></li>
+          <li><a href="rk-suite/#mod-stems"><span class="no">07</span><span class="nm" data-i="m08">Separar voz y música</span><span class="ar" aria-hidden="true">→</span></a></li>
+          <li><a href="rk-suite/#mod-ai"><span class="no">08</span><span class="nm"><span data-i="m10">Búsqueda con IA</span><small data-i="exp">Experimental</small></span><span class="ar" aria-hidden="true">→</span></a></li>
         </ol>
-        <p class="hint mnote" data-i="mnote">Punto vacío: solo en Resolve. Parcial: en Premiere solo una parte (Transiciones: solo RK Whip; Automix de Música es solo de Resolve). En el detalle de cada módulo está todo contado.</p>
         <div class="next"><b aria-hidden="true">+</b><p data-i="soon">Más herramientas en camino. Cuando haya algo, lo contamos aquí primero.</p></div>
       </div>
     </div>
   </div>
 </section>
 
-<section id="video" style="padding-top:24px">
-  <div class="wrap">
-    <div class="sec-h rv"><div class="tc"><b>03</b><i></i><span data-i="v_e">Míralo en acción</span></div><h2 data-i="v_h">RK SUITE en <em>30 segundos.</em></h2></div>
-    <div class="vid rv"><video controls preload="none" playsinline poster="rk-suite/rk-suite-poster.jpg" aria-label="RK SUITE: anuncio de 30 segundos" data-ia="v_a"><source src="rk-suite/rk-suite-promo.mp4" type="video/mp4"></video></div>
-    <p class="hint vlang" data-i="vlang">Video en inglés.</p>
-  </div>
-</section>
-
 <section class="sig" id="nosotros">
   <div class="wrap sig-in">
     <div class="story">
-      <div class="tc"><b>04</b><i></i><span data-i="s_e">Quién lo hace</span></div>
+      <div class="tc"><b>03</b><i></i><span data-i="s_e">Quién lo hace</span></div>
       <blockquote class="rv"><span data-i="sig_q1">Detrás de cada herramienta hay un editor.</span> <b data-i="sig_q2">Respondo personalmente.</b></blockquote>
       <div class="whos rv" style="--d:2"><span>— Kapo</span><a href="mailto:redkam.support@gmail.com">redkam.support@gmail.com</a></div>
       <div class="rv" style="--d:3;margin-top:28px">
         <p data-i="ab1">Soy Kapo, editor de video desde Guatemala. Empecé RK SUITE para resolver mis propios cuellos de botella y la comparto con quien edita como yo.</p>
         <p data-i="ab2">¿Dudas, ideas, o algo que no funciona como esperabas? Escríbeme: lo leo yo y lo vemos juntos.</p>
-        <div class="cta"><a class="btn p" href="mailto:redkam.support@gmail.com?subject=Hola%20Kapo" data-i="write">Escríbeme</a><a class="btn" href="https://github.com/93kapo/rk-suite/releases" rel="noopener" data-i="news">Ver novedades</a></div>
+        <div class="cta"><a class="btn p" href="mailto:redkam.support@gmail.com?subject=Hola%20Kapo" data-i="write">Escríbeme</a></div>
       </div>
       <div class="coord rv" style="--d:4"><span data-i="coord"><b>14.63° N</b> · 90.51° O</span><span>Guatemala · GT</span></div>
     </div>
@@ -434,8 +428,8 @@ html{scroll-padding-top:116px}
 <footer><div class="wrap">
   <p class="fsig"><span data-i="f_q1">Hecho por un editor en Guatemala.</span> <b data-i="sig_q2">Respondo personalmente.</b></p>
   <div class="fgrid">
-    <div><b style="color:var(--txt)">Kapo Solutions</b> · <span data-i="fo">Hecho en Guatemala por K.A.P.O.</span> · <a class="mail" href="mailto:redkam.support@gmail.com">redkam.support@gmail.com</a><br><span style="font-size:13.5px">Created by @93kapo · © <span id="yr">2026</span> Kapo Solutions · K.A.P.O.</span><br><span style="font-size:12.5px;opacity:.85" data-i="attr">EmbeddingGemma y Gemma son marcas de Google LLC. RK SUITE es un producto independiente y no está afiliado ni respaldado por Google. DaVinci Resolve y Blackmagic Design son marcas de Blackmagic Design Pty Ltd; Adobe y Premiere Pro son marcas de Adobe Inc. RK SUITE no está afiliado ni respaldado por Blackmagic Design ni Adobe.</span></div>
-    <div class="fl"><a href="rk-suite/terminos.html" data-i="l1">Términos de uso</a><a href="rk-suite/privacidad.html" data-i="l2">Privacidad</a><a href="rk-suite/reembolso.html" data-i="l3">Reembolsos</a><a href="rk-suite/uso-aceptable.html" data-i="l4">Uso aceptable</a><a href="https://github.com/93kapo/rk-suite/releases" rel="noopener" data-i="l5">Novedades</a></div>
+    <div><b style="color:var(--txt)">Kapo Solutions</b> · <span data-i="fo">Hecho en Guatemala por K.A.P.O.</span> · <a class="mail" href="mailto:redkam.support@gmail.com">redkam.support@gmail.com</a><br><span style="font-size:13.5px">Created by @93kapo · © <span id="yr">2026</span> Kapo Solutions · K.A.P.O.</span><br><span style="font-size:12.5px;opacity:.85" data-i="attr">EmbeddingGemma y Gemma son marcas de Google LLC. RK SUITE es un producto independiente y no está afiliado ni respaldado por Google. DaVinci Resolve y Blackmagic Design son marcas de Blackmagic Design Pty Ltd; RK SUITE no está afiliado ni respaldado por Blackmagic Design.</span></div>
+    <div class="fl"><a href="rk-suite/terminos.html" data-i="l1">Contrato de licencia (EULA)</a><a href="rk-suite/privacidad.html" data-i="l2">Privacidad</a><a href="rk-suite/reembolso.html" data-i="l3">Reembolsos</a><a href="rk-suite/uso-aceptable.html" data-i="l4">Uso aceptable</a></div>
   </div>
 </div></footer>
 <a class="wafab wa-q" href="https://wa.me/50234056149?text=Hi%20Kapo%2C%20I%27d%20like%20a%20quote%20for%20a%20video%20project." rel="noopener" target="_blank" aria-label="WhatsApp"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3.5A12.4 12.4 0 0 0 5.3 22.2L3.6 28.4l6.4-1.7A12.4 12.4 0 1 0 16 3.5zm0 22.7c-1.9 0-3.8-.5-5.4-1.5l-.4-.2-3.8 1 1-3.7-.3-.4A10.3 10.3 0 1 1 16 26.2zm5.7-7.7c-.3-.2-1.8-.9-2.1-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7.1a8.4 8.4 0 0 1-4.2-3.7c-.3-.5.3-.5.9-1.6.1-.2 0-.4 0-.5l-1-2.3c-.2-.6-.5-.5-.7-.5h-.6a1.2 1.2 0 0 0-.9.4 3.6 3.6 0 0 0-1.1 2.7 6.3 6.3 0 0 0 1.3 3.3 14.3 14.3 0 0 0 5.5 4.9c2 .9 2.8.9 3.8.8.6-.1 1.8-.7 2.1-1.5s.3-1.3.2-1.5-.3-.2-.6-.4z"/></svg><span data-i="fab">Cotizar</span></a>
@@ -448,44 +442,42 @@ function el(id){return document.getElementById(id)}
 function $$(s){return Array.prototype.slice.call(document.querySelectorAll(s))}
 var T={
 es:{title:"Kapo Solutions · Herramientas para editores de video, hechas por un editor",h1:"Menos tiempo editando. Más tiempo creando.",
- nav_a:"Menú principal",hs_rp:"Resolve Studio y Premiere (beta)",hs_rh:"Resolve Studio; parcial en Premiere (beta)",hs_r:"Solo Resolve Studio",v_a:"RK SUITE: anuncio de 30 segundos",lang_a:"Cambiar a inglés",lang_b:"EN",notify_sub:"RK SUITE · Avísame cuando abra",
+ nav_a:"Menú principal",lang_a:"Cambiar a inglés",lang_b:"EN",
  s:["Edito video en Guatemala.","Me topé con mis propios cuellos de botella.","Construí RK SUITE para resolverlos.","Y la comparto con quien edita como yo."]},
 en:{title:"Kapo Solutions · Tools for video editors, made by an editor",h1:"Less time editing. More time creating.",
- nav_a:"Main menu",hs_rp:"Resolve Studio and Premiere (beta)",hs_rh:"Resolve Studio; partial in Premiere (beta)",hs_r:"Resolve Studio only",v_a:"RK SUITE: 30-second ad",lang_a:"Switch to Spanish",lang_b:"ES",notify_sub:"RK SUITE · Notify me when it opens",
+ nav_a:"Main menu",lang_a:"Switch to Spanish",lang_b:"ES",
  s:["I edit video in Guatemala.","I kept hitting my own bottlenecks.","So I built RK SUITE to fix them.","And I share it with people who edit like me."],
- skip:"Skip to content",n2:"Video",n3:"Who makes it",n4:"Contact",n5:"Video production",rk_e:"Video production",rk_h:"Video production <em>for your brand.</em>",rk_p:"Brand and corporate video, events and concerts, aftermovies, documentary, photography, FPV, drone and post-production in Guatemala and LATAM.",rk_a:"See the production portfolio",rk_b:"See our work",rk_c:"Get a quote on WhatsApp",
+ skip:"Skip to content",n3:"Who makes it",n4:"Contact",n5:"Video production",rk_e:"Video production",rk_h:"Video production <em>for your brand.</em>",rk_p:"Brand and corporate video, events and concerts, aftermovies, documentary, photography, FPV, drone and post-production in Guatemala and LATAM.",rk_a:"See the production portfolio",rk_b:"See our work",rk_c:"Get a quote on WhatsApp",
  eyebrow:"Kapo Solutions · Tools for video editors",
  lead:"We make plugins that take care of the repetitive side of editing: speed ramps, transitions, subtitles, music and sound. Made by an editor, for editors.",
  cta1:"Meet RK SUITE",cta2:"Who makes it",who:"Video editor and maker of RK SUITE.",
- fact:"RK SUITE 1.x beta · DaVinci Resolve Studio and Premiere Pro (beta) · Mac with Apple Silicon",
- c1:"Edit",c2:"Bottleneck",c4:"Share",cap:"Illustrative photos. The story is real.",
- p_e:"Product",p_h2:"Our first tool: <em>RK SUITE.</em>",p_lead:"A panel inside DaVinci Resolve Studio, and inside Premiere Pro in beta. Eight modules that work inside your timeline, on your Mac.",
- rec:"1.x · beta",h1l:"DaVinci Resolve Studio 21.1 or later (not the free version)",h2l:"Premiere Pro, in beta",h3l:"Mac with Apple Silicon and macOS 15 or later",h4l:"Everything is processed on your Mac",
- bn_launch:"Launch price $49.99 until January 29, 2027, then 69.99 USD",p_s:"One payment. No subscription.",
- finew:"The store opens very soon. Leave us your email and we will let you know.",
- buyw:"See RK SUITE · 49.99 USD",buy2w:"Notify me when it opens",
- bn_refund:"Final sale · your legal rights are respected",bn_req:"Requires a Mac with Apple Silicon, macOS 15 or later and DaVinci Resolve Studio 21.1 or later, or Premiere Pro (beta).",
+ fact:"RK SUITE 1.0 · DaVinci Resolve Studio · Mac with Apple Silicon",
+ c1:"Edit",c2:"Bottleneck",c4:"Share",cap:"Footage shot by Kapo. The story is real.",
+ p_e:"Product",p_h2:"Our first tool: <em>RK SUITE.</em>",p_lead:"A panel inside DaVinci Resolve Studio. Eight modules that work inside your timeline, on your Mac.",
+ rec:"1.0",h1l:"DaVinci Resolve Studio 21.1 or later (not the free version)",h3l:"Mac with Apple Silicon and macOS 15 or later",h4l:"Everything is processed on your Mac",
+ p_s:"One payment. No subscription.",
+ buyw:"See RK SUITE · 49.99 USD",buy2w:"Buy now",
+ bn_refund:"Final sale · your legal rights are respected",bn_req:"Requires a Mac with Apple Silicon, macOS 15 or later and DaVinci Resolve Studio 21.1 or later.",
  bn_photo:"Photosensitivity warning: some effects (flash, negative, flash cut) can produce flickering images.",
- ml_h:"The eight modules",npill:"Buy RK SUITE",n6:"Shop",fab:"Quote",lg_p:"Premiere (beta)",lg_h:"Partial",lg_x:"Resolve only",
+ ml_h:"The eight modules",npill:"Buy RK SUITE",npills:"Buy",n6:"Shop",fab:"Quote",
  m02:"Transitions and effects",m04:"Optics FX",m05:"Word-by-word subtitles",m06:"Music marked to the beat",m07:"Sound design (SFX)",m08:"Split voice and music",m10:"AI search",exp:"Experimental",
- mnote:"Empty dot: Resolve only. Partial: only part of it in Premiere (Transitions: RK Whip only; Music Automix is Resolve only). Each module's page tells the full story.",
  soon:"More tools on the way. When there is something, you will hear it here first.",
- v_e:"See it in action",v_h:"RK SUITE in <em>30 seconds.</em>",vlang:"Video in English.",
+ 
  s_e:"Who makes it",sig_q1:"Behind every tool there is an editor.",sig_q2:"I answer personally.",
  ab1:"I'm Kapo, a video editor from Guatemala. I started RK SUITE to fix my own bottlenecks, and I share it with people who edit like me.",
  ab2:"Questions, ideas, or something not working the way you expected? Write to me: I read it myself and we sort it out together.",
- write:"Write to me",news:"See what's new",
+ write:"Write to me",
  v1h:"Your videos never leave your Mac",v1p:"RK SUITE processes everything on your computer. Only the license check, the update check and the optional downloads you choose go online.",
  v2h:"Direct support by email",v2p:"No bots, no tickets: you write and a person answers.",
  v3h:"One payment, no subscription",v3p:"Updates for version 1.x included.",
  f_q1:"Made by an editor in Guatemala.",fo:"Made in Guatemala by K.A.P.O.",
- attr:"EmbeddingGemma and Gemma are trademarks of Google LLC. RK SUITE is an independent product and is not affiliated with or endorsed by Google. DaVinci Resolve and Blackmagic Design are trademarks of Blackmagic Design Pty Ltd; Adobe and Premiere Pro are trademarks of Adobe Inc. RK SUITE is not affiliated with or endorsed by Blackmagic Design or Adobe.",
- coord:"<b>14.63° N</b> · 90.51° W",l1:"Terms of use",l2:"Privacy",l3:"Refunds",l4:"Acceptable use",l5:"What's new"}
+ attr:"EmbeddingGemma and Gemma are trademarks of Google LLC. RK SUITE is an independent product and is not affiliated with or endorsed by Google. DaVinci Resolve and Blackmagic Design are trademarks of Blackmagic Design Pty Ltd. RK SUITE is not affiliated with or endorsed by Blackmagic Design.",
+ coord:"<b>14.63° N</b> · 90.51° W",l1:"License agreement (EULA)",l2:"Privacy",l3:"Refunds",l4:"Acceptable use"}
 };
 // el español de cada clave se toma del HTML
 $$("[data-i]").forEach(function(n){var k=n.getAttribute("data-i");if(T.es[k]===undefined)T.es[k]=n.innerHTML});
 
-var lang="en",reduced=false,root=document.documentElement;
+var lang=document.documentElement.lang==="es"?"es":"en",reduced=false,root=document.documentElement;
 var raf=window.requestAnimationFrame||function(f){return setTimeout(function(){f(Date.now())},16)};
 try{reduced=window.matchMedia("(prefers-reduced-motion: reduce)").matches}catch(e){}
 try{var sv=localStorage.getItem("rk.lang");if(sv==="en"||sv==="es")lang=sv;}catch(e){}
@@ -502,7 +494,6 @@ function apply(){
   $$("[data-i]").forEach(function(n){var k=n.getAttribute("data-i");if(T[lang][k]!==undefined)n.innerHTML=T[lang][k]});
   $$("[data-ia]").forEach(function(n){var k=n.getAttribute("data-ia");if(T[lang][k])n.setAttribute("aria-label",T[lang][k])});
   var b=el("lang");b.textContent=T[lang].lang_b;b.setAttribute("aria-label",T[lang].lang_a);
-  el("notify").href="mailto:"+SUPPORT+"?subject="+encodeURIComponent(T[lang].notify_sub);
   document.title=T[lang].title;
   words();showSub(cur,true);
 }
@@ -544,7 +535,7 @@ else{setT(0);
 }
 window.addEventListener("resize",function(){setT(acc)});
 
-apply();
+apply();document.documentElement.style.visibility="";
 
 // ───────── revelado, cabecera y progreso ─────────
 var io=!("IntersectionObserver" in window)?{observe:function(n){n.classList.add("in")},unobserve:function(){}}:new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){x.target.classList.add("in");io.unobserve(x.target)}})},{threshold:.12});

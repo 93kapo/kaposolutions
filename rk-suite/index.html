@@ -6,15 +6,27 @@
 <meta name="color-scheme" content="dark">
 <meta name="format-detection" content="telephone=no">
 <script>document.documentElement.className+=" js"</script>
-<title>RK SUITE · Speed ramps, efectos, subtítulos, música y sonido para DaVinci Resolve y Premiere Pro</title>
-<meta name="description" content="RK SUITE es el plugin para DaVinci Resolve Studio y Premiere Pro (beta): speed ramps, transiciones, efectos, subtítulos, música, sonido y separación de voz, en tu Mac. Hecho por un editor en Guatemala.">
+<script>(function(){var l="en",s="";try{s=localStorage.getItem("rk.lang")}catch(e){}if(s==="es"||s==="en")l=s;else{try{var n=(navigator.languages&&navigator.languages[0])||navigator.language||"";if(/^es([-_]|$)/i.test(String(n)))l="es"}catch(e){}}document.documentElement.lang=l;if(l!=="es"){document.documentElement.style.visibility="hidden";setTimeout(function(){document.documentElement.style.visibility=""},3000)}})()</script>
+<title>RK SUITE · Speed ramps, efectos, subtítulos, música y sonido para DaVinci Resolve</title>
+<meta name="description" content="RK SUITE es el plugin para DaVinci Resolve Studio: speed ramps, transiciones, efectos, subtítulos, música, sonido y separación de voz, en tu Mac. Hecho por un editor en Guatemala.">
 <meta name="theme-color" content="#0d0e11">
 <meta property="og:title" content="RK SUITE · Dibuja la curva. El clip obedece.">
-<meta property="og:description" content="Plugin para DaVinci Resolve Studio y Premiere Pro (beta) en Mac con Apple Silicon. Precio de lanzamiento 49.99 USD, pago único.">
+<meta property="og:description" content="Plugin para DaVinci Resolve Studio en Mac con Apple Silicon. Precio 49.99 USD, pago único.">
 <meta property="og:type" content="website">
-<meta property="og:image" content="rk-suite-poster.jpg">
-<link rel="icon" href="logo.svg" type="image/svg+xml">
-<link rel="preload" as="image" href="img/search-4.jpg">
+<meta property="og:url" content="https://kaposolutions.com/rk-suite/">
+<meta property="og:site_name" content="RK SUITE">
+<meta property="og:image" content="https://kaposolutions.com/rk-suite/og-rk-suite-v2.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:alt" content="RK SUITE: curva de velocidad del panel y un lago / Speed Ramp curve and a lake">
+<meta name="twitter:image" content="https://kaposolutions.com/rk-suite/og-rk-suite-v2.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../icon-v2.svg" type="image/svg+xml">
+<link rel="icon" href="../icon-v2-32.png" type="image/png" sizes="32x32">
+<link rel="icon" href="../icon-v2-48.png" type="image/png" sizes="48x48">
+<link rel="apple-touch-icon" href="../apple-touch-icon-v2.png" sizes="180x180">
+<link rel="preload" as="image" href="img/propio-lago-01.jpg">
 <style>
 :root{
   --bg:#0d0e11;--bg2:#121419;--panel:#171a20;--panel2:#1d2027;--line:#272b33;--line2:#353a45;--txt:#F3F3F0;--mut:#9CA0AB;--lime:#B7F36B;--lime2:#d6ff9e;--ink:#0b0d08;--edge:#3b4b28;--warm:#ffb067;
@@ -153,7 +165,7 @@ header.s,header.mo{background:rgba(13,14,17,.86);-webkit-backdrop-filter:saturat
 .hdl.first .k{animation:nudge 1.6s var(--ease) .9s 2}
 @keyframes nudge{0%,100%{transform:none}40%{transform:translateY(-10px)}70%{transform:translateY(3px)}}
 .strip{position:relative;height:46px;margin-top:6px;border-radius:8px;overflow:hidden;background:#07080a;border:1px solid var(--line)}
-.strip .film{position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 80px,#07080a 80px 82px) 0 0/82px 46px repeat-x,url(img/search-5.jpg) 0 0/82px 46px repeat-x;opacity:.85}
+.strip .film{position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 80px,#07080a 80px 82px) 0 0/82px 46px repeat-x,url(img/propio-lago-02.jpg) 0 0/82px 46px repeat-x;opacity:.85}
 .strip .mark{position:absolute;top:0;bottom:0;left:50%;width:2px;margin-left:-1px;background:var(--lime);box-shadow:0 0 12px var(--lime)}
 .demo-cap{margin-top:12px;font-size:13px;color:var(--mut);line-height:1.5}
 
@@ -183,17 +195,17 @@ header.s,header.mo{background:rgba(13,14,17,.86);-webkit-backdrop-filter:saturat
 .seg input:checked+label{border-color:var(--lime);background:linear-gradient(160deg,rgba(183,243,107,.16),var(--panel) 60%)}
 .seg input:checked+label small{color:var(--lime)}
 .seg input:focus-visible+label,.host:focus-within{outline:2px solid var(--lime);outline-offset:3px}
-.hosts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.hosts{display:grid;grid-template-columns:minmax(0,1fr);gap:10px}
 .host{position:relative;display:flex;flex-direction:column;gap:8px;min-height:180px;padding:20px;border-radius:20px;background:var(--panel);border:1px solid var(--line2);cursor:pointer;overflow:hidden;transition:border-color .25s,background-color .25s,transform .35s var(--spring)}
 .host .hn{font-size:clamp(22px,2.6vw,30px);font-weight:850;letter-spacing:-.03em;line-height:1.05;margin-top:auto}
-.host .hn em{font:600 11px var(--mono);letter-spacing:.06em;text-transform:uppercase;font-style:normal;color:var(--ink);background:var(--warm);padding:3px 7px;border-radius:6px;vertical-align:middle;margin-left:4px}
 .host .hs{color:var(--mut);font-size:13.5px;line-height:1.45}
 .host .box{position:absolute;right:16px;top:16px;width:26px;height:26px;border-radius:8px;border:2px solid #646a78;transition:background-color .2s,border-color .2s}
 .host .glyph{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:#0c0d10;border:1px solid var(--line2)}
 .host .glyph svg{width:24px;height:24px;stroke:var(--mut);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.host:has(input:checked){border-color:var(--lime);background:linear-gradient(170deg,rgba(183,243,107,.14),var(--panel) 55%)}
-.host:has(input:checked) .box{background:var(--lime) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230b0d08' stroke-width='3.2'%3E%3Cpath d='M5 12l5 5L20 7'/%3E%3C/svg%3E") center/16px no-repeat;border-color:var(--lime)}
-.host:has(input:checked) .glyph svg{stroke:var(--lime)}
+.host.on{cursor:default}
+.host.on{border-color:var(--lime);background:linear-gradient(170deg,rgba(183,243,107,.14),var(--panel) 55%)}
+.host.on .box{background:var(--lime) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230b0d08' stroke-width='3.2'%3E%3Cpath d='M5 12l5 5L20 7'/%3E%3C/svg%3E") center/16px no-repeat;border-color:var(--lime)}
+.host.on .glyph svg{stroke:var(--lime)}
 .hreq{margin-top:14px;padding:14px 16px;border-radius:14px;border:1px dashed var(--edge);background:rgba(183,243,107,.05);color:#d5d7dd;font-size:var(--t-sm)}
 .hosts-wrap>.hint{margin-top:10px}
 .winbox{margin-top:6px;padding:22px;border-radius:20px;background:var(--panel);border:1px solid var(--line2);display:grid;gap:14px;justify-items:start}
@@ -205,10 +217,6 @@ header.s,header.mo{background:rgba(13,14,17,.86);-webkit-backdrop-filter:saturat
 .rail .big small{font-size:.4em;color:var(--mut);letter-spacing:0}
 .rail .tcode{font:600 13px var(--mono);color:var(--lime);font-variant-numeric:tabular-nums;margin-top:10px}
 .rail .rname{margin-top:6px;font-weight:700;font-size:var(--t-lg);min-height:1.4em}
-.rail .legend{margin-top:22px;display:grid;gap:6px;font-size:13px;color:var(--mut)}
-.rail .legend span{display:flex;align-items:center;gap:8px}
-.rail .legend i{width:10px;height:10px;border-radius:3px;background:var(--lime)}
-.rail .legend i.pp{background:var(--warm)}
 .tl{position:relative;padding-left:34px;--p:0}
 .tl::before,.tl::after{content:"";position:absolute;left:9px;top:8px;bottom:8px;width:2px;border-radius:2px;background:var(--line)}
 .tl::after{background:var(--lime);transform:scaleY(var(--p));transform-origin:0 0;box-shadow:0 0 10px rgba(183,243,107,.5)}
@@ -221,23 +229,12 @@ header.s,header.mo{background:rgba(13,14,17,.86);-webkit-backdrop-filter:saturat
 .md h3{font-size:clamp(26px,3vw,36px);letter-spacing:-.035em;margin:8px 0 10px;line-height:1.05}
 .md h3 em{font-family:var(--serif);font-style:italic;font-weight:500;color:var(--lime)}
 .md .say{color:#c9ccd3;font-size:var(--t-md);line-height:1.55}
-.av{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
-.av span{display:inline-flex;align-items:center;gap:6px;font:600 11px var(--mono);letter-spacing:.04em;text-transform:uppercase;padding:5px 9px;border-radius:7px;border:1px solid var(--line2);color:#c9ccd3}
-.av span::before{content:"";width:7px;height:7px;border-radius:2px;background:var(--lime)}
-.av span.pp::before{background:var(--warm)}
-.av span.no{color:var(--mut);border-style:dashed}
-.av span.no::before{background:transparent;border:1px solid #646a78}
-.only{display:none;margin-top:10px;font:600 12px var(--mono);color:var(--warm)}
-[data-sel="p"] .md[data-host="r"]{opacity:.5;filter:saturate(.3)}
-[data-sel="p"] .md[data-host="r"] .only{display:block}
-[data-sel="p"] .md[data-host="rp*"] .only{display:block}
 .md details{margin-top:14px;border-top:1px solid var(--line);padding-top:10px}
 .md summary{list-style:none;cursor:pointer;display:inline-flex;align-items:center;gap:8px;min-height:44px;font-weight:700;color:var(--lime)}
 .md summary::-webkit-details-marker{display:none}
 .md summary::after{content:"+";font:500 20px/1 var(--mono);transition:transform .3s var(--spring)}
 .md details[open] summary::after{transform:rotate(45deg)}
 .md .fxh{margin:18px 0 8px;font-size:var(--t-md);font-weight:700;letter-spacing:-.01em}
-.md .fxh small{margin-left:8px;font:600 10.5px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--mut)}
 .pts{list-style:none;display:grid;gap:9px;margin-top:4px}
 .pts li{position:relative;padding-left:20px;font-size:15px;color:#d0d3d9;line-height:1.5}
 .pts li::before{content:"";position:absolute;left:2px;top:.62em;width:8px;height:2px;background:var(--lime)}
@@ -257,25 +254,29 @@ header.s,header.mo{background:rgba(13,14,17,.86);-webkit-backdrop-filter:saturat
 .vjump a{font-weight:700;color:var(--lime);min-height:44px;display:inline-flex;align-items:center}
 /* transición whip */
 .vt .a,.vt .b{position:absolute;inset:0;background-size:cover;background-position:center}
-.vt .a{background-image:url(img/search-3.jpg)}
-.vt .b{background-image:url(img/search-5.jpg);transform:translateX(100%)}
+.vt .a{background-image:url(img/propio-lago-07.jpg);visibility:visible}/* anula la regla global del FAQ .a{visibility:hidden} que ocultaba esta capa */
+.vt .b{background-image:url(img/propio-lago-01.jpg);transform:translateX(100%)}
 .vt.play .a{animation:wA 1.3s var(--ease) .3s both}
 .vt.play .b{animation:wB 1.3s var(--ease) .3s both}
 @keyframes wA{0%{transform:none;filter:none}45%{transform:translateX(-55%);filter:blur(14px)}100%{transform:translateX(-100%);filter:blur(0)}}
 @keyframes wB{0%{transform:translateX(100%);filter:blur(0)}55%{transform:translateX(45%);filter:blur(14px)}100%{transform:none;filter:none}}
+/* degradado oscuro inferior acotado a la transicion whip y al prisma: da contraste al rotulo y a las barras sin tapar el efecto */
+.vt::after,.vp::after{content:"";position:absolute;left:0;right:0;bottom:0;height:52%;z-index:2;pointer-events:none;background:linear-gradient(180deg,rgba(5,6,8,0),rgba(5,6,8,.64) 45%,rgba(5,6,8,.94))}
+.vp::after{height:34%}
+.vt .cap,.vp .cap{color:#fff}
 .replay{position:absolute;right:10px;top:10px;z-index:3;min-height:36px;padding:0 12px;border-radius:999px;background:rgba(8,9,12,.75);border:1px solid rgba(255,255,255,.15);font:600 12px var(--mono);color:#fff}
 .mtl{position:absolute;left:10px;right:10px;bottom:10px;height:20px;display:flex;gap:2px;z-index:3}
-.mtl i{flex:1;border-radius:4px;background:rgba(183,243,107,.35);border:1px solid rgba(183,243,107,.6)}
-.mtl i+i{background:rgba(120,170,255,.3);border-color:rgba(120,170,255,.6)}
+.mtl i{flex:1;border-radius:4px;background:rgba(183,243,107,.8);border:1px solid #B7F36B}
+.mtl i+i{background:rgba(150,194,255,.95);border-color:#B4D0FF}
 .mtl b{position:absolute;left:50%;top:-6px;bottom:-6px;width:2px;background:#fff;margin-left:-1px}
 /* prisma */
-.vp .sl{position:absolute;top:-6%;bottom:-6%;background-image:url(img/search-4.jpg);background-size:auto 112%;transition:transform 1.4s var(--ease)}
+.vp .sl{position:absolute;top:-6%;bottom:-6%;background-image:url(img/propio-lago-05.jpg);background-size:auto 112%;transition:transform 1.4s var(--ease)}
 .vp .sl::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(255,255,255,.16),transparent 30%,transparent 70%,rgba(0,0,0,.35))}
 .vp.in .sl{transform:translateY(var(--dy,0))}
 .vp .glow{position:absolute;inset:0;background:radial-gradient(60% 50% at 55% 40%,rgba(255,190,120,.25),transparent 70%);mix-blend-mode:screen;pointer-events:none}
 /* subtítulos */
-.vs .ph{background-image:url(img/search-7.jpg)}
-.vs .ph::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 40%,rgba(0,0,0,.65))}
+.vs .ph{background-image:url(img/propio-lago-11.jpg)}
+.vs .ph::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 20%,rgba(0,0,0,.9))}
 .vs .wd{position:absolute;left:8%;right:8%;bottom:16%;z-index:2;text-align:center;font:850 clamp(22px,2.8vw,32px)/1.1 var(--sans);letter-spacing:-.02em;text-transform:uppercase;color:#fff;text-shadow:0 2px 12px rgba(0,0,0,.8)}
 .vs .wd span{opacity:.32;transition:opacity .25s,color .25s}
 .vs .wd span.on{opacity:1}
@@ -315,14 +316,14 @@ header.s,header.mo{background:rgba(13,14,17,.86);-webkit-backdrop-filter:saturat
 .vst.in .ln4 .wv{transform:scaleY(var(--s,1))}
 .ln4.mix .wv{background:repeating-linear-gradient(90deg,#9aa0ab 0 2px,transparent 2px 4px);transform:none}
 /* reencuadre */
-.vr .ph{background-image:url(img/search-5.jpg);filter:brightness(.42) saturate(.7)}
+.vr .ph{background-image:url(img/propio-lago-02.jpg);filter:brightness(.42) saturate(.7)}
 .vis.vr{aspect-ratio:16/9}
-.vr .win{position:absolute;top:6%;height:88%;aspect-ratio:9/16;left:30%;border:2px solid var(--lime);border-radius:8px;background-image:url(img/search-5.jpg);background-size:var(--bw) var(--bh);background-repeat:no-repeat;background-position:calc(var(--bw)*-.3) calc(var(--bh)*-.06);box-shadow:0 0 0 999px rgba(0,0,0,.15),0 0 30px rgba(183,243,107,.25)}
+.vr .win{position:absolute;top:6%;height:88%;aspect-ratio:9/16;left:30%;border:2px solid var(--lime);border-radius:8px;background-image:url(img/propio-lago-02.jpg);background-size:var(--bw) var(--bh);background-repeat:no-repeat;background-position:calc(var(--bw)*-.3) calc(var(--bh)*-.06);box-shadow:0 0 0 999px rgba(0,0,0,.15),0 0 30px rgba(183,243,107,.25)}
 .vr.play .win{animation:pan 7s ease-in-out infinite alternate}
 @keyframes pan{0%{left:12%;background-position:calc(var(--bw)*-.12) calc(var(--bh)*-.06)}100%{left:56%;background-position:calc(var(--bw)*-.56) calc(var(--bh)*-.06)}}
 /* antes / después */
 .ba{position:relative;border-radius:22px;overflow:hidden;border:1px solid var(--line2);aspect-ratio:16/8;background:#000;--x:50%;touch-action:pan-y}
-.ba .ph{position:absolute;inset:0;background:url(img/search-4.jpg) center/cover}
+.ba .ph{position:absolute;inset:0;background:url(img/propio-lago-04.jpg) center/cover}
 .ba .after{clip-path:inset(0 0 0 var(--x));transition:filter .4s}
 .ba .bar{position:absolute;top:0;bottom:0;left:var(--x);width:2px;margin-left:-1px;background:#fff;box-shadow:0 0 14px rgba(0,0,0,.6);pointer-events:none}
 .ba .bar::after{content:"⟷";position:absolute;top:50%;left:50%;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;background:#fff;color:#000;display:grid;place-items:center;font:700 18px var(--sans)}
@@ -339,8 +340,12 @@ header.s,header.mo{background:rgba(13,14,17,.86);-webkit-backdrop-filter:saturat
 .sbox{background:#0b0c0f;border:1px solid var(--line);border-radius:16px;padding:12px}
 .sbar{display:flex;align-items:center;gap:10px;height:44px;padding:0 14px;border-radius:10px;background:#121419;border:1px solid #2e3a1f;overflow:hidden}
 .sbar svg{flex:none;width:18px;height:18px;stroke:var(--lime);fill:none;stroke-width:2.2;stroke-linecap:round}
-.sbar #qt{min-width:0;font:500 15px var(--sans);white-space:nowrap;overflow:hidden}
-.caret{flex:none;width:2px;height:20px;background:var(--lime);animation:blink 1s steps(1) infinite;margin-left:-6px}
+.sbar #qt{min-width:0;font:500 15px var(--sans);white-space:nowrap}
+.caret{position:relative}
+.caret::after{content:"";position:absolute;left:4px;top:-1px;width:2px;height:20px;background:var(--lime);animation:blink 1s steps(1) infinite}
+.ghost{visibility:hidden}
+.sbox{container-type:inline-size}
+@container (max-width:320px){.sbar{height:56px}.sbar #qt{font-size:14px;line-height:1.3;white-space:normal}}
 @keyframes blink{50%{opacity:0}}
 .res{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:10px}
 .th{position:relative;aspect-ratio:16/10;border-radius:10px;overflow:hidden;opacity:0;transform:translateY(10px) scale(.97);transition:opacity .5s var(--ease),transform .6s var(--ease);background:#121419}
@@ -356,20 +361,14 @@ header.s,header.mo{background:rgba(13,14,17,.86);-webkit-backdrop-filter:saturat
 .q>button>span{min-width:0}
 .q>button svg{flex:none;width:22px;height:22px;stroke:var(--lime);fill:none;stroke-width:2.4;stroke-linecap:round;transition:transform .4s var(--spring)}
 .q.open>button svg{transform:rotate(45deg)}
-.a{display:grid;grid-template-rows:0fr;visibility:hidden;transition:grid-template-rows .4s var(--ease),visibility 0s linear .4s}
+.q .a{display:grid;grid-template-rows:0fr;visibility:hidden;transition:grid-template-rows .4s var(--ease),visibility 0s linear .4s}
 .q.open .a{grid-template-rows:1fr;visibility:visible;transition-delay:0s}
-.a>div{overflow:hidden;min-height:0}
-.a>div>p{color:#b9bcc5;padding:0 18px 18px;font-size:15.5px}
+.q .a>div{overflow:hidden;min-height:0}
+.q .a>div>p{color:#b9bcc5;padding:0 18px 18px;font-size:15.5px}
 .aic{padding:0 18px 16px}
 .aic h3{font-size:var(--t-md);margin-bottom:4px}
 .aic p{color:#b9bcc5;font-size:15px}
 .tm{margin-top:14px;font-size:12.5px;color:var(--mut)}
-
-/* video */
-.vid{position:relative;max-width:1000px;margin:0 auto;border-radius:20px;overflow:hidden;border:1px solid var(--line2);background:#000;aspect-ratio:16/9}
-.vid video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#000}
-.vlang{text-align:center;margin-top:10px}
-.vlang:empty{display:none}
 
 /* pasos */
 .steps{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;--p:0}
@@ -385,15 +384,14 @@ header.s,header.mo{background:rgba(13,14,17,.86);-webkit-backdrop-filter:saturat
 .price{position:relative;border-radius:28px;padding:1.5px;background:linear-gradient(150deg,var(--lime),#3b4b28 35%,var(--line2) 60%,#5a7a33);overflow:hidden}
 .price-in{position:relative;background:var(--bg2);border-radius:27px;padding:34px 30px;overflow:hidden}
 .price-in::before{content:"";position:absolute;right:-120px;top:-140px;width:360px;height:360px;background:radial-gradient(closest-side,rgba(183,243,107,.18),transparent);pointer-events:none}
-.amount{display:flex;align-items:baseline;gap:10px;margin:8px 0 4px;position:relative}
+.amount{display:flex;align-items:baseline;gap:10px;margin:8px 0 10px;position:relative}
 .amount .n{font:850 clamp(64px,9vw,112px)/.9 var(--sans);letter-spacing:-.06em;font-variant-numeric:tabular-nums}
 .amount .u{color:var(--mut);font:600 18px var(--mono)}
-.launch{color:var(--lime);font-size:15px;font-weight:700;margin:10px 0 4px}
 .price ul{list-style:none;margin:22px 0 26px;display:grid;gap:12px}
 .price li{display:flex;gap:12px;align-items:flex-start;font-size:16px}
 .price li svg{flex:none;width:22px;height:22px;stroke:var(--lime);fill:none;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;margin-top:1px}
 .price .btn{width:100%}
-.fine{color:var(--mut);font-size:13.5px;margin-top:12px;text-align:center}
+.fine{color:var(--mut);font-size:13.5px;margin-top:12px;text-align:center}.fine a{color:var(--lime);border-bottom:1px solid var(--edge)}
 .buynote.c{text-align:center}
 .req{display:grid;gap:10px}
 .req>div{display:flex;gap:14px;align-items:flex-start;padding:15px 16px;border-radius:14px;background:var(--panel);border:1px solid var(--line)}
@@ -414,10 +412,10 @@ footer{border-top:1px solid var(--line);padding:44px 0 calc(44px + env(safe-area
 main{transition:opacity .17s ease}main.fx{opacity:0}
 .off,.off *,.off *::before,.off *::after{animation-play-state:paused!important}
 
+.nav nav a.nbuy{background:var(--lime);color:#0b0c0f;font-weight:700;margin:0 6px;white-space:nowrap}
 @media (hover:hover) and (pointer:fine){
   .nav nav a:hover{color:var(--txt);background:rgba(255,255,255,.06)}
-.nav nav a.nbuy{background:var(--lime);color:#0b0c0f;font-weight:700;margin:0 6px;white-space:nowrap}
-.nav nav a.nbuy:hover{background:var(--lime);filter:brightness(1.08)}
+.nav nav a.nbuy:hover{background:var(--lime);color:#0b0c0f;filter:brightness(1.08)}
   .lang:hover{border-color:var(--lime)}
   .btn:hover{transform:translateY(-2px)}
   .btn.p:hover{box-shadow:0 16px 40px -10px rgba(183,243,107,.7)}
@@ -436,7 +434,7 @@ main{transition:opacity .17s ease}main.fx{opacity:0}
   .cat{grid-template-columns:minmax(0,1fr);gap:0}
   .rail{position:sticky;top:calc(var(--hd) + env(safe-area-inset-top));z-index:5;display:flex;align-items:center;gap:12px;padding:10px 0;margin:0 -4px 14px;background:linear-gradient(var(--bg) 70%,rgba(13,14,17,0))}
   .rail .big{font-size:30px}.rail .tcode{margin:0;font-size:12px}.rail .rname{margin:0;font-size:15px;flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  .rail .legend,.rail .tc{display:none}
+  .rail .tc{display:none}
 }
 @media (max-width:820px){
   section{padding:64px 0}
@@ -469,9 +467,20 @@ main{transition:opacity .17s ease}main.fx{opacity:0}
   .cta .btn{flex:1 1 200px}
   .sig{padding:64px 0}
 }
+.nbs{display:none}
 @media (max-width:380px){
   .wrap{padding-left:max(18px,env(safe-area-inset-left));padding-right:max(18px,env(safe-area-inset-right))}
   .btn{padding:12px 18px}
+}
+@media (max-width:440px){
+  .nav{gap:6px}
+  .brand{gap:6px;white-space:nowrap}
+  .brand img{width:28px;height:28px}
+  .brand span{font-size:14px}
+  .nbl{display:none}
+  .nbs{display:inline}
+  .nav nav a.nbuy{margin:0 2px;padding:0 10px}
+  .lang{min-width:44px;padding:0 8px;margin-left:0}
 }
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
@@ -493,17 +502,36 @@ main{transition:opacity .17s ease}main.fx{opacity:0}
 @media (max-width:420px){.sn{justify-content:flex-start}.sn a{padding:0 11px}}
 body{padding-top:40px}
 html{scroll-padding-top:116px}
+
+/* capturas reales del panel, orden movil del hero, enlace al manual */
+.vx .trk{flex:none}
+.vis.vx{aspect-ratio:auto}
+.shotf{grid-column:1/-1;margin:6px 0 0;padding:0;width:100%}
+.shotf img{display:block;width:100%;height:auto;border-radius:12px;border:1px solid rgba(255,255,255,.1);background:#16181d}
+.shotf figcaption{margin-top:8px;font-size:13px;color:#9599a5;line-height:1.4}
+.shotf .mv{display:none}
+@media (min-width:821px){.shotf{justify-self:center;max-width:640px}}
+@media (max-width:820px){.shotf .dv{display:none}.shotf .mv{display:block}.shotf{justify-self:center;max-width:480px}}
+/* sin JavaScript el texto es el español: se ven las capturas ES aunque lang="en" */
+html:not(.js) .l-en,html.js[lang=es] .l-en,html.js[lang=en] .l-es{display:none}
+.mlink{display:inline-block;margin-top:10px;font-weight:700;color:var(--lime);text-decoration:underline;text-underline-offset:3px}
+@media (max-width:980px){
+  .hgrid{grid-template-areas:"h" "lead" "cta" "note" "trust" "bay";row-gap:0}
+  .hcopy{display:contents}
+  .hcopy .lead{grid-area:lead}.hcopy .cta{grid-area:cta}.hcopy .buynote{grid-area:note}.hcopy .trust{grid-area:trust}
+  .hcopy .lead{margin-top:24px}.hgrid .bay{margin-top:24px}
+}
 </style>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Product","name":"RK SUITE","description":"Plugin para DaVinci Resolve Studio y Premiere Pro (beta) en Mac con Apple Silicon: speed ramps, transiciones, efectos, subtítulos, música, sonido y separación de voz.","brand":{"@type":"Brand","name":"Kapo Solutions"},"offers":{"@type":"Offer","price":"49.99","priceCurrency":"USD","url":"https://kaposolutions.com/rk-suite/","availability":"https://schema.org/PreOrder"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Product","name":"RK SUITE","description":"Plugin para DaVinci Resolve Studio en Mac con Apple Silicon: speed ramps, transiciones, efectos, subtítulos, música, sonido y separación de voz.","brand":{"@type":"Brand","name":"Kapo Solutions"},"offers":{"@type":"Offer","price":"49.99","priceCurrency":"USD","url":"https://kaposolutions.com/rk-suite/","availability":"https://schema.org/InStock"}}</script>
 </head>
 <body>
 <a class="skip" href="#top" data-i="skip">Saltar al contenido</a>
 <div id="prog" aria-hidden="true"></div>
 <header id="hd"><nav class="sn" id="sn" aria-label="Site sections"><a href="../index.html"><svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/></svg><span data-sn-en="Home" data-sn-es="Inicio">Home</span></a><a href="../produccion/index.html"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="13" height="12" rx="2"/><path d="M16 10l5-3v10l-5-3"/></svg><span data-sn-en="Video production" data-sn-es="Producción audiovisual">Video production</span></a><a href="index.html" aria-current="page"><svg viewBox="0 0 24 24"><path d="M3 18c4 0 5-12 9-12s5 12 9 12"/></svg><span data-sn-en="RK SUITE" data-sn-es="RK SUITE">RK SUITE</span></a><a href="../shop/index.html"><svg viewBox="0 0 24 24"><path d="M5 8h14l-1 12H6z"/><path d="M9 8a3 3 0 0 1 6 0"/></svg><span data-sn-en="Shop" data-sn-es="Tienda">Shop</span></a></nav><div class="wrap nav">
-  <a class="brand" href="#top" aria-label="RK SUITE"><img src="logo.svg" alt="" width="32" height="32"><span>RK SUITE</span></a>
+  <a class="brand" href="#top" aria-label="RK SUITE"><img src="logo-v2.svg" alt="" width="32" height="32"><span>RK SUITE</span></a>
   <nav>
     <a href="#catalogo" data-i="n1">Qué hace</a><a href="#pasos" data-i="n2">Cómo se usa</a><a href="#precio" data-i="n3">Precio</a><a href="#faq" data-i="n4">Preguntas</a>
-    <a class="nbuy" href="#precio" data-i="nbuy">Comprar · 49.99 USD</a>
+    <a class="nbuy" href="#precio"><span class="nbl" data-i="nbuy">Comprar · 49.99 USD</span><span class="nbs" data-i="nbuys">Comprar</span></a>
     <button class="lang" id="lang" type="button" aria-label="Idioma / Language">EN</button>
     <button class="burger" id="burger" type="button" aria-expanded="false" aria-controls="mnav" aria-label="Abrir menú"><i></i><i></i><i></i></button>
   </nav>
@@ -516,20 +544,20 @@ html{scroll-padding-top:116px}
 <main id="top" tabindex="-1">
 <section class="hero" id="hero">
   <div class="wrap">
-    <div class="eyebrow rv"><span class="rec" data-i="rec">RK SUITE 1.x · beta</span><span data-i="eyebrow">Para DaVinci Resolve Studio y Premiere Pro (beta) · Mac con Apple Silicon</span></div>
+    <div class="eyebrow rv"><span class="rec" data-i="rec">RK SUITE 1.0</span><span data-i="eyebrow">Para DaVinci Resolve Studio · Mac con Apple Silicon</span></div>
     <div class="hgrid">
       <h1 id="h1" aria-label="Dibuja la curva. El clip obedece.">Dibuja la curva. <span class="lime">El clip obedece.</span></h1>
       <div class="hcopy">
-        <p class="lead rv" style="--d:3" data-i="lead">Speed ramps, transiciones, efectos, subtítulos, música y sonido, sin salir de tu timeline. Un panel dentro de DaVinci Resolve Studio, y de Premiere Pro en beta.</p>
+        <p class="lead rv" style="--d:3" data-i="lead">Speed ramps, transiciones, efectos, subtítulos, música y sonido, sin salir de tu timeline. Un panel dentro de DaVinci Resolve Studio.</p>
         <div class="cta rv" style="--d:4">
-          <a class="btn p" href="mailto:redkam.support@gmail.com?subject=RK%20SUITE" id="buy1" data-i="buy">Comprar · 49.99 USD</a>
+          <a class="btn p" href="https://www.creem.io/payment/prod_6S5mEEOpbHcmGFEH642Ya1" id="buy1" data-i="buy">Comprar · 49.99 USD</a>
           <a class="btn" href="#catalogo" data-i="how">Ver qué hace</a>
         </div>
         <div class="buynote rv" style="--d:5">
           <p class="hint winnote" hidden data-i="winnote">RK SUITE por ahora es solo para Mac con Apple Silicon.</p>
           <p class="hint mobnote" hidden data-i="mobnote">El plugin es de escritorio: abre el correo de compra en tu Mac.</p>
-          <p class="hint"><span data-i="bn_launch">Precio de lanzamiento $49.99 hasta el 29 de enero de 2027, después 69.99 USD</span> · <span data-i="bn_refund">Venta final · tus derechos legales se respetan</span></p>
-          <p class="hint" data-i="bn_req">Requiere Mac con Apple Silicon, macOS 15 o superior y DaVinci Resolve Studio 21.1 o superior, o Premiere Pro (beta).</p>
+          <p class="hint" data-i="bn_refund">Venta final · tus derechos legales se respetan</p>
+          <p class="hint" data-i="bn_req">Requiere Mac con Apple Silicon, macOS 15 o superior y DaVinci Resolve Studio 21.1 o superior.</p>
           <p class="hint" data-i="bn_photo">Aviso de fotosensibilidad: algunos efectos (destello, negativo, flash) pueden producir imágenes parpadeantes.</p>
         </div>
         <div class="trust rv" style="--d:6">
@@ -569,7 +597,7 @@ html{scroll-padding-top:116px}
           </svg>
           <div class="strip" aria-hidden="true"><div class="film" id="film"></div><div class="mark"></div></div>
         </div>
-        <p class="demo-cap" data-i="cap">Simulación en tu navegador con fotos fijas. En Resolve la curva se aplica a tu clip (Fusion); en Premiere, con un efecto de RK. El audio no sigue la curva.</p>
+        <p class="demo-cap" data-i="cap">Simulación en tu navegador con fotos fijas. En Resolve la curva se aplica a tu clip (Fusion). El audio no sigue la curva.</p>
       </div>
     </div>
   </div>
@@ -594,7 +622,7 @@ html{scroll-padding-top:116px}
 
 <section id="plataforma">
   <div class="wrap">
-    <div class="sec-h rv"><div class="tc"><b>01</b><i></i><span data-i="pl_e">Compatibilidad</span></div><h2 data-i="pl_h2">¿Dónde <em>editas?</em></h2><p class="lead" data-i="pl_p">Elige tu sistema y tu programa: el catálogo de abajo te marca qué tienes en cada uno.</p></div>
+    <div class="sec-h rv"><div class="tc"><b>01</b><i></i><span data-i="pl_e">Compatibilidad</span></div><h2 data-i="pl_h2">¿Dónde <em>editas?</em></h2><p class="lead" data-i="pl_p">Comprueba que tu sistema y tu programa son compatibles.</p></div>
     <div class="pick rv">
       <div>
         <p class="step-l" data-i="os_leg2">1 · Tu sistema</p>
@@ -606,11 +634,10 @@ html{scroll-padding-top:116px}
       <div class="hosts-wrap">
         <p class="step-l" data-i="h_leg">2 · Tu programa</p>
         <div id="hosts"><div class="hosts">
-          <label class="host"><input type="checkbox" name="h" value="resolve" checked><span class="box" aria-hidden="true"></span><span class="glyph" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 7h10M3 12h18M3 17h7M15 4v6M19 14v6"/></svg></span><b class="hn">DaVinci Resolve Studio</b><span class="hs" data-i="h_res">Studio 21.1 o superior. No funciona en la versión gratuita.</span></label>
-          <label class="host"><input type="checkbox" name="h" value="premiere"><span class="box" aria-hidden="true"></span><span class="glyph" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M7 5v14M17 5v14M3 9h4M3 15h4M17 9h4M17 15h4"/></svg></span><b class="hn">Premiere Pro <em data-i="beta">beta</em></b><span class="hs" data-i="h_pre">Algunas funciones, como Automix, son solo de Resolve.</span></label>
+          <div class="host on"><span class="box" aria-hidden="true"></span><span class="glyph" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 7h10M3 12h18M3 17h7M15 4v6M19 14v6"/></svg></span><b class="hn">DaVinci Resolve Studio</b><span class="hs" data-i="h_res">Studio 21.1 o superior. No funciona en la versión gratuita.</span></div>
         </div>
-        <p class="hint hreq" id="hreq" aria-live="polite"></p>
-        <p class="hint" data-i="h_note2">Marca los programas que usas para ver sus requisitos y qué módulos tienes. La compra se hace con el botón de Comprar.</p>
+        <p class="hint hreq" id="hreq" data-i="hr_res">DaVinci Resolve Studio 21.1 o superior, en Mac con Apple Silicon y macOS 15 o superior.</p>
+        <p class="hint" data-i="h_note2">RK SUITE 1.0 funciona en DaVinci Resolve Studio. La compra se hace con el botón de Comprar.</p>
         </div>
         <div class="winbox" id="winbox" hidden>
           <p data-i="win_p">Todavía no hay versión para Windows. Hoy RK SUITE funciona solo en Mac con Apple Silicon.</p>
@@ -623,24 +650,22 @@ html{scroll-padding-top:116px}
 
 <section id="catalogo" style="padding-top:40px">
   <div class="wrap">
-    <div class="sec-h rv"><div class="tc"><b>02</b><i></i><span data-i="m_e2">El catálogo completo</span></div><h2 data-i="m_h2">Ocho módulos. <em>Un solo timeline.</em></h2><p class="lead" data-i="m_p2">Cada pestaña del panel, contada tal como es. Las marcas de color te dicen en qué programa está.</p></div>
+    <div class="sec-h rv"><div class="tc"><b>02</b><i></i><span data-i="m_e2">El catálogo completo</span></div><h2 data-i="m_h2">Ocho módulos. <em>Un solo timeline.</em></h2><p class="lead" data-i="m_p2">Cada pestaña del panel, contada tal como es.</p><a class="mlink" href="manual.html?lang=es" data-i="mlink">Leer el manual de uso (con capturas reales)&nbsp;→</a></div>
     <div class="cat">
       <aside class="rail" aria-hidden="true">
         <div class="tc"><span data-i="rail_e">Reproduciendo</span></div>
         <div class="big"><span id="rn">01</span><small>/08</small></div>
         <div class="tcode" id="rtc">00:00:00:00</div>
         <div class="rname" id="rname">Speed Ramp</div>
-        <div class="legend"><span><i></i>DaVinci Resolve Studio</span><span><i class="pp"></i><span data-i="lg_pp">Premiere Pro (beta)</span></span></div>
       </aside>
       <div class="tl" id="tl">
 
-        <article class="md" id="mod-speed" data-host="rp" data-name="Speed Ramp">
+        <article class="md" id="mod-speed" data-name="Speed Ramp">
           <div class="md-in">
             <div>
               <div class="md-n">01 · <span data-i="tab_clip">Pestaña Speed Ramp</span></div>
               <h3 data-i="m1h2">Speed Ramp <em>sin keyframes</em></h3>
               <p class="say" data-i="m1g">Acelera y frena justo donde quieres, sin keyframes a mano.</p>
-              <div class="av"><span>Resolve</span><span class="pp">Premiere beta</span></div>
               <details><summary data-i="more">Qué incluye</summary><ul class="pts">
                 <li data-i="m1p1">Dibujas una curva de velocidad: arrastra un punto arriba o abajo para cambiar la velocidad, a los lados para cambiar el momento.</li>
                 <li data-i="m1p2">Presets listos (Golpe lento, Whip, Acelera, Frena, Doble golpe…) y puedes guardar los tuyos.</li>
@@ -649,31 +674,30 @@ html{scroll-padding-top:116px}
                 <li data-i="m1p5">Motion blur automático en los tramos rápidos y calidad de cuadros ajustable (Nítido, Mezcla u Optical Flow).</li>
                 <li data-i="m1p7">«Sugerir al ritmo» (en Resolve): propone una curva con golpes en los drops y compases de tu canción. Solo se carga en el editor; nada cambia hasta que pulsas «Aplicar al clip».</li>
                 <li data-i="m1p6">Transición RK Whip en el corte y botón para deshacer la última rampa.</li>
-              </ul><p class="mnote" data-i="m1n">En DaVinci la rampa vive en el mismo clip (Fusion). En Premiere se aplica con un efecto de RK, no con el Time Remapping nativo. El audio no sigue la curva.</p></details>
+              </ul><p class="mnote" data-i="m1n">En DaVinci la rampa vive en el mismo clip (Fusion). El audio no sigue la curva.</p></details>
             </div>
             <div class="vis vjump">
               <svg viewBox="0 0 300 120" aria-hidden="true"><path d="M0 100 C60 100 70 20 120 20 C150 20 150 90 180 90 C220 90 240 30 300 30" fill="none" stroke="#B7F36B" stroke-width="3.5" stroke-linecap="round"/><circle cx="120" cy="20" r="7" fill="#0c0d10" stroke="#B7F36B" stroke-width="3"/><circle cx="180" cy="90" r="7" fill="#0c0d10" stroke="#B7F36B" stroke-width="3"/></svg>
-              <a href="#hero" data-i="try_up">Pruébala arriba, con tu dedo o tu mouse ↑</a>
+              <a href="#bay" data-i="try_up">Pruébala arriba, con tu dedo o tu mouse ↑</a>
             </div>
+          <figure class="shotf"><img class="l-es dv" src="img/panel-01-es.webp" width="1000" height="706" loading="lazy" decoding="async" alt="Captura real del panel de RK SUITE. Ajusta la curva de velocidad punto a punto o parte de un preset."><img class="l-es mv" src="img/panel-01m-es.webp" width="600" height="602" loading="lazy" decoding="async" alt="Recortes reales del panel de RK SUITE: los presets «Drone FPV», «Golpe lento» y «Whip», y la curva de velocidad con sus puntos."><img class="l-en dv" src="img/panel-01-en.webp" width="1000" height="706" loading="lazy" decoding="async" alt="Real capture of the RK SUITE panel. Shape the speed curve point by point, or start from a preset."><img class="l-en mv" src="img/panel-01m-en.webp" width="595" height="598" loading="lazy" decoding="async" alt="Real crops of the RK SUITE panel: the “Action”, “FPV Drone” and “Slow hit” presets, and the speed curve with its points."><figcaption class="dv" data-i="shot1d">Ajusta la curva de velocidad punto a punto o parte de un preset.</figcaption><figcaption class="mv" data-i="shot1m">Parte de un preset como «Golpe lento» y ajusta la curva punto a punto.</figcaption></figure>
           </div>
         </article>
 
         <span id="mod-fx" aria-hidden="true"></span>
-        <article class="md" id="mod-trans" data-host="rp*" data-name="Transiciones y efectos">
+        <article class="md" id="mod-trans" data-name="Transiciones y efectos">
           <div class="md-in">
             <div>
               <div class="md-n">02 · <span data-i="tab_trans">Pestaña Transiciones y efectos</span></div>
               <h3 data-i="m5h">Transiciones y efectos <em>con golpe</em></h3>
               <p class="say" data-i="m5g">Ocho plantillas de transición listas para tu corte, y una biblioteca de efectos de luz, película y negativo.</p>
               <div class="tags"><span>RK Whip</span><span>RK Whip Horizontal</span><span>RK Whip Vertical</span><span>RK Zoom Tunnel</span><span>RK Push Zoom</span><span>RK Dream Dissolve</span><span>RK Flash Cut</span><span>RK RGB Hit</span></div>
-              <div class="av"><span data-i="av_r8">Resolve · todo</span><span class="pp" data-i="av_p1">Premiere beta · solo RK Whip</span></div>
-              <p class="only" data-i="only_trans">En Premiere (beta) solo está RK Whip, que se coloca en el corte. Los efectos son solo de Resolve.</p>
               <details><summary data-i="more">Qué incluye</summary><ul class="pts">
                 <li data-i="m5p1">RK Whip es editable: acelera y frena dentro de la transición.</li>
                 <li data-i="m5p2">Whip horizontal y vertical, túnel de zoom, push zoom, disolvencia suave, flash cut y golpe RGB.</li>
                 <li data-i="m5p3">RK Flash Cut y RK RGB Hit producen cambios bruscos de luz: lee el aviso de fotosensibilidad.</li>
               </ul>
-                <h4 class="fxh" data-i="fx_h">Efectos de luz, película y negativo <small data-i="fx_only">Solo en Resolve</small></h4>
+                <h4 class="fxh" data-i="fx_h">Efectos de luz, película y negativo</h4>
                 <div class="tags">
                   <span class="fam" data-i="fam_luz">Luz</span><span>Flash</span><span>Light leak</span><span data-i="fx_gold">Dorado</span><span data-i="fx_cool">Frío</span>
                   <span class="fam" data-i="fam_opt">Óptica</span><span>Lens flare</span><span data-i="fx_lfw">Lens flare cálido</span>
@@ -714,16 +738,15 @@ html{scroll-padding-top:116px}
             </div>
             <p class="hint ba-note" data-i="ba_note">Ilustrativo: un filtro del navegador sobre una foto fija, que mueves tú. En tu timeline cada efecto es animado y de una sola pasada.</p>
           </div>
+          <div class="md-in" style="padding-top:0"><figure class="shotf"><img class="l-es dv" src="img/panel-02-es.webp" width="1000" height="233" loading="lazy" decoding="async" alt="Captura real del panel de RK SUITE. Elige la transición y ponla en el corte con un clic."><img class="l-es mv" src="img/panel-02m-es.webp" width="587" height="354" loading="lazy" decoding="async" alt="Recortes reales del panel de RK SUITE: «Próxima transición» con «RK Whip · acelera y frena», «Duración» en 24 f y el botón «Insertar en el corte»."><img class="l-en dv" src="img/panel-02-en.webp" width="1000" height="233" loading="lazy" decoding="async" alt="Real capture of the RK SUITE panel. Pick the transition and drop it on the cut with one click."><img class="l-en mv" src="img/panel-02m-en.webp" width="573" height="354" loading="lazy" decoding="async" alt="Real crops of the RK SUITE panel: “Next transition” set to “RK Whip · speeds up and brakes”, “Duration” at 24 f, and the “Insert at the cut” button."><figcaption class="dv" data-i="shot2d">Elige la transición y ponla en el corte con un clic.</figcaption><figcaption class="mv" data-i="shot2m">Elige la transición y ponla en el corte con un clic.</figcaption></figure></div>
         </article>
 
-        <article class="md" id="mod-prisma" data-host="r" data-name="Optics FX">
+        <article class="md" id="mod-prisma" data-name="Optics FX">
           <div class="md-in">
             <div>
               <div class="md-n">03 · <span data-i="tab_prisma">Pestaña Optics FX</span></div>
               <h3 data-i="m7h">Optics <em>FX</em></h3>
               <p class="say" data-i="m7g">Arrastre suave, estrías de vidrio y bloom cálido sobre tu imagen.</p>
-              <div class="av"><span>Resolve</span><span class="no" data-i="av_nop">No en Premiere</span></div>
-              <p class="only" data-i="only_r">Solo en DaVinci Resolve Studio.</p>
               <details><summary data-i="more">Qué incluye</summary>
                 <div class="tags"><span class="fam" data-i="pr_shapes">Formas</span><span data-i="ps1">Mitades</span><span data-i="ps2">Trío</span><span data-i="ps3">Facetas</span><span data-i="ps4">Acanalado</span><span data-i="ps5">Arrastre</span><span data-i="ps6">Doble</span><span data-i="ps7">Estela</span><span data-i="ps8">Remolino</span><span data-i="ps9">Lupa</span><span data-i="ps10">Abanico</span><span data-i="ps11">Ondulado</span><span data-i="ps12">Bloques</span><span data-i="ps13">Anillos</span><span data-i="ps14">Lámina</span><span data-i="ps15">Gema</span><span>Cristal <span class="soon" data-i="soon">Próximamente</span></span>
                 <span class="fam" data-i="pr_moves">Movimiento</span><span data-i="pm1">Plano</span><span data-i="pm2">Respiro</span><span data-i="pm3">Latido</span><span data-i="pm4">Golpe</span><span data-i="pm5">Escalón</span><span data-i="pm6">Vaivén</span><span data-i="pm7">Giro</span><span data-i="pm8">Barrido</span><span data-i="pm9">Deriva</span></div>
@@ -744,19 +767,19 @@ html{scroll-padding-top:116px}
               <div class="glow"></div>
               <span class="cap" data-i="vp_cap">Ilustración de la forma Acanalado</span>
             </div>
+          <figure class="shotf"><img class="l-es dv" src="img/panel-03-es.webp" width="1000" height="248" loading="lazy" decoding="async" alt="Captura real del panel de RK SUITE. Elige un look de lente y regula cuánto se nota con «Cantidad»."><img class="l-es mv" src="img/panel-03m-es.webp" width="620" height="240" loading="lazy" decoding="async" alt="Recortes reales del panel de RK SUITE: Halo y Facets, las variantes Quartz, Bevel y Gem, y la barra «Cantidad» en 0.50."><img class="l-en dv" src="img/panel-03-en.webp" width="1000" height="248" loading="lazy" decoding="async" alt="Real capture of the RK SUITE panel. Pick a lens look and set how strong it is with “Amount”."><img class="l-en mv" src="img/panel-03m-en.webp" width="620" height="240" loading="lazy" decoding="async" alt="Real crops of the RK SUITE panel: Halo and Facets, the Quartz, Bevel and Gem variants, and the “Amount” slider at 0.50."><figcaption class="dv" data-i="shot3d">Elige un look de lente y regula cuánto se nota con «Cantidad».</figcaption><figcaption class="mv" data-i="shot3m">Elige la variante de Facets y regula cuánto se nota con «Cantidad».</figcaption></figure>
           </div>
         </article>
 
-        <article class="md" id="mod-subs" data-host="rp" data-name="Subtítulos">
+        <article class="md" id="mod-subs" data-name="Subtítulos">
           <div class="md-in">
             <div>
               <div class="md-n">04 · <span data-i="tab_caps">Pestaña Subtítulos</span></div>
               <h3 data-i="m2h2">Subtítulos <em>palabra por palabra</em></h3>
               <p class="say" data-i="m2g">De la voz al texto en el timeline, en un clic y sin salir de tu Mac.</p>
-              <div class="av"><span>Resolve</span><span class="pp">Premiere beta</span></div>
               <details><summary data-i="more">Qué incluye</summary><ul class="pts">
                 <li data-i="m2p1">Flujo de un clic: transcribe, traduce si hace falta y escribe los subtítulos en tu timeline.</li>
-                <li data-i="m2p2">Eliges el idioma del audio y el de los subtítulos: español, inglés, portugués, francés, alemán o italiano.</li>
+                <li data-i="m2p2">El audio puede estar en español o inglés (o en detección automática). Los subtítulos los eliges en español, inglés, portugués, francés, alemán o italiano.</li>
                 <li data-i="m2p3">La transcripción se hace en tu Mac, sin internet, y se guarda para no repetirla.</li>
                 <li data-i="m2p4">Revisa y corrige el texto de cada caja conservando los tiempos; marca palabras clave con un clic.</li>
                 <li data-i="m2p5">Estilos de corte (Social, Reels, Estándar, Cine), fuentes, contorno, sombra y animación palabra por palabra.</li>
@@ -768,17 +791,16 @@ html{scroll-padding-top:116px}
               <div class="lng"><b class="on">ES</b><b>EN</b><b>PT</b><b>FR</b><b>DE</b><b>IT</b></div>
               <div class="wd" id="wd"></div>
             </div>
+          <figure class="shotf"><img class="l-es dv" src="img/panel-04-es.webp" width="1000" height="264" loading="lazy" decoding="async" alt="Captura real del panel de RK SUITE. Genera subtítulos sobre el timeline o los clips elegidos, en el idioma que necesites."><img class="l-es mv" src="img/panel-04m-es.webp" width="594" height="289" loading="lazy" decoding="async" alt="Recortes reales del panel de RK SUITE: «Subtítulos» con «Motor local de Resolve · sin internet», «Generar subtítulos» y cuatro estilos."><img class="l-en dv" src="img/panel-04-en.webp" width="1000" height="264" loading="lazy" decoding="async" alt="Real capture of the RK SUITE panel. Generate captions over the timeline or the selected clips, in the language you need."><img class="l-en mv" src="img/panel-04m-en.webp" width="594" height="293" loading="lazy" decoding="async" alt="Real crops of the RK SUITE panel: “Captions” with “Resolve local engine · no internet”, “Generate captions” and four styles."><figcaption class="dv" data-i="shot4d">Genera subtítulos sobre el timeline o los clips elegidos, en el idioma que necesites.</figcaption><figcaption class="mv" data-i="shot4m">Genera subtítulos con el motor local de Resolve y elige su estilo.</figcaption></figure>
           </div>
         </article>
 
-        <article class="md" id="mod-music" data-host="rp*" data-name="Música">
+        <article class="md" id="mod-music" data-name="Música">
           <div class="md-in">
             <div>
               <div class="md-n">05 · <span data-i="tab_music">Pestaña Música</span></div>
               <h3 data-i="m3h2">Música <em>marcada al beat</em></h3>
               <p class="say" data-i="m3g">Corta a ritmo: tu canción ya viene marcada en el timeline.</p>
-              <div class="av"><span>Resolve</span><span class="pp" data-i="av_pmus">Premiere beta · sin Automix</span></div>
-              <p class="mnote" data-i="m3n">Automix solo está disponible en DaVinci Resolve por ahora.</p>
               <details><summary data-i="more">Qué incluye</summary><ul class="pts">
                 <li data-i="m3p1">Marcadores de beat por compases, frases (4 compases) o cada beat, con los drops en rojo.</li>
                 <li data-i="m3p2">Modo «Golpes»: marca solo los golpes fuertes de la canción.</li>
@@ -793,17 +815,17 @@ html{scroll-padding-top:116px}
               <div class="wave" id="wave"><span class="sw"></span></div>
               <div class="mleg"><span><i style="background:#4a8cff"></i><span data-i="mk_ph">Frase</span></span><span><i style="background:#7fd6ff"></i><span data-i="mk_bar">«1» del compás</span></span><span><i style="background:#ff5b4a"></i>Drop</span><span><i style="background:#efe3c4"></i>Beat</span></div>
             </div>
+          <figure class="shotf"><img class="l-es dv" src="img/panel-05-es.webp" width="1000" height="341" loading="lazy" decoding="async" alt="Captura real del panel de RK SUITE. Detecta el tempo y pon marcadores en frases, compases, cada beat o golpes."><img class="l-es mv" src="img/panel-05m-es.webp" width="690" height="423" loading="lazy" decoding="async" alt="Recortes reales del panel de RK SUITE: «Marcadores» con Frases, Compases, Cada beat y Golpes, «Marcar drops» y los botones «Detectar tempo» y «Poner marcadores»."><img class="l-en dv" src="img/panel-05-en.webp" width="1000" height="341" loading="lazy" decoding="async" alt="Real capture of the RK SUITE panel. Detect the tempo and place markers on phrases, bars, every beat or hits."><img class="l-en mv" src="img/panel-05m-en.webp" width="690" height="423" loading="lazy" decoding="async" alt="Real crops of the RK SUITE panel: “Markers” with Phrases, Bars, Every beat and Hits, “Mark drops”, and the “Detect tempo” and “Place markers” buttons."><figcaption class="dv" data-i="shot5d">Detecta el tempo y pon marcadores en frases, compases, cada beat o golpes.</figcaption><figcaption class="mv" data-i="shot5m">Elige entre frases, compases, cada beat o golpes, detecta el tempo y pon los marcadores.</figcaption></figure>
           </div>
         </article>
 
-        <article class="md" id="mod-sfx" data-host="rp" data-name="SFX">
+        <article class="md" id="mod-sfx" data-name="SFX">
           <div class="md-in">
             <div>
               <div class="md-n">06 · <span data-i="tab_sfx">Pestaña SFX</span></div>
               <h3 data-i="m4h2">Diseño sonoro <em>automático</em></h3>
               <p class="say" data-i="m4g">Efectos de sonido en tus cortes y transiciones, sacados de tu propia biblioteca.</p>
               <div class="tags"><span data-i="sc1">Aceleración</span><span data-i="sc2">Frenazo</span><span data-i="sc3">Cámara lenta</span><span data-i="sc4">Regreso</span><span data-i="sc5">Transiciones</span><span data-i="sc6">Cortes</span><span data-i="sc7">Movimiento</span></div>
-              <div class="av"><span>Resolve</span><span class="pp">Premiere beta</span></div>
               <details><summary data-i="more">Qué incluye</summary><ul class="pts">
                 <li data-i="m4p1">Usas tu propia biblioteca de efectos: agregas tus carpetas y RK las lee sin copiar tus archivos.</li>
                 <li data-i="m4p2">Detecta las rampas y transiciones hechas con RK (cuadro exacto, duración e intensidad) y propone 3 sonidos para cada una.</li>
@@ -819,17 +841,17 @@ html{scroll-padding-top:116px}
               <div class="sug"><div style="transition-delay:.3s"><i></i>whoosh_rise_03.wav<b>1</b></div><div style="transition-delay:.45s"><i></i>impact_soft_11.wav<b>2</b></div><div style="transition-delay:.6s"><i></i>tape_slow_02.wav<b>3</b></div></div>
               <span class="hint" style="font-size:11px" data-i="vx_cap">Nombres de ejemplo: los sonidos salen de tu biblioteca.</span>
             </div>
+          <figure class="shotf"><img class="l-es dv" src="img/panel-06-es.webp" width="1000" height="298" loading="lazy" decoding="async" alt="Captura real del panel de RK SUITE. Elige qué tipos de sonido quieres y pulsa «Proponer sonidos»."><img class="l-es mv" src="img/panel-06m-es.webp" width="554" height="215" loading="lazy" decoding="async" alt="Recortes reales del panel de RK SUITE: «Recorte inteligente», los tipos «Aceleración», «Frenazo» y «Cámara lenta», y el botón «Proponer sonidos»."><img class="l-en dv" src="img/panel-06-en.webp" width="1000" height="298" loading="lazy" decoding="async" alt="Real capture of the RK SUITE panel. Choose the sound types you want and press “Suggest sounds”."><img class="l-en mv" src="img/panel-06m-en.webp" width="587" height="217" loading="lazy" decoding="async" alt="Real crops of the RK SUITE panel: “Smart trim”, the “Acceleration”, “Hard brake” and “Slow motion” types, and the “Suggest sounds” button."><figcaption class="dv" data-i="shot6d">Elige qué tipos de sonido quieres y pulsa «Proponer sonidos».</figcaption><figcaption class="mv" data-i="shot6m">Elige qué tipos de sonido quieres y pulsa «Proponer sonidos».</figcaption></figure>
           </div>
         </article>
 
-        <article class="md" id="mod-stems" data-host="rp" data-name="Separar voz">
+        <article class="md" id="mod-stems" data-name="Separar voz">
           <div class="md-in">
             <div>
               <div class="md-n">07 · <span data-i="tab_stems">Separar voz y música</span></div>
               <h3 data-i="m8h">Separa la voz <em>de la música</em></h3>
               <p class="say" data-i="m8g">Quita la voz, quédate solo con ella, o abre la canción en 4 pistas.</p>
               <div class="tags"><span data-i="st1">Quitar voz</span><span data-i="st2">Solo voz</span><span data-i="st3">Ambos</span><span data-i="st4">4 pistas: voz, batería, bajo y otros</span></div>
-              <div class="av"><span>Resolve</span><span class="pp" data-i="av_pstem">Premiere beta · en Música</span></div>
               <details><summary data-i="more">Qué incluye</summary><ul class="pts">
                 <li data-i="m8p1">Corre en tu Mac, sin internet, con un complemento opcional que se descarga desde el panel.</li>
                 <li data-i="m8p2">El clip original se desactiva, no se borra.</li>
@@ -846,7 +868,7 @@ html{scroll-padding-top:116px}
           </div>
         </article>
 
-        <article class="md" id="mod-ai" data-host="rp" data-name="Búsqueda">
+        <article class="md" id="mod-ai" data-name="Búsqueda">
           <div class="md-in" style="grid-template-columns:minmax(0,1fr)">
             <div>
               <div class="md-n">08 · <span data-i="ai_e">Nuevo · Búsqueda con IA (experimental)</span> <span class="soon" data-i="ai_c3">Experimental</span></div>
@@ -854,11 +876,10 @@ html{scroll-padding-top:116px}
               <div class="ai-row">
                 <div>
                   <p class="say" data-i="ai_p2">Describe la escena con tus palabras y RK SUITE te lleva al cuadro dentro de tus videos.</p>
-                  <div class="av"><span>Resolve</span><span class="pp">Premiere beta</span></div>
                   <p class="hint" style="margin-top:12px"><span data-i="ai_c1">100 % en tu Mac</span> · <span data-i="ai_c2">Complemento opcional</span></p>
                 </div>
                 <div class="sbox" aria-hidden="true">
-                  <div class="sbar"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><span id="qt"></span><span class="caret"></span></div>
+                  <div class="sbar"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><span id="qt"></span></div>
                   <div class="res" id="res"><div class="th" style="--g:linear-gradient(135deg,#3b2f1a,#d98b3a 60%,#f1c27a)"><i>00:12</i><s>96%</s></div><div class="th" style="--g:linear-gradient(135deg,#1c2f3b,#3a8bd9 60%,#8fd3ff)"><i>02:48</i><s>91%</s></div><div class="th" style="--g:linear-gradient(135deg,#2a1c3b,#9a3ad9 60%,#e0a3ff)"><i>05:03</i><s>88%</s></div></div>
                   <p class="sfoot" data-i="ai_f">Ejemplo ilustrativo. Tus videos se analizan en tu computadora y nada se sube a internet.</p>
                 </div>
@@ -880,20 +901,12 @@ html{scroll-padding-top:116px}
   </div>
 </section>
 
-<section id="video">
-  <div class="wrap">
-    <div class="sec-h rv"><div class="tc"><b>03</b><i></i><span data-i="v_e">Míralo en acción</span></div><h2 data-i="v_h">30 segundos para entenderlo todo.</h2></div>
-    <div class="vid rv"><video controls preload="none" playsinline poster="rk-suite-poster.jpg" aria-label="RK SUITE: anuncio de 30 segundos"><source src="rk-suite-promo.mp4" type="video/mp4"></video></div>
-    <p class="hint vlang" data-i="vlang">Video en inglés.</p>
-  </div>
-</section>
-
 <section id="pasos" style="background:linear-gradient(180deg,transparent,var(--bg2) 20%,var(--bg2) 80%,transparent)">
   <div class="wrap">
-    <div class="sec-h rv"><div class="tc"><b>04</b><i></i><span data-i="s_e">Tan simple como parece</span></div><h2 data-i="s_h">Tres pasos y estás editando.</h2></div>
+    <div class="sec-h rv"><div class="tc"><b>03</b><i></i><span data-i="s_e">Tan simple como parece</span></div><h2 data-i="s_h">Tres pasos y estás editando.</h2></div>
     <div class="steps" id="steps">
       <div class="step rv" style="--d:0"><b>1</b><h3 data-i="s1h">Instala</h3><p data-i="s1p">Abre el instalador y sigue los pasos. Un doble clic y listo.</p></div>
-      <div class="step rv" style="--d:2"><b>2</b><h3 id="s2h">Ábrelo en Resolve</h3><p id="s2p">En Resolve ve a Workspace › Workflow Integrations › RK SUITE.</p></div>
+      <div class="step rv" style="--d:2"><b>2</b><h3 id="s2h" data-i="s2h">Ábrelo en Resolve</h3><p id="s2p" data-i="s2p">En Resolve ve a Workspace › Workflow Integrations › RK SUITE.</p></div>
       <div class="step rv" style="--d:4"><b>3</b><h3 data-i="s3h">Pulsa el botón verde</h3><p data-i="s3p">Elige un módulo, ajusta si quieres y aplica. Siempre puedes deshacer.</p></div>
     </div>
   </div>
@@ -902,9 +915,8 @@ html{scroll-padding-top:116px}
 <section id="precio">
   <div class="wrap price-wrap">
     <div class="price rv"><div class="price-in">
-      <div class="tc"><b>05</b><i></i><span data-i="p_e">Licencia RK SUITE</span></div>
+      <div class="tc"><b>04</b><i></i><span data-i="p_e">Licencia RK SUITE</span></div>
       <div class="amount"><span class="n" id="n49">49.99</span><span class="u">USD</span></div>
-      <p class="launch" data-i="bn_launch">Precio de lanzamiento $49.99 hasta el 29 de enero de 2027, después 69.99 USD</p>
       <p style="color:var(--mut)" data-i="p_s">Un solo pago. Sin suscripción.</p>
       <ul>
         <li><svg viewBox="0 0 24 24"><path d="M5 12l5 5L20 7"/></svg><span data-i="p1">Funciona en <b>2 Macs</b> a la vez</span></li>
@@ -912,13 +924,13 @@ html{scroll-padding-top:116px}
         <li><svg viewBox="0 0 24 24"><path d="M5 12l5 5L20 7"/></svg><span data-i="p3">Tu llave llega <b>por correo</b> tras el pago</span></li>
         <li><svg viewBox="0 0 24 24"><path d="M5 12l5 5L20 7"/></svg><span data-i="p4">Soporte directo <b>por correo</b></span></li>
       </ul>
-      <a class="btn p" id="buy2" href="mailto:redkam.support@gmail.com?subject=RK%20SUITE" data-i="buy2">Comprar ahora</a>
-      <p class="fine" id="fine" data-i="fine">Pago seguro. Tu llave llega por correo tras el pago.</p>
+      <a class="btn p" id="buy2" href="https://www.creem.io/payment/prod_6S5mEEOpbHcmGFEH642Ya1" data-i="buy2">Comprar ahora</a>
+      <p class="fine" id="fine" data-i="fine">Pago seguro. Tu llave llega por correo tras el pago.<br>Al comprar aceptas el <a href="terminos.html">contrato de licencia (EULA)</a>.</p>
       <div class="buynote c">
         <p class="hint winnote" hidden data-i="winnote">RK SUITE por ahora es solo para Mac con Apple Silicon.</p>
         <p class="hint mobnote" hidden data-i="mobnote">El plugin es de escritorio: abre el correo de compra en tu Mac.</p>
         <p class="hint" data-i="bn_refund">Venta final · tus derechos legales se respetan</p>
-        <p class="hint" data-i="bn_req">Requiere Mac con Apple Silicon, macOS 15 o superior y DaVinci Resolve Studio 21.1 o superior, o Premiere Pro (beta).</p>
+        <p class="hint" data-i="bn_req">Requiere Mac con Apple Silicon, macOS 15 o superior y DaVinci Resolve Studio 21.1 o superior.</p>
         <p class="hint" data-i="bn_photo">Aviso de fotosensibilidad: algunos efectos (destello, negativo, flash) pueden producir imágenes parpadeantes.</p>
       </div>
     </div></div>
@@ -926,7 +938,7 @@ html{scroll-padding-top:116px}
       <div class="sec-h rv" style="margin-bottom:28px"><h2 data-i="r_h">Antes de comprar</h2></div>
       <div class="req">
         <div class="rv" style="--d:1"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg><p><b data-i="r1h">Mac con Apple Silicon</b><span data-i="r1p">M1, M2, M3, M4 o M5. macOS 15 (Sequoia) o superior.</span></p></div>
-        <div class="rv" style="--d:2"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><p><b data-i="r2h">DaVinci Resolve Studio 21.1 o Premiere Pro</b><span data-i="r2p">Los plugins de Resolve no funcionan en la versión gratuita. El panel de Premiere está en beta.</span></p></div>
+        <div class="rv" style="--d:2"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><p><b data-i="r2h">DaVinci Resolve Studio 21.1</b><span data-i="r2p">Los plugins de Resolve no funcionan en la versión gratuita.</span></p></div>
         <div class="rv" style="--d:3"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></svg><p><b data-i="r3h">Subtítulos y traducción</b><span data-i="r3p">Necesitan macOS 26 o superior. El resto funciona desde macOS 15.</span></p></div>
         <div class="rv" style="--d:4"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><p><b data-i="r4h">Búsqueda con IA (opcional)</b><span data-i="r4p">Apple Silicon y macOS 15 o superior. Complemento de unos 2.4 GB.</span></p></div>
       </div>
@@ -939,8 +951,8 @@ html{scroll-padding-top:116px}
     <div class="sec-h rv" style="margin:0 auto 40px;text-align:center"><h2 data-i="f_h">Preguntas frecuentes</h2></div>
     <div class="faq" id="faqs">
       <div class="q rv"><button type="button" aria-expanded="false"><span data-i="q1">¿Funciona con la versión gratuita de DaVinci Resolve?</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button><div class="a"><div><p data-i="a1">No. Los plugins de Workflow Integration solo funcionan en DaVinci Resolve Studio, que es la versión de pago de Blackmagic.</p></div></div></div>
-      <div class="q rv"><button type="button" aria-expanded="false"><span data-i="q2">¿Y en Premiere Pro?</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button><div class="a"><div><p data-i="a2">Sí. RK SUITE también tiene panel para Adobe Premiere Pro, que está en beta: puede tener detalles por pulir y algunas funciones, como Automix, son solo de DaVinci por ahora. En Premiere la rampa se aplica con un efecto de RK, no con el Time Remapping nativo.</p></div></div></div>
-      <div class="q rv"><button type="button" aria-expanded="false"><span data-i="q3">¿Mis videos se suben a algún lado?</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button><div class="a"><div><p data-i="a3">No. Todo se procesa en tu Mac: tus videos, tu audio y tus subtítulos no salen de tu computadora. Solo salen de tu Mac la comprobación de tu licencia, la consulta de actualizaciones en GitHub y, si los instalas, las descargas de los complementos opcionales (Hugging Face, PyPI y GitHub).</p></div></div></div>
+      <div class="q rv"><button type="button" aria-expanded="false"><span data-i="q2">¿Con qué programas funciona?</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button><div class="a"><div><p data-i="a2">RK SUITE 1.0 es solo para DaVinci Resolve Studio 21.1 o superior, en Mac con Apple Silicon.</p></div></div></div>
+      <div class="q rv"><button type="button" aria-expanded="false"><span data-i="q3">¿Mis videos se suben a algún lado?</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button><div class="a"><div><p data-i="a3">No. Todo se procesa en tu Mac: tus videos, tu audio y tus subtítulos no salen de tu computadora. Solo salen de tu Mac la comprobación de tu licencia, la consulta de actualizaciones (a nuestro servidor de licencias, con tu llave) y, si los instalas, las descargas de los complementos opcionales (Hugging Face, PyPI, GitHub y el servidor de descargas de Astral).</p></div></div></div>
       <div class="q rv"><button type="button" aria-expanded="false"><span data-i="q7">¿Qué es la búsqueda con EmbeddingGemma 2?</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button><div class="a"><div><p data-i="a7">Es un complemento opcional y experimental: describes una escena con tus palabras y te lleva al cuadro dentro de tus videos. La IA corre 100 % en tu Mac y tus videos no se suben a internet. Necesita Apple Silicon, macOS 15 o superior y unos 2.4 GB de descarga.</p></div></div></div>
       <div class="q rv"><button type="button" aria-expanded="false"><span data-i="q4">¿Qué pasa si cambio de Mac?</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button><div class="a"><div><p data-i="a4">Tu llave sirve en 2 Macs. Desactiva uno desde el plugin y activa el nuevo cuando quieras.</p></div></div></div>
       <div class="q rv"><button type="button" aria-expanded="false"><span data-i="q5">macOS dice que no puede verificar el instalador</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button><div class="a"><div><p data-i="a5">Es normal la primera vez: el instalador no está firmado con una cuenta de desarrollador de Apple. Ve a Ajustes del Sistema › Privacidad y seguridad, baja hasta el aviso del instalador y pulsa «Abrir de todos modos». Solo se pide una vez.</p></div></div></div>
@@ -953,22 +965,19 @@ html{scroll-padding-top:116px}
 <footer><div class="wrap">
   <p class="fsig"><span data-i="sig_q1">Hecho por un editor en Guatemala.</span> <b data-i="sig_q2">Respondo personalmente.</b></p>
   <div class="fgrid">
-  <div><b style="color:var(--txt)">RK SUITE</b> · <span data-i="fo">Hecho en Guatemala por REDKAM</span><br><span style="font-size:13.5px">Created by @93kapo · © <span id="yr"></span> REDKAM</span><br><span style="font-size:12.5px;opacity:.85" data-i="attr">EmbeddingGemma y Gemma son marcas de Google LLC. RK SUITE es un producto independiente y no está afiliado ni respaldado por Google. DaVinci Resolve y Blackmagic Design son marcas de Blackmagic Design Pty Ltd; Adobe y Premiere Pro son marcas de Adobe Inc. RK SUITE no está afiliado ni respaldado por Blackmagic Design ni Adobe.</span></div>
-  <div class="fl"><a href="terminos.html" data-i="l1">Términos de uso</a><a href="privacidad.html" data-i="l2">Privacidad</a><a href="reembolso.html" data-i="l3">Reembolsos</a><a href="uso-aceptable.html" data-i="l4">Uso aceptable</a><a href="https://github.com/93kapo/rk-suite/releases" rel="noopener">Novedades</a></div>
+  <div><b style="color:var(--txt)">RK SUITE</b> · <span data-i="fo">Hecho en Guatemala por REDKAM</span><br><span style="font-size:13.5px">Created by @93kapo · © <span id="yr"></span> REDKAM</span><br><span style="font-size:12.5px;opacity:.85" data-i="attr">EmbeddingGemma y Gemma son marcas de Google LLC. RK SUITE es un producto independiente y no está afiliado ni respaldado por Google. DaVinci Resolve y Blackmagic Design son marcas de Blackmagic Design Pty Ltd. RK SUITE no está afiliado ni respaldado por Blackmagic Design.</span></div>
+  <div class="fl"><a href="terminos.html" data-i="l1">Contrato de licencia (EULA)</a><a href="privacidad.html" data-i="l2">Privacidad</a><a href="reembolso.html" data-i="l3">Reembolsos</a><a href="uso-aceptable.html" data-i="l4">Uso aceptable</a><a href="manual.html?lang=es" data-i="l5">Manual de uso</a></div>
   </div>
 </div></footer>
 
 <script>
 (function(){
 "use strict";
-// ───────── Configuración: cuando la tienda esté activa, pon aquí el enlace de pago ─────────
-var CHECKOUT_URL = "";   // p. ej. el enlace de pago de Creem del producto (vacío = «Avísame» por correo)
 var SUPPORT = "redkam.support@gmail.com";
 var T = {
-es:{skip:"Saltar al contenido",winnote:"RK SUITE por ahora es solo para Mac con Apple Silicon.",mobnote:"El plugin es de escritorio: abre el correo de compra en tu Mac.",bn_launch:"Precio de lanzamiento $49.99 hasta el 29 de enero de 2027, después 69.99 USD",bn_refund:"Venta final · tus derechos legales se respetan",bn_req:"Requiere Mac con Apple Silicon, macOS 15 o superior y DaVinci Resolve Studio 21.1 o superior, o Premiere Pro (beta).",bn_photo:"Aviso de fotosensibilidad: algunos efectos (destello, negativo, flash) pueden producir imágenes parpadeantes.",vlang:"Video en inglés.",pl_e:"Compatibilidad",pl_h:"Elige tu sistema y tu programa.",os_leg:"Tu sistema",os_mac:"macOS",os_win:"Windows",soon:"Próximamente",beta:"beta",h_res:"Studio 21.1 o superior. No funciona en la versión gratuita.",h_pre:"Algunas funciones, como Automix, son solo de Resolve.",h_note:"Marca los programas que usas para ver sus requisitos. La compra se hace con el botón de Comprar.",win_p:"Todavía no hay versión para Windows. Hoy RK SUITE funciona solo en Mac con Apple Silicon.",win_btn:"Avísame cuando esté",win_sub:"RK SUITE Windows",hr_res:"DaVinci Resolve Studio 21.1 o superior, en Mac con Apple Silicon y macOS 15 o superior.",hr_pre:"Premiere Pro (beta), en Mac con Apple Silicon y macOS 15 o superior. Algunas funciones son solo de Resolve.",hr_both:"Marcaste los dos programas: aplican los requisitos de cada uno (Resolve Studio 21.1 o superior; Premiere Pro en beta), en Mac con Apple Silicon y macOS 15 o superior.",hr_none:"Elige al menos un programa.",m_e:"Cuatro módulos y una búsqueda con IA",m_h:"Todo lo que necesitas. Nada que te estorbe.",m_p:"Cada módulo tiene su botón verde y hace bien una sola cosa. Esto es lo que hace cada uno.",vw1:"Edita",vw2:"menos.",vw3:"Crea",vw4:"más.",m1h:"Speedramp",m1g:"Acelera y frena justo donde quieres, sin keyframes a mano.",m1n:"En DaVinci la rampa vive en el mismo clip (Fusion). En Premiere se aplica con un efecto de RK, no con el Time Remapping nativo. El audio no sigue la curva.",m1p1:"Dibujas una curva de velocidad: arrastra un punto arriba o abajo para cambiar la velocidad, a los lados para cambiar el momento.",m1p2:"Presets listos (Golpe lento, Whip, Acelera, Frena, Doble golpe…) y puedes guardar los tuyos.",m1p3:"La curva se ajusta a la duración del clip, o fijas la duración final en segundos.",m1p4:"«Conservar los momentos» ancla cada punto a una imagen del video para que el golpe caiga donde lo pusiste.",m1p5:"Motion blur automático en los tramos rápidos y calidad de cuadros ajustable (Nítido, Mezcla u Optical Flow).",m1p6:"Transición RK Whip en el corte y botón para deshacer la última rampa.",m2h:"Subtítulos",m2g:"De la voz al texto en el timeline, en un clic y sin salir de tu Mac.",m2n:"Los subtítulos y la traducción necesitan macOS 26 o superior.",m2p1:"Flujo de un clic: transcribe, traduce si hace falta y escribe los subtítulos en tu timeline.",m2p2:"Eliges el idioma del audio y el de los subtítulos: español, inglés, portugués, francés, alemán o italiano.",m2p3:"La transcripción se hace en tu Mac, sin internet, y se guarda para no repetirla.",m2p4:"Revisa y corrige el texto de cada caja conservando los tiempos; marca palabras clave con un clic.",m2p5:"Estilos de corte (Social, Reels, Estándar, Cine), fuentes, contorno, sombra y animación palabra por palabra.",m2p6:"Quita muletillas (eh, um…) solo del texto y exporta a SRT, VTT o JSON por palabra.",m3h:"Música",m3g:"Corta a ritmo: tu canción ya viene marcada en el timeline.",m3n:"Automix solo está disponible en DaVinci Resolve por ahora.",m3p1:"Marcadores de beat por compases, frases (4 compases) o cada beat, con los drops en rojo.",m3p2:"Modo «Golpes»: marca solo los golpes fuertes de la canción.",m3p3:"«Pulso manual»: escribes o tocas el tempo, pones el «1» en el cursor y afinas con corrimiento fino.",m3p4:"Reverb final: deja una cola de eco después del último sonido para terminar la canción.",m3p5:"Efectos de audio y transiciones entre dos canciones (Tape stop, Rewind, Riser) con volumen igualado.",m3p6:"Automix: mezcla tipo DJ que empata el tempo de dos canciones sin cambiar el tono.",m4h:"Sonidos",m4g:"Efectos de sonido en tus cortes y transiciones, sacados de tu propia biblioteca.",m4n:"Necesitas tu propia biblioteca de efectos de sonido; RK SUITE no la sustituye.",m4p1:"Usas tu propia biblioteca de efectos: agregas tus carpetas y RK las lee sin copiar tus archivos.",m4p2:"Detecta las rampas y transiciones hechas con RK (cuadro exacto, duración e intensidad) y propone 3 sonidos para cada una.",m4p3:"Tú decides la cantidad (pocos, normal, muchos) y el volumen (suave, normal, fuerte).",m4p4:"Recorte inteligente: entrada corta, golpe en el corte y cola con fundido.",m4p5:"Los sonidos van a pistas de audio aparte, tus clips no se tocan, y puedes deshacer el último lote.",m4p6:"Funciona sin internet; solo se importa a tu proyecto el sonido que se usa.",ai_e:"Nuevo · Búsqueda con IA (experimental)",ai_h:"Búsqueda con EmbeddingGemma 2",ai_p:"Describe la escena con tus palabras y RK SUITE te lleva al cuadro exacto dentro de tus videos. Olvídate de ver horas de material.",ai_c1:"100 % en tu Mac",ai_c2:"Complemento opcional",ai_c3:"Experimental",ai_pw:"Impulsado por EmbeddingGemma 2",ai_pws:"Modelo abierto de Google DeepMind (etiquetado Apache 2.0 en Hugging Face; pueden aplicar los términos de Gemma). Corre en tu propio Mac.",ai_f:"Ejemplo ilustrativo. Tus videos se analizan en tu computadora y nada se sube a internet.",ai_exh:"Prueba buscando cosas como…",ai_ex1:"«personas sonriendo en la playa»",ai_ex2:"«dron sobre el volcán al amanecer»",ai_ex3:"«primer plano de manos escribiendo»",ai_w1h:"Qué hace",ai_w1p:"Escribes lo que buscas, con tus palabras, en español o inglés. EmbeddingGemma 2 entiende el significado de lo que ves en tus videos y RK SUITE te lleva al cuadro, listo para insertarlo en tu timeline. Busca solo en video.",ai_w2h:"100 % local y privado",ai_w2p:"La IA corre por completo en tu Mac. Tus videos no se suben a internet ni se copian: solo se indexan en tu computadora.",ai_w3h:"Cómo se activa",ai_w3p:"Es un complemento opcional que se instala desde el panel de RK SUITE. Se abre un instalador en la Terminal que te muestra las licencias y te pide escribir ACEPTO (ACCEPT si tu Terminal está en inglés) para continuar. Después agregas tus carpetas e indexas.",ai_w4h:"Qué necesitas",ai_w4p:"Mac con Apple Silicon y macOS 15 o superior. El complemento descarga unos 2.4 GB. Es una función <b>experimental</b> y se ofrece sin garantía.",ai_tm:"EmbeddingGemma y Gemma son marcas de Google LLC. RK SUITE es un producto independiente y no está afiliado ni respaldado por Google.",nw_b:"Nuevo",nw_t:"Búsqueda con IA EmbeddingGemma 2, 100 % local",eyebrow:"Para DaVinci Resolve Studio y Premiere Pro (beta) · Mac con Apple Silicon",q2:"¿Y en Premiere Pro?",a2:"Sí. RK SUITE también tiene panel para Adobe Premiere Pro, que está en beta: puede tener detalles por pulir y algunas funciones, como Automix, son solo de DaVinci por ahora. En Premiere la rampa se aplica con un efecto de RK, no con el Time Remapping nativo.",q7:"¿Qué es la búsqueda con EmbeddingGemma 2?",a7:"Es un complemento opcional y experimental: describes una escena con tus palabras y te lleva al cuadro dentro de tus videos. La IA corre 100 % en tu Mac y tus videos no se suben a internet. Necesita Apple Silicon, macOS 15 o superior y unos 2.4 GB de descarga.",r2h:"DaVinci Resolve Studio 21.1 o Premiere Pro",r2p:"Los plugins de Resolve no funcionan en la versión gratuita. El panel de Premiere está en beta.",r4h:"Búsqueda con IA (opcional)",r4p:"Apple Silicon y macOS 15 o superior. Complemento de unos 2.4 GB.",v_e:"Míralo en acción",v_h:"30 segundos para entenderlo todo.",attr:"EmbeddingGemma y Gemma son marcas de Google LLC. RK SUITE es un producto independiente y no está afiliado ni respaldado por Google. DaVinci Resolve y Blackmagic Design son marcas de Blackmagic Design Pty Ltd; Adobe y Premiere Pro son marcas de Adobe Inc. RK SUITE no está afiliado ni respaldado por Blackmagic Design ni Adobe.",n1:"Qué hace",n2:"Cómo se usa",n3:"Precio",n4:"Preguntas",
+es:{skip:"Saltar al contenido",winnote:"RK SUITE por ahora es solo para Mac con Apple Silicon.",mobnote:"El plugin es de escritorio: abre el correo de compra en tu Mac.",bn_refund:"Venta final · tus derechos legales se respetan",bn_req:"Requiere Mac con Apple Silicon, macOS 15 o superior y DaVinci Resolve Studio 21.1 o superior.",bn_photo:"Aviso de fotosensibilidad: algunos efectos (destello, negativo, flash) pueden producir imágenes parpadeantes.",pl_e:"Compatibilidad",pl_h:"Elige tu sistema y tu programa.",os_leg:"Tu sistema",os_mac:"macOS",os_win:"Windows",soon:"Próximamente",h_res:"Studio 21.1 o superior. No funciona en la versión gratuita.",h_note:"Marca los programas que usas para ver sus requisitos. La compra se hace con el botón de Comprar.",win_p:"Todavía no hay versión para Windows. Hoy RK SUITE funciona solo en Mac con Apple Silicon.",win_btn:"Avísame cuando esté",win_sub:"RK SUITE Windows",hr_res:"DaVinci Resolve Studio 21.1 o superior, en Mac con Apple Silicon y macOS 15 o superior.",m_e:"Cuatro módulos y una búsqueda con IA",m_h:"Todo lo que necesitas. Nada que te estorbe.",m_p:"Cada módulo tiene su botón verde y hace bien una sola cosa. Esto es lo que hace cada uno.",vw1:"Edita",vw2:"menos.",vw3:"Crea",vw4:"más.",m1h:"Speedramp",m1g:"Acelera y frena justo donde quieres, sin keyframes a mano.",m1n:"En DaVinci la rampa vive en el mismo clip (Fusion). El audio no sigue la curva.",m1p1:"Dibujas una curva de velocidad: arrastra un punto arriba o abajo para cambiar la velocidad, a los lados para cambiar el momento.",m1p2:"Presets listos (Golpe lento, Whip, Acelera, Frena, Doble golpe…) y puedes guardar los tuyos.",m1p3:"La curva se ajusta a la duración del clip, o fijas la duración final en segundos.",m1p4:"«Conservar los momentos» ancla cada punto a una imagen del video para que el golpe caiga donde lo pusiste.",m1p5:"Motion blur automático en los tramos rápidos y calidad de cuadros ajustable (Nítido, Mezcla u Optical Flow).",m1p6:"Transición RK Whip en el corte y botón para deshacer la última rampa.",m2h:"Subtítulos",m2g:"De la voz al texto en el timeline, en un clic y sin salir de tu Mac.",m2n:"Los subtítulos y la traducción necesitan macOS 26 o superior.",m2p1:"Flujo de un clic: transcribe, traduce si hace falta y escribe los subtítulos en tu timeline.",m2p2:"El audio puede estar en español o inglés (o en detección automática). Los subtítulos los eliges en español, inglés, portugués, francés, alemán o italiano.",m2p3:"La transcripción se hace en tu Mac, sin internet, y se guarda para no repetirla.",m2p4:"Revisa y corrige el texto de cada caja conservando los tiempos; marca palabras clave con un clic.",m2p5:"Estilos de corte (Social, Reels, Estándar, Cine), fuentes, contorno, sombra y animación palabra por palabra.",m2p6:"Quita muletillas (eh, um…) solo del texto y exporta a SRT, VTT o JSON por palabra.",m3h:"Música",m3g:"Corta a ritmo: tu canción ya viene marcada en el timeline.",m3p1:"Marcadores de beat por compases, frases (4 compases) o cada beat, con los drops en rojo.",m3p2:"Modo «Golpes»: marca solo los golpes fuertes de la canción.",m3p3:"«Pulso manual»: escribes o tocas el tempo, pones el «1» en el cursor y afinas con corrimiento fino.",m3p4:"Reverb final: deja una cola de eco después del último sonido para terminar la canción.",m3p5:"Efectos de audio y transiciones entre dos canciones (Tape stop, Rewind, Riser) con volumen igualado.",m3p6:"Automix: mezcla tipo DJ que empata el tempo de dos canciones sin cambiar el tono.",m4h:"Sonidos",m4g:"Efectos de sonido en tus cortes y transiciones, sacados de tu propia biblioteca.",m4n:"Necesitas tu propia biblioteca de efectos de sonido; RK SUITE no la sustituye.",m4p1:"Usas tu propia biblioteca de efectos: agregas tus carpetas y RK las lee sin copiar tus archivos.",m4p2:"Detecta las rampas y transiciones hechas con RK (cuadro exacto, duración e intensidad) y propone 3 sonidos para cada una.",m4p3:"Tú decides la cantidad (pocos, normal, muchos) y el volumen (suave, normal, fuerte).",m4p4:"Recorte inteligente: entrada corta, golpe en el corte y cola con fundido.",m4p5:"Los sonidos van a pistas de audio aparte, tus clips no se tocan, y puedes deshacer el último lote.",m4p6:"Funciona sin internet; solo se importa a tu proyecto el sonido que se usa.",ai_e:"Nuevo · Búsqueda con IA (experimental)",ai_h:"Búsqueda con EmbeddingGemma 2",ai_p:"Describe la escena con tus palabras y RK SUITE te lleva al cuadro exacto dentro de tus videos. Olvídate de ver horas de material.",ai_c1:"100 % en tu Mac",ai_c2:"Complemento opcional",ai_c3:"Experimental",ai_pw:"Impulsado por EmbeddingGemma 2",ai_pws:"Modelo abierto de Google DeepMind (etiquetado Apache 2.0 en Hugging Face; pueden aplicar los términos de Gemma). Corre en tu propio Mac.",ai_f:"Ejemplo ilustrativo. Tus videos se analizan en tu computadora y nada se sube a internet.",ai_exh:"Prueba buscando cosas como…",ai_ex1:"«dron sobre el lago al atardecer»",ai_ex2:"«volcán al fondo»",ai_ex3:"«cascada entre rocas»",ai_w1h:"Qué hace",ai_w1p:"Escribes lo que buscas, con tus palabras, en español o inglés. EmbeddingGemma 2 entiende el significado de lo que ves en tus videos y RK SUITE te lleva al cuadro, listo para insertarlo en tu timeline. Busca solo en video.",ai_w2h:"100 % local y privado",ai_w2p:"La IA corre por completo en tu Mac. Tus videos no se suben a internet ni se copian: solo se indexan en tu computadora.",ai_w3h:"Cómo se activa",ai_w3p:"Es un complemento opcional que se instala desde el panel de RK SUITE. Se abre un instalador en la Terminal que te muestra las licencias y te pide escribir ACEPTO (ACCEPT si tu Terminal está en inglés) para continuar. Después agregas tus carpetas e indexas.",ai_w4h:"Qué necesitas",ai_w4p:"Mac con Apple Silicon y macOS 15 o superior. El complemento descarga unos 2.4 GB. Es una función <b>experimental</b> y se ofrece sin garantía.",ai_tm:"EmbeddingGemma y Gemma son marcas de Google LLC. RK SUITE es un producto independiente y no está afiliado ni respaldado por Google.",nw_b:"Nuevo",nw_t:"Búsqueda con IA EmbeddingGemma 2, 100 % local",eyebrow:"Para DaVinci Resolve Studio · Mac con Apple Silicon",q2:"¿Con qué programas funciona?",a2:"RK SUITE 1.0 es solo para DaVinci Resolve Studio 21.1 o superior, en Mac con Apple Silicon.",q7:"¿Qué es la búsqueda con EmbeddingGemma 2?",a7:"Es un complemento opcional y experimental: describes una escena con tus palabras y te lleva al cuadro dentro de tus videos. La IA corre 100 % en tu Mac y tus videos no se suben a internet. Necesita Apple Silicon, macOS 15 o superior y unos 2.4 GB de descarga.",r2h:"DaVinci Resolve Studio 21.1",r2p:"Los plugins de Resolve no funcionan en la versión gratuita.",r4h:"Búsqueda con IA (opcional)",r4p:"Apple Silicon y macOS 15 o superior. Complemento de unos 2.4 GB.",attr:"EmbeddingGemma y Gemma son marcas de Google LLC. RK SUITE es un producto independiente y no está afiliado ni respaldado por Google. DaVinci Resolve y Blackmagic Design son marcas de Blackmagic Design Pty Ltd. RK SUITE no está afiliado ni respaldado por Blackmagic Design.",n1:"Qué hace",n2:"Cómo se usa",n3:"Precio",n4:"Preguntas",
  h1:"Speed ramps, subtítulos y música. En un clic.",lead:"RK SUITE convierte horas de edición en segundos. Hecho por un editor, pensado para que cualquiera lo entienda.",
- buy:"Comprar · 49.99 USD",buyw:"Ver precio · 49.99 USD",how:"Ver qué hace",t1:"Pago único, sin suscripción",t2:"Licencia para 2 Macs",t3:"Todo se procesa en tu Mac",cap:"Dibujas la curva. Tu clip acelera y frena justo donde quieres.",
- 
+ buy:"Comprar · 49.99 USD",how:"Ver qué hace",t1:"Pago único, sin suscripción",t2:"Licencia para 2 Macs",t3:"Todo se procesa en tu Mac",cap:"Dibujas la curva. Tu clip acelera y frena justo donde quieres.",
  c1h:"Speedramp",c1p:"Dibuja una curva de velocidad y aplícala a tu clip. Se ajusta sola a la duración y sigue el ritmo de tu edición.",
  c2h:"Subtítulos",c2p:"Transcribe tu audio, elige el idioma y escribe los subtítulos en tu timeline, con animación palabra por palabra.",
  c3h:"Música",c3p:"Marca los beats y compases, mezcla dos canciones con el tempo emparejado (Automix) y despídete con un reverb final.",
@@ -976,18 +985,16 @@ es:{skip:"Saltar al contenido",winnote:"RK SUITE por ahora es solo para Mac con 
  s_e:"Tan simple como parece",s_h:"Tres pasos y estás editando.",s1h:"Instala",s1p:"Abre el instalador y sigue los pasos. Un doble clic y listo.",
  s2h:"Ábrelo en Resolve",s2p:"En Resolve ve a Workspace › Workflow Integrations › RK SUITE.",s3h:"Pulsa el botón verde",s3p:"Elige un módulo, ajusta si quieres y aplica. Siempre puedes deshacer.",
  p_e:"Licencia RK SUITE",p_s:"Un solo pago. Sin suscripción.",p1:"Funciona en <b>2 Macs</b> a la vez",p2:"Todas las actualizaciones de la versión <b>1.x</b>",p3:"Tu llave llega <b>por correo</b> tras el pago",p4:"Soporte directo <b>por correo</b>",
- buy2:"Comprar ahora",buy2w:"Avísame cuando abra",fine:"Pago seguro. Tu llave llega por correo tras el pago.",finew:"La tienda abre muy pronto. Déjanos tu correo y te avisamos.",
+ buy2:"Comprar ahora",fine:"Pago seguro. Tu llave llega por correo tras el pago.<br>Al comprar aceptas el <a href='terminos.html'>contrato de licencia (EULA)</a>.",
  r_h:"Antes de comprar",r1h:"Mac con Apple Silicon",r1p:"M1, M2, M3, M4 o M5. macOS 15 (Sequoia) o superior.",r3h:"Subtítulos y traducción",r3p:"Necesitan macOS 26 o superior. El resto funciona desde macOS 15.",
  f_h:"Preguntas frecuentes",q1:"¿Funciona con la versión gratuita de DaVinci Resolve?",a1:"No. Los plugins de Workflow Integration solo funcionan en DaVinci Resolve Studio, que es la versión de pago de Blackmagic.",
- 
- q3:"¿Mis videos se suben a algún lado?",a3:"No. Todo se procesa en tu Mac: tus videos, tu audio y tus subtítulos no salen de tu computadora. Solo salen de tu Mac la comprobación de tu licencia, la consulta de actualizaciones en GitHub y, si los instalas, las descargas de los complementos opcionales (Hugging Face, PyPI y GitHub).",
+ q3:"¿Mis videos se suben a algún lado?",a3:"No. Todo se procesa en tu Mac: tus videos, tu audio y tus subtítulos no salen de tu computadora. Solo salen de tu Mac la comprobación de tu licencia, la consulta de actualizaciones (a nuestro servidor de licencias, con tu llave) y, si los instalas, las descargas de los complementos opcionales (Hugging Face, PyPI, GitHub y el servidor de descargas de Astral).",
  q4:"¿Qué pasa si cambio de Mac?",a4:"Tu llave sirve en 2 Macs. Desactiva uno desde el plugin y activa el nuevo cuando quieras.",
  q5:"macOS dice que no puede verificar el instalador",a5:"Es normal la primera vez: el instalador no está firmado con una cuenta de desarrollador de Apple. Ve a Ajustes del Sistema › Privacidad y seguridad, baja hasta el aviso del instalador y pulsa «Abrir de todos modos». Solo se pide una vez.",
- q6:"¿Cómo recibo ayuda?",a6:"Escríbeme a",a6b:"Respondo personalmente.",fo:"Hecho en Guatemala por REDKAM",l1:"Términos de uso",l2:"Privacidad",l3:"Reembolsos",l4:"Uso aceptable",m_hint:"Toca un módulo para ver el detalle.",ai_more:"Cómo se activa y qué necesitas",mn_open:"Abrir menú",mn_close:"Cerrar menú",mn_nav:"Menú principal"},
-en:{skip:"Skip to content",winnote:"RK SUITE is Mac-only (Apple Silicon) for now.",mobnote:"The plugin is for desktop: open the purchase email on your Mac.",bn_launch:"Launch price $49.99 until January 29, 2027, then 69.99 USD",bn_refund:"Final sale · your legal rights are respected",bn_req:"Requires a Mac with Apple Silicon, macOS 15 or later and DaVinci Resolve Studio 21.1 or later, or Premiere Pro (beta).",bn_photo:"Photosensitivity notice: some effects (flash, negative, strobe) can produce flickering images.",vlang:"",pl_e:"Compatibility",pl_h:"Pick your system and your program.",os_leg:"Your system",os_mac:"macOS",os_win:"Windows",soon:"Coming soon",beta:"beta",h_res:"Studio 21.1 or later. Does not work on the free version.",h_pre:"Some features, like Automix, are Resolve-only.",h_note:"Tick the programs you use to see their requirements. Purchase is done with the Buy button.",win_p:"There is no Windows version yet. Today RK SUITE works only on Macs with Apple Silicon.",win_btn:"Notify me when it is ready",win_sub:"RK SUITE Windows",hr_res:"DaVinci Resolve Studio 21.1 or later, on a Mac with Apple Silicon and macOS 15 or later.",hr_pre:"Premiere Pro (beta), on a Mac with Apple Silicon and macOS 15 or later. Some features are Resolve-only.",hr_both:"You ticked both programs: the requirements of each apply (Resolve Studio 21.1 or later; Premiere Pro in beta), on a Mac with Apple Silicon and macOS 15 or later.",hr_none:"Pick at least one program.",m_e:"Four modules and an AI search",m_h:"Everything you need. Nothing in your way.",m_p:"Each module has its own green button and does one thing well. Here is what each one does.",vw1:"Edit",vw2:"less.",vw3:"Create",vw4:"more.",m1h:"Speedramp",m1g:"Speed up and slow down exactly where you want, no hand-made keyframes.",m1n:"In DaVinci the ramp lives in the same clip (Fusion). In Premiere it is applied with an RK effect, not native Time Remapping. Audio does not follow the curve.",m1p1:"Draw a speed curve: drag a point up or down to change the speed, sideways to change the moment.",m1p2:"Ready-made presets (Slow hit, Whip, Speed up, Slow down, Double hit…) and you can save your own.",m1p3:"The curve fits the clip’s duration, or you set the final duration in seconds.",m1p4:"“Keep the moments” pins each point to a frame of the video so the hit lands where you put it.",m1p5:"Automatic motion blur on fast parts and adjustable frame quality (Sharp, Blend or Optical Flow).",m1p6:"RK Whip transition on the cut and a button to undo the last ramp.",m2h:"Subtitles",m2g:"From voice to text on your timeline, in one click and without leaving your Mac.",m2n:"Subtitles and translation need macOS 26 or later.",m2p1:"One-click flow: it transcribes, translates if needed and writes the subtitles on your timeline.",m2p2:"You pick the audio language and the subtitle language: Spanish, English, Portuguese, French, German or Italian.",m2p3:"Transcription runs on your Mac, with no internet, and is saved so it is not repeated.",m2p4:"Review and fix the text in each box while keeping the timing; mark keywords with one click.",m2p5:"Cut styles (Social, Reels, Standard, Cinema), fonts, outline, shadow and word-by-word animation.",m2p6:"Remove filler words (uh, um…) from the text only, and export to SRT, VTT or word-level JSON.",m3h:"Music",m3g:"Cut to the beat: your song comes already marked on the timeline.",m3n:"Automix is only available in DaVinci Resolve for now.",m3p1:"Beat markers by bars, phrases (4 bars) or every beat, with drops in red.",m3p2:"“Hits” mode: marks only the song’s strong hits.",m3p3:"“Manual pulse”: type or tap the tempo, set the “1” at the cursor and fine-tune with a small offset.",m3p4:"Reverb ending: leaves an echo tail after the last sound so the song ends cleanly.",m3p5:"Audio effects and transitions between two songs (Tape stop, Rewind, Riser) with matched volume.",m3p6:"Automix: a DJ-style mix that matches the tempo of two songs without changing the pitch.",m4h:"Sounds",m4g:"Sound effects on your cuts and transitions, taken from your own library.",m4n:"You need your own sound-effects library; RK SUITE does not replace it.",m4p1:"You use your own sound-effects library: add your folders and RK reads them without copying your files.",m4p2:"It detects the ramps and transitions made with RK (exact frame, duration and intensity) and suggests 3 sounds for each.",m4p3:"You choose the amount (few, normal, many) and the volume (soft, normal, loud).",m4p4:"Smart trim: short lead-in, hit on the cut and a faded tail.",m4p5:"Sounds go to separate audio tracks, your clips are not touched, and you can undo the last batch.",m4p6:"Works with no internet; only the sounds actually used are imported into your project.",ai_e:"New · AI search (experimental)",ai_h:"Search with EmbeddingGemma 2",ai_p:"Describe the scene in your own words and RK SUITE takes you to the exact frame inside your videos. Stop watching hours of footage.",ai_c1:"100% on your Mac",ai_c2:"Optional add-on",ai_c3:"Experimental",ai_pw:"Powered by EmbeddingGemma 2",ai_pws:"Open model from Google DeepMind (labeled Apache 2.0 on Hugging Face; Gemma terms may apply). It runs on your own Mac.",ai_f:"Illustrative example. Your videos are analyzed on your computer and nothing is uploaded to the internet.",ai_exh:"Try searching for things like…",ai_ex1:"“people smiling on the beach”",ai_ex2:"“drone over the volcano at sunrise”",ai_ex3:"“close-up of hands typing”",ai_w1h:"What it does",ai_w1p:"You type what you are looking for, in your own words, in Spanish or English. EmbeddingGemma 2 understands the meaning of what is in your videos and RK SUITE takes you to the frame, ready to insert into your timeline. It searches video only.",ai_w2h:"100% local and private",ai_w2p:"The AI runs entirely on your Mac. Your videos are not uploaded to the internet or copied: they are only indexed on your computer.",ai_w3h:"How to turn it on",ai_w3p:"It is an optional add-on installed from the RK SUITE panel. An installer opens in Terminal, shows you the licenses and asks you to type ACCEPT (ACEPTO if your Terminal is in Spanish) to continue. Then you add your folders and index them.",ai_w4h:"What you need",ai_w4p:"A Mac with Apple Silicon and macOS 15 or later. The add-on downloads about 2.4 GB. It is an <b>experimental</b> feature and is offered without warranty.",ai_tm:"EmbeddingGemma and Gemma are trademarks of Google LLC. RK SUITE is an independent product and is not affiliated with or endorsed by Google.",nw_b:"New",nw_t:"AI search with EmbeddingGemma 2, 100% local",eyebrow:"For DaVinci Resolve Studio and Premiere Pro (beta) · Apple Silicon Mac",q2:"What about Premiere Pro?",a2:"Yes. RK SUITE also has a panel for Adobe Premiere Pro, which is in beta: it may have rough edges and some features, like Automix, are DaVinci-only for now. In Premiere the ramp is applied with an RK effect, not native Time Remapping.",q7:"What is the EmbeddingGemma 2 search?",a7:"It is an optional, experimental add-on: you describe a scene in your own words and it takes you to the frame inside your videos. The AI runs 100% on your Mac and your videos are not uploaded to the internet. It needs Apple Silicon, macOS 15 or later and about a 2.4 GB download.",r2h:"DaVinci Resolve Studio 21.1 or Premiere Pro",r2p:"Resolve plugins do not work on the free version. The Premiere panel is in beta.",r4h:"AI search (optional)",r4p:"Apple Silicon and macOS 15 or later. Add-on of about 2.4 GB.",v_e:"See it in action",v_h:"30 seconds to get it all.",attr:"EmbeddingGemma and Gemma are trademarks of Google LLC. RK SUITE is an independent product and is not affiliated with or endorsed by Google. DaVinci Resolve and Blackmagic Design are trademarks of Blackmagic Design Pty Ltd; Adobe and Premiere Pro are trademarks of Adobe Inc. RK SUITE is not affiliated with or endorsed by Blackmagic Design or Adobe.",n1:"What it does",n2:"How it works",n3:"Price",n4:"FAQ",
+ q6:"¿Cómo recibo ayuda?",a6:"Escríbeme a",a6b:"Respondo personalmente.",fo:"Hecho en Guatemala por REDKAM",l1:"Contrato de licencia (EULA)",l2:"Privacidad",l3:"Reembolsos",l4:"Uso aceptable",m_hint:"Toca un módulo para ver el detalle.",ai_more:"Cómo se activa y qué necesitas",mn_open:"Abrir menú",mn_close:"Cerrar menú",mn_nav:"Menú principal"},
+en:{skip:"Skip to content",winnote:"RK SUITE is Mac-only (Apple Silicon) for now.",mobnote:"The plugin is for desktop: open the purchase email on your Mac.",bn_refund:"Final sale · your legal rights are respected",bn_req:"Requires a Mac with Apple Silicon, macOS 15 or later and DaVinci Resolve Studio 21.1 or later.",bn_photo:"Photosensitivity notice: some effects (flash, negative, strobe) can produce flickering images.",pl_e:"Compatibility",pl_h:"Pick your system and your program.",os_leg:"Your system",os_mac:"macOS",os_win:"Windows",soon:"Coming soon",h_res:"Studio 21.1 or later. Does not work on the free version.",h_note:"Tick the programs you use to see their requirements. Purchase is done with the Buy button.",win_p:"There is no Windows version yet. Today RK SUITE works only on Macs with Apple Silicon.",win_btn:"Notify me when it is ready",win_sub:"RK SUITE Windows",hr_res:"DaVinci Resolve Studio 21.1 or later, on a Mac with Apple Silicon and macOS 15 or later.",m_e:"Four modules and an AI search",m_h:"Everything you need. Nothing in your way.",m_p:"Each module has its own green button and does one thing well. Here is what each one does.",vw1:"Edit",vw2:"less.",vw3:"Create",vw4:"more.",m1h:"Speedramp",m1g:"Speed up and slow down exactly where you want, no hand-made keyframes.",m1n:"In DaVinci the ramp lives in the same clip (Fusion). Audio does not follow the curve.",m1p1:"Draw a speed curve: drag a point up or down to change the speed, sideways to change the moment.",m1p2:"Ready-made presets (Slow hit, Whip, Speed up, Slow down, Double hit…) and you can save your own.",m1p3:"The curve fits the clip’s duration, or you set the final duration in seconds.",m1p4:"“Keep the moments” pins each point to a frame of the video so the hit lands where you put it.",m1p5:"Automatic motion blur on fast parts and adjustable frame quality (Sharp, Blend or Optical Flow).",m1p6:"RK Whip transition on the cut and a button to undo the last ramp.",m2h:"Subtitles",m2g:"From voice to text on your timeline, in one click and without leaving your Mac.",m2n:"Subtitles and translation need macOS 26 or later.",m2p1:"One-click flow: it transcribes, translates if needed and writes the subtitles on your timeline.",m2p2:"The audio can be in Spanish or English (or set to automatic detection). You pick the subtitle language: Spanish, English, Portuguese, French, German or Italian.",m2p3:"Transcription runs on your Mac, with no internet, and is saved so it is not repeated.",m2p4:"Review and fix the text in each box while keeping the timing; mark keywords with one click.",m2p5:"Cut styles (Social, Reels, Standard, Cinema), fonts, outline, shadow and word-by-word animation.",m2p6:"Remove filler words (uh, um…) from the text only, and export to SRT, VTT or word-level JSON.",m3h:"Music",m3g:"Cut to the beat: your song comes already marked on the timeline.",m3p1:"Beat markers by bars, phrases (4 bars) or every beat, with drops in red.",m3p2:"“Hits” mode: marks only the song’s strong hits.",m3p3:"“Manual pulse”: type or tap the tempo, set the “1” at the cursor and fine-tune with a small offset.",m3p4:"Reverb ending: leaves an echo tail after the last sound so the song ends cleanly.",m3p5:"Audio effects and transitions between two songs (Tape stop, Rewind, Riser) with matched volume.",m3p6:"Automix: a DJ-style mix that matches the tempo of two songs without changing the pitch.",m4h:"Sounds",m4g:"Sound effects on your cuts and transitions, taken from your own library.",m4n:"You need your own sound-effects library; RK SUITE does not replace it.",m4p1:"You use your own sound-effects library: add your folders and RK reads them without copying your files.",m4p2:"It detects the ramps and transitions made with RK (exact frame, duration and intensity) and suggests 3 sounds for each.",m4p3:"You choose the amount (few, normal, many) and the volume (soft, normal, loud).",m4p4:"Smart trim: short lead-in, hit on the cut and a faded tail.",m4p5:"Sounds go to separate audio tracks, your clips are not touched, and you can undo the last batch.",m4p6:"Works with no internet; only the sounds actually used are imported into your project.",ai_e:"New · AI search (experimental)",ai_h:"Search with EmbeddingGemma 2",ai_p:"Describe the scene in your own words and RK SUITE takes you to the exact frame inside your videos. Stop watching hours of footage.",ai_c1:"100% on your Mac",ai_c2:"Optional add-on",ai_c3:"Experimental",ai_pw:"Powered by EmbeddingGemma 2",ai_pws:"Open model from Google DeepMind (labeled Apache 2.0 on Hugging Face; Gemma terms may apply). It runs on your own Mac.",ai_f:"Illustrative example. Your videos are analyzed on your computer and nothing is uploaded to the internet.",ai_exh:"Try searching for things like…",ai_ex1:"“drone over the lake at sunset”",ai_ex2:"“volcano in the background”",ai_ex3:"“waterfall among rocks”",ai_w1h:"What it does",ai_w1p:"You type what you are looking for, in your own words, in Spanish or English. EmbeddingGemma 2 understands the meaning of what is in your videos and RK SUITE takes you to the frame, ready to insert into your timeline. It searches video only.",ai_w2h:"100% local and private",ai_w2p:"The AI runs entirely on your Mac. Your videos are not uploaded to the internet or copied: they are only indexed on your computer.",ai_w3h:"How to turn it on",ai_w3p:"It is an optional add-on installed from the RK SUITE panel. An installer opens in Terminal, shows you the licenses and asks you to type ACCEPT (ACEPTO if your Terminal is in Spanish) to continue. Then you add your folders and index them.",ai_w4h:"What you need",ai_w4p:"A Mac with Apple Silicon and macOS 15 or later. The add-on downloads about 2.4 GB. It is an <b>experimental</b> feature and is offered without warranty.",ai_tm:"EmbeddingGemma and Gemma are trademarks of Google LLC. RK SUITE is an independent product and is not affiliated with or endorsed by Google.",nw_b:"New",nw_t:"AI search with EmbeddingGemma 2, 100% local",eyebrow:"For DaVinci Resolve Studio · Apple Silicon Mac",q2:"Which programs does it work with?",a2:"RK SUITE 1.0 is only for DaVinci Resolve Studio 21.1 or later, on a Mac with Apple Silicon.",q7:"What is the EmbeddingGemma 2 search?",a7:"It is an optional, experimental add-on: you describe a scene in your own words and it takes you to the frame inside your videos. The AI runs 100% on your Mac and your videos are not uploaded to the internet. It needs Apple Silicon, macOS 15 or later and about a 2.4 GB download.",r2h:"DaVinci Resolve Studio 21.1",r2p:"Resolve plugins do not work on the free version.",r4h:"AI search (optional)",r4p:"Apple Silicon and macOS 15 or later. Add-on of about 2.4 GB.",attr:"EmbeddingGemma and Gemma are trademarks of Google LLC. RK SUITE is an independent product and is not affiliated with or endorsed by Google. DaVinci Resolve and Blackmagic Design are trademarks of Blackmagic Design Pty Ltd. RK SUITE is not affiliated with or endorsed by Blackmagic Design.",n1:"What it does",n2:"How it works",n3:"Price",n4:"FAQ",
  h1:"Speed ramps, subtitles and music. In one click.",lead:"RK SUITE turns hours of editing into seconds. Made by an editor, designed so anyone can understand it.",
  buy:"Buy · 49.99 USD",buyw:"See price · 49.99 USD",how:"See what it does",t1:"One-time payment, no subscription",t2:"License for 2 Macs",t3:"Everything runs on your Mac",cap:"You draw the curve. Your clip speeds up and slows down exactly where you want.",
- 
  c1h:"Speedramp",c1p:"Draw a speed curve and apply it to your clip. It fits the duration by itself and follows the rhythm of your edit.",
  c2h:"Subtitles",c2p:"Transcribe your audio, pick the language and write the subtitles on your timeline, with word-by-word animation.",
  c3h:"Music",c3p:"Mark beats and bars, mix two songs with matched tempo (Automix) and say goodbye with a final reverb.",
@@ -995,59 +1002,51 @@ en:{skip:"Skip to content",winnote:"RK SUITE is Mac-only (Apple Silicon) for now
  s_e:"As simple as it looks",s_h:"Three steps and you are editing.",s1h:"Install",s1p:"Open the installer and follow the steps. One double-click and done.",
  s2h:"Open it in Resolve",s2p:"In Resolve go to Workspace › Workflow Integrations › RK SUITE.",s3h:"Press the green button",s3p:"Pick a module, tweak if you like and apply. You can always undo.",
  p_e:"RK SUITE license",p_s:"One payment. No subscription.",p1:"Works on <b>2 Macs</b> at once",p2:"All updates of version <b>1.x</b>",p3:"Your key arrives <b>by email</b> after payment",p4:"Direct <b>email support</b>",
- buy2:"Buy now",buy2w:"Notify me when it opens",fine:"Secure payment. Your key arrives by email after payment.",finew:"The store opens very soon. Leave us your email and we will let you know.",
+ buy2:"Buy now",fine:"Secure payment. Your key arrives by email after payment.<br>By buying you accept the <a href='terminos.html#en'>license agreement (EULA)</a>.",
  r_h:"Before you buy",r1h:"Apple Silicon Mac",r1p:"M1, M2, M3, M4 or M5. macOS 15 (Sequoia) or later.",r3h:"Subtitles and translation",r3p:"They need macOS 26 or later. Everything else works from macOS 15.",
  f_h:"Frequently asked questions",q1:"Does it work with the free version of DaVinci Resolve?",a1:"No. Workflow Integration plugins only work in DaVinci Resolve Studio, Blackmagic's paid version.",
- 
- q3:"Are my videos uploaded anywhere?",a3:"No. Everything runs on your Mac: your videos, audio and subtitles never leave your computer. Only your license check, the update check on GitHub and, if you install them, the downloads of the optional add-ons (Hugging Face, PyPI and GitHub) go online.",
+ q3:"Are my videos uploaded anywhere?",a3:"No. Everything runs on your Mac: your videos, audio and subtitles never leave your computer. Only your license check, the update check (to our license server, with your key) and, if you install them, the downloads of the optional add-ons (Hugging Face, PyPI, GitHub and Astral's download server) go online.",
  q4:"What if I change Macs?",a4:"Your key works on 2 Macs. Deactivate one from the plugin and activate the new one whenever you like.",
  q5:"macOS says it cannot verify the installer",a5:"This is normal the first time: the installer is not signed with an Apple developer account. Go to System Settings › Privacy & Security, scroll to the installer notice and click “Open Anyway”. It is only asked once.",
- q6:"How do I get help?",a6:"Write to me at",a6b:"I answer personally.",fo:"Made in Guatemala by REDKAM",l1:"Terms of use",l2:"Privacy",l3:"Refunds",l4:"Acceptable use",m_hint:"Tap a module to see the details.",ai_more:"How to turn it on and what you need",mn_open:"Open menu",mn_close:"Close menu",mn_nav:"Main menu"}
+ q6:"How do I get help?",a6:"Write to me at",a6b:"I answer personally.",fo:"Made in Guatemala by REDKAM",l1:"License agreement (EULA)",l2:"Privacy",l3:"Refunds",l4:"Acceptable use",m_hint:"Tap a module to see the details.",ai_more:"How to turn it on and what you need",mn_open:"Open menu",mn_close:"Close menu",mn_nav:"Main menu"}
 };
 var el=function(i){return document.getElementById(i)}, $$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
 // textos nuevos de v2: el español se toma del propio HTML (una sola fuente); aquí solo lo que cambia y el inglés
 Object.assign(T.es,{
  h1:"Dibuja la curva. El clip obedece.",
- lead:"Speed ramps, transiciones, efectos, subtítulos, música y sonido, sin salir de tu timeline. Un panel dentro de DaVinci Resolve Studio, y de Premiere Pro en beta.",
- cap:"Simulación en tu navegador con fotos fijas. En Resolve la curva se aplica a tu clip (Fusion); en Premiere, con un efecto de RK. El audio no sigue la curva.",
- s2h_r:"Ábrelo en Resolve",s2p_r:"En Resolve ve a Workspace › Workflow Integrations › RK SUITE.",
- s2h_p:"Ábrelo en Premiere Pro",s2p_p:"En Premiere Pro (beta) ábrelo desde Ventana › Extensiones.",
- s2h_b:"Ábrelo en tu programa",s2p_b:"En Resolve: Workspace › Workflow Integrations › RK SUITE. En Premiere Pro (beta): Ventana › Extensiones.",
+ lead:"Speed ramps, transiciones, efectos, subtítulos, música y sonido, sin salir de tu timeline. Un panel dentro de DaVinci Resolve Studio.",
+ cap:"Simulación en tu navegador con fotos fijas. En Resolve la curva se aplica a tu clip (Fusion). El audio no sigue la curva.",
  pt:"Punto",pt_sp:"velocidad",cv_aria:"Editor de curva de velocidad: arrastra los puntos o usa las flechas",ba_aria:"Antes y después: desliza para comparar",
- title:"RK SUITE · Speed ramps, efectos, subtítulos, música y sonido para DaVinci Resolve y Premiere Pro",
+ title:"RK SUITE · Speed ramps, efectos, subtítulos, música y sonido para DaVinci Resolve",
  subs:["cada","palabra","llega","a","tiempo"],subk:4,
  names:["Speed Ramp","Transiciones y efectos","Optics FX","Subtítulos","Música","Diseño sonoro","Separar voz","Búsqueda (experimental)"]
 });
-var EN={
+var EN={shot1d:"Shape the speed curve point by point, or start from a preset.",shot1m:"Start from a preset like “Slow hit” and shape the curve point by point.",shot2d:"Pick the transition and drop it on the cut with one click.",shot2m:"Pick the transition and drop it on the cut with one click.",shot3d:"Pick a lens look and set how strong it is with “Amount”.",shot3m:"Pick a Facets variant and set how strong it is with “Amount”.",shot4d:"Generate captions over the timeline or the selected clips, in the language you need.",shot4m:"Generate captions with Resolve’s local engine and pick a style.",shot5d:"Detect the tempo and place markers on phrases, bars, every beat or hits.",shot5m:"Choose phrases, bars, every beat or hits, detect the tempo and place the markers.",shot6d:"Choose the sound types you want and press “Suggest sounds”.",shot6m:"Choose the sound types you want and press “Suggest sounds”.",l5:"User guide",mlink:"Read the user guide (with real captures)\u00a0→",
  h1:"Draw the curve. The clip obeys.",
- lead:"Speed ramps, transitions, effects, subtitles, music and sound, without leaving your timeline. A panel inside DaVinci Resolve Studio, and Premiere Pro in beta.",
- cap:"Simulated in your browser with still photos. In Resolve the curve is applied to your clip (Fusion); in Premiere, with an RK effect. Audio does not follow the curve.",
+ lead:"Speed ramps, transitions, effects, subtitles, music and sound, without leaving your timeline. A panel inside DaVinci Resolve Studio.",
+ cap:"Simulated in your browser with still photos. In Resolve the curve is applied to your clip (Fusion). Audio does not follow the curve.",
  bn_photo:"Photosensitivity notice: some effects (flash, negative, flash cut) can produce flickering images.",
- s2h_r:"Open it in Resolve",s2p_r:"In Resolve go to Workspace › Workflow Integrations › RK SUITE.",
- s2h_p:"Open it in Premiere Pro",s2p_p:"In Premiere Pro (beta) open it from Window › Extensions.",
- s2h_b:"Open it in your program",s2p_b:"In Resolve: Workspace › Workflow Integrations › RK SUITE. In Premiere Pro (beta): Window › Extensions.",
  pt:"Point",pt_sp:"speed",cv_aria:"Speed curve editor: drag the points or use the arrow keys",ba_aria:"Before and after: slide to compare",
- title:"RK SUITE · Speed ramps, effects, subtitles, music and sound for DaVinci Resolve and Premiere Pro",
+ title:"RK SUITE · Speed ramps, effects, subtitles, music and sound for DaVinci Resolve",
  subs:["every","word","lands","on","time"],subk:4,
  names:["Speed Ramp","Transitions and effects","Optics FX","Subtitles","Music","Sound design","Voice split","Search (experimental)"],
- rec:"RK SUITE 1.x · beta",n5:"Where do you edit?",hud_spd:"Speed",hud_slo:"Slow motion",ed_lbl:"Speed curve",ed_hint:"Drag a point",
+ rec:"RK SUITE 1.0",n5:"Where do you edit?",hud_spd:"Speed",hud_slo:"Slow motion",ed_lbl:"Speed curve",ed_hint:"Drag a point",
  pr_classic:"Classic",pr_impact:"Slow hit",pr_accel:"Speed up",pr_decel:"Slow down",pr_double:"Double hit",
  sig_e:"Signature",sig_q1:"Made by an editor in Guatemala.",sig_q2:"I answer personally.",sig_p:"If something breaks or is unclear, write to me and we will sort it out together.",
- pl_h2:"Where do you <em>edit?</em>",pl_p:"Pick your system and your program: the catalog below shows what you get in each one.",os_leg2:"1 · Your system",os_mac_s:"Apple Silicon · macOS 15+",h_leg:"2 · Your program",
- h_note2:"Tick the programs you use to see their requirements and which modules you get. Purchase is done with the Buy button.",
- m_e2:"The full catalog",nbuy:"Buy · 49.99 USD",m_h2:"Eight modules. <em>One timeline.</em>",m_p2:"Every tab of the panel, described as it is. The color marks tell you which program has it.",
- rail_e:"Now playing",lg_pp:"Premiere Pro (beta)",more:"What it includes",
+ pl_h2:"Where do you <em>edit?</em>",pl_p:"Check that your system and your program are compatible.",os_leg2:"1 · Your system",os_mac_s:"Apple Silicon · macOS 15+",h_leg:"2 · Your program",
+ h_note2:"RK SUITE 1.0 works in DaVinci Resolve Studio. Purchase is done with the Buy button.",
+ m_e2:"The full catalog",nbuy:"Buy · 49.99 USD",nbuys:"Buy",m_h2:"Eight modules. <em>One timeline.</em>",m_p2:"Every tab of the panel, described as it is.",
+ rail_e:"Now playing",more:"What it includes",
  tab_clip:"Speed Ramp tab",m1h2:"Speed Ramp <em>without keyframes</em>",
  m1p7:"“Suggest to the beat” (in Resolve): proposes a curve with hits on your song’s drops and bars. It only loads into the editor; nothing changes until you press “Apply to clip”.",
  try_up:"Try it above, with your finger or your mouse ↑",
  tab_trans:"Transitions and effects tab",m5h:"Transitions and effects <em>that hit</em>",m5g:"Eight transition templates ready for your cut, plus a library of light, film and negative effects.",
- av_r8:"Resolve · everything",av_p1:"Premiere beta · RK Whip only",only_trans:"In Premiere (beta) only RK Whip is available, placed at the cut. The effects are Resolve only.",fx_h:"Light, film and negative effects",fx_only:"Resolve only",
+ fx_h:"Light, film and negative effects",
  m5p1:"RK Whip is editable: it speeds up and slows down inside the transition.",
  m5p2:"Horizontal and vertical whip, zoom tunnel, push zoom, soft dissolve, flash cut and RGB hit.",
  m5p3:"RK Flash Cut and RK RGB Hit produce sudden light changes: read the photosensitivity notice.",
  replay:"Replay",vt_cap:"Illustration of a whip",
  m6h:"Light, film <em>and negative effects</em>",m6g:"An effects library sorted by family. Choose where it goes and apply it, or drag it to the timeline.",
- av_nop:"Not in Premiere",only_r:"DaVinci Resolve Studio only.",
  fam_luz:"Light",fx_gold:"Gold",fx_cool:"Cool",fam_opt:"Optics",fx_lfw:"Warm lens flare",fam_film:"Film",fam_dig:"Digital",fam_mov:"Motion",fam_img:"Image",
  fx_nf:"Negative flash",fx_nfd:"Directional negative flash",fam_neg:"Negative family",
  fx_n1:"Veil",fx_n2:"Pulse",fx_n3:"Curtain",fx_n4:"Trail",fx_n5:"X-ray",fx_n6:"Color negative",fx_n7:"Burst",fx_n8:"Directional flash",
@@ -1063,13 +1062,13 @@ var EN={
  m7p3:"Approximate preview using a frame of your own video.",m7p4:"On the clip, at the cut or on an adjustment clip; save, export and import your presets.",
  vp_cap:"Illustration of the Fluted shape",
  tab_caps:"Subtitles tab",m2h2:"Subtitles <em>word by word</em>",
- tab_music:"Music tab",m3h2:"Music <em>marked to the beat</em>",av_pmus:"Premiere beta · no Automix",
+ tab_music:"Music tab",m3h2:"Music <em>marked to the beat</em>",
  m3p7:"Voice effects: phone call, radio or walkie-talkie, megaphone, from another room, underwater, flashback and stadium. The processed version goes to an “RK Audio FX” track and the original is disabled, not deleted.",
  mk_ph:"Phrase",mk_bar:"“1” of the bar",
  tab_sfx:"SFX tab",m4h2:"Automatic <em>sound design</em>",sc1:"Speed-up",sc2:"Brake",sc3:"Slow motion",sc4:"Return",sc5:"Transitions",sc6:"Cuts",sc7:"Movement",
  m4p7:"In Resolve you can also drag a sound from the list to the timeline; Cmd+Z removes it.",vx_cap:"Example names: the sounds come from your library.",
  tab_stems:"Voice and music split",m8h:"Split the voice <em>from the music</em>",m8g:"Remove the voice, keep only the voice, or open the song as 4 tracks.",
- st1:"Remove voice",st2:"Voice only",st3:"Both",st4:"4 tracks: voice, drums, bass and other",av_pstem:"Premiere beta · in Music",
+ st1:"Remove voice",st2:"Voice only",st3:"Both",st4:"4 tracks: voice, drums, bass and other",
  m8p1:"It runs on your Mac, with no internet, using an optional add-on downloaded from the panel.",m8p2:"The original clip is disabled, not deleted.",
  m8n:"Uses Spleeter, by Deezer. RK SUITE is not affiliated with Deezer. Use it only with material you own or are authorized to use: splitting a voice does not give you rights to the song.",
  sl1:"Voice",sl2:"Drums",sl3:"Bass",sl4:"Other",
@@ -1082,7 +1081,7 @@ var EN={
 $$("[data-i]").forEach(function(n){var k=n.getAttribute("data-i");if(T.es[k]===undefined)T.es[k]=n.innerHTML});
 Object.assign(T.en,EN);
 
-var lang="en", reduced=false;
+var lang=document.documentElement.lang==="es"?"es":"en", reduced=false;
 var raf=window.requestAnimationFrame||function(f){return setTimeout(function(){f(Date.now())},16)};
 try{reduced=window.matchMedia("(prefers-reduced-motion: reduce)").matches}catch(e){}
 if(reduced)document.documentElement.classList.add("noanim");
@@ -1101,7 +1100,8 @@ function apply(){
   root.lang=lang;
   $$("[data-i]").forEach(function(n){var k=n.getAttribute("data-i");if(T[lang][k]!==undefined)n.innerHTML=T[lang][k]});
   el("lang").textContent=lang==="es"?"EN":"ES";
-  words();wireBuy();menuLabel();hostReq();
+  $$('a[href^="manual.html"]').forEach(function(a){a.setAttribute("href","manual.html?lang="+lang)});
+  words();menuLabel();hostReq();
   document.title=T[lang].title;
   hooks.forEach(function(f){f()});
 }
@@ -1109,22 +1109,10 @@ var plat=((navigator.userAgentData&&navigator.userAgentData.platform)||navigator
 var isWin=/Win/i.test(plat),isMob=/Android|iPhone|iPad|iPod|Mobi/i.test(ua)||(/Mac/i.test(plat)&&(navigator.maxTouchPoints||0)>1);
 $$(".winnote").forEach(function(n){n.hidden=!isWin});$$(".mobnote").forEach(function(n){n.hidden=!isMob});
 function hostReq(){
-  var r=el("hreq");if(!r)return;
-  var ch=$$('input[name="h"]:checked').map(function(i){return i.value}),k=ch.length>1?"hr_both":ch[0]==="resolve"?"hr_res":ch[0]==="premiere"?"hr_pre":"hr_none";
-  r.textContent=T[lang][k];
   var w=el("winmail");if(w)w.href="mailto:"+SUPPORT+"?subject="+encodeURIComponent(T[lang].win_sub);
-  // el selector también marca el catálogo y el paso 2
-  var sel=ch.length>1?"rp":ch[0]==="premiere"?"p":"r";document.body.setAttribute("data-sel",sel);
-  var v=sel==="p"?"_p":sel==="rp"?"_b":"_r";el("s2h").textContent=T[lang]["s2h"+v];el("s2p").textContent=T[lang]["s2p"+v];
 }
 function osSel(){var w=el("os-win").checked;el("hosts").hidden=w;el("winbox").hidden=!w}
-$$('input[name="h"]').forEach(function(i){i.addEventListener("change",hostReq)});
 $$('input[name="os"]').forEach(function(i){i.addEventListener("change",osSel)});
-function wireBuy(){
-  var b=el("buy2"),b1=el("buy1");
-  if(CHECKOUT_URL){b.href=CHECKOUT_URL;b.removeAttribute("target");b1.href=CHECKOUT_URL;b1.removeAttribute("target")}
-  else{b1.innerHTML=T[lang].buyw;b.innerHTML=T[lang].buy2w;b.href="mailto:"+SUPPORT+"?subject="+encodeURIComponent("RK SUITE · "+T[lang].buy2w);b.removeAttribute("target");el("fine").innerHTML=T[lang].finew}
-}
 el("lang").addEventListener("click",function(){
   lang=lang==="es"?"en":"es";try{localStorage.setItem("rk.lang",lang)}catch(e){}
   if(reduced){apply();return}
@@ -1142,11 +1130,17 @@ window.addEventListener("resize",function(){if(window.innerWidth>820&&root.class
 // ───────── navegación interna (enlaces antiguos #modulos y #busqueda siguen funcionando) ─────────
 var ALIAS={modulos:"catalogo","mod-fx":"mod-trans","mod-reframe":"catalogo","mod-speed":"mod-speed","mod-subs":"mod-subs","mod-music":"mod-music","mod-sfx":"mod-sfx",busqueda:"mod-ai"};
 function scrollToEl(t){try{t.scrollIntoView({behavior:reduced?"auto":"smooth",block:"start"})}catch(e){t.scrollIntoView(true)}}
+// demo: monitor arriba si cabe; si no, baja lo justo para que la curva se vea entera
+function scrollToDemo(b){
+  b.style.transition="none";b.classList.add("in"); // sin el desplazamiento de entrada, que falsearía la medida
+  var y=window.pageYOffset,top=y+b.getBoundingClientRect().top-(parseFloat(getComputedStyle(root).scrollPaddingTop)||116),low=y+el("curve").getBoundingClientRect().bottom-window.innerHeight+16;
+  window.scrollTo({top:Math.max(top,low),behavior:reduced?"auto":"smooth"});
+}
 function route(h){
   var id=h.replace(/^#/,"").split("?")[0];id=ALIAS[id]||id;
   var t=id&&el(id);if(!t)return false;
   var d=t.querySelector&&t.querySelector("details");if(d&&t.classList.contains("md"))d.open=true;
-  scrollToEl(t);try{t.focus({preventScroll:true})}catch(e){}return true;
+  if(id==="bay")scrollToDemo(t);else scrollToEl(t);try{t.focus({preventScroll:true})}catch(e){}return true;
 }
 document.addEventListener("click",function(e){
   var a=e.target.closest?e.target.closest('a[href^="#"]'):null;if(!a)return;
@@ -1249,7 +1243,7 @@ if(fine&&!reduced)$$(".btn.p").forEach(function(b){
   window.addEventListener("resize",hitR);
 
   // monitor: «vuelo de dron» simulado con tres fotos fijas (fuente de 12 s, tres planos de 4 s)
-  var shots=[["img/search-5.jpg",1.10,1.55,.40,.58,.56,.46],["img/search-3.jpg",1.08,1.45,.62,.40,.50,.52],["img/search-4.jpg",1.06,1.40,.45,.60,.52,.44]];
+  var shots=[["img/propio-lago-01.jpg",1.10,1.55,.45,.60,.55,.38],["img/propio-lago-10.jpg",1.08,1.45,.40,.62,.40,.68],["img/propio-lago-02.jpg",1.06,1.40,.50,.70,.55,.45]];
   var imgs=shots.map(function(s){var i=new Image();i.decoding="async";i.src=s[0];i.onload=function(){if(reduced||!run)render(dt0)};return i});
   var dt0=0,run=false;
   function size(){var r=cv.getBoundingClientRect(),d=Math.min(1.5,window.devicePixelRatio||1),w=Math.round(r.width*d),h=Math.round(r.height*d);if(w&&h&&(cv.width!==w||cv.height!==h)){cv.width=w;cv.height=h}}
@@ -1300,7 +1294,7 @@ if(fine&&!reduced)$$(".btn.p").forEach(function(b){
 })();
 // subtítulos palabra por palabra
 (function(){var wd=el("wd"),vis=false,i=0,tm=null;
-  function set(){var w=T[lang].subs,k=T[lang].subk;wd.textContent="";w.forEach(function(t,j){var s=document.createElement("span");s.textContent=t+(j<w.length-1?" ":"");if(j===k)s.className="kw";wd.appendChild(s)});i=0;paint()}
+  function set(){var w=T[lang].subs,k=T[lang].subk;wd.textContent="";w.forEach(function(t,j){var s=document.createElement("span");s.textContent=t+(j<w.length-1?" ":"");if(j===k)s.className="kw";wd.appendChild(s)});$$("#vs .lng b").forEach(function(b){b.classList.toggle("on",b.textContent===lang.toUpperCase())});i=0;paint()}
   function paint(){$$("span",wd).forEach(function(s,j){s.classList.toggle("on",reduced||j<i)})}
   function step(){if(!vis){tm=null;return}i=i>T[lang].subs.length+2?0:i+1;paint();tm=setTimeout(step,i===0?500:380)}
   hooks.push(set);
@@ -1324,20 +1318,22 @@ function countPct(node,txt){var to=parseInt(txt,10);if(reduced||isNaN(to)){node.
 // búsqueda: escribe una consulta y aparecen los resultados (ejemplo ilustrativo)
 (function(){
   var qt=el("qt"),res=el("res"),ths=res?res.querySelectorAll(".th"):[];if(!qt||!ths.length)return;
-  var Q={es:["personas sonriendo en la playa","dron sobre el volcán al amanecer","primer plano de manos escribiendo"],en:["people smiling on the beach","drone over the volcano at sunrise","close-up of hands typing"]};
+  var Q={es:["dron sobre el lago al atardecer","volcán al fondo","cascada entre rocas"],en:["drone over the lake at sunset","volcano in the background","waterfall among rocks"]};
   var G=[["#3b2f1a,#d98b3a 60%,#f1c27a","#1c2f3b,#3a8bd9 60%,#8fd3ff","#2a1c3b,#9a3ad9 60%,#e0a3ff"],["#22331a,#5fb04a 60%,#c4f0a0","#2f2a1a,#c9a23a 60%,#f1e0a0","#1a2a33,#3a9bb0 60%,#9ae0f0"],["#3b1f1a,#d9553a 60%,#ffb08f","#3b2a1a,#d98f3a 60%,#ffd49a","#2a1a3b,#7a3ad9 60%,#c8a3ff"]];
   var TC=[["00:12","02:48","05:03"],["01:30","04:11","07:25"],["03:05","06:40","09:12"]],SC=[["96%","91%","88%"],["94%","90%","85%"],["97%","92%","89%"]];
-  var qi=0,vis=true,pre0=false;function pre(){if(pre0)return;pre0=true;for(var pi=0;pi<9;pi++){(new Image()).src="img/search-"+pi+".jpg"}}
+  var qi=0,vis=true,pre0=false;function pre(){if(pre0)return;pre0=true;for(var pi=1;pi<=9;pi++){(new Image()).src="img/propio-lago-0"+pi+".jpg"}}
   var vo=hasIO?new IntersectionObserver(function(e){vis=e[0].isIntersecting;if(vis)pre()}):null;if(vo)vo.observe(qt);else pre();
-  function show(){ths.forEach(function(t,i){t.style.setProperty("--g","linear-gradient(135deg,"+G[qi%3][i]+")");t.style.setProperty("--img","url(img/search-"+((qi%3)*3+i)+".jpg)");t.querySelector("i").textContent=TC[qi%3][i];countPct(t.querySelector("s"),SC[qi%3][i]);setTimeout(function(){t.classList.add("on")},160*i)})}
-  if(reduced){qt.textContent=Q[lang][0];ths.forEach(function(t,i){t.style.setProperty("--g","linear-gradient(135deg,"+G[0][i]+")");t.style.setProperty("--img","url(img/search-"+i+".jpg)");t.classList.add("on")});return}
-  function type(text,done){var i=0;(function f(){if(!vis){setTimeout(f,400);return}qt.textContent=text.slice(0,++i);if(i<text.length)setTimeout(f,55+Math.random()*50);else setTimeout(done,350)})()}
-  function cycle(){ths.forEach(function(t){t.classList.remove("on")});qt.textContent="";
+  function show(){ths.forEach(function(t,i){t.style.setProperty("--g","linear-gradient(135deg,"+G[qi%3][i]+")");t.style.setProperty("--img","url(img/propio-lago-0"+((qi%3)*3+i+1)+".jpg)");t.querySelector("i").textContent=TC[qi%3][i];countPct(t.querySelector("s"),SC[qi%3][i]);setTimeout(function(){t.classList.add("on")},160*i)})}
+  // la frase entera ocupa su sitio desde el principio: lo aún no escrito va invisible y no hay saltos de línea al teclear
+  function put(text,n){qt.textContent=text.slice(0,n);var c=document.createElement("span");c.className="caret";var g=document.createElement("span");g.className="ghost";g.textContent=text.slice(n);qt.appendChild(c);qt.appendChild(g)}
+  if(reduced){put(Q[lang][0],Q[lang][0].length);ths.forEach(function(t,i){t.style.setProperty("--g","linear-gradient(135deg,"+G[0][i]+")");t.style.setProperty("--img","url(img/propio-lago-0"+(i+1)+".jpg)");t.classList.add("on")});return}
+  function type(text,done){var i=0;(function f(){if(!vis){setTimeout(f,400);return}put(text,++i);if(i<text.length)setTimeout(f,55+Math.random()*50);else setTimeout(done,350)})()}
+  function cycle(){ths.forEach(function(t){t.classList.remove("on")});put(Q[lang][qi%3],0);
     type(Q[lang][qi%3],function(){show();setTimeout(function(){qi++;cycle()},3800)})}
   cycle();
 })();
 
-apply();onScroll();
+apply();document.documentElement.style.visibility="";onScroll();
 if(location.hash)route(location.hash);
 })();
 </script>
